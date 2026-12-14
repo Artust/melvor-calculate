@@ -1025,10 +1025,13 @@ def combat_xp_section(skill):
             'Base rate: không prayer, potion, modifier. Con số chính = P50 (mô hình với trung vị từng giả định); '
             f'khoảng P40–P60 / P10–P90 từ {CR.MC_N} mẫu giả định. P50 không phải trung vị kết quả nên có thể lệch nhẹ ra ngoài '
             'P40–P60; quái có Armour thì khoảng rất rộng vì cách tính armour chưa rõ (50/50). Giả định và người chơi giả định ở cuối mục. '
-            'Bảng không xếp hạng: bấm tiêu đề cột để sort, gõ vào ô lọc để lọc (vd tên quái, stance).\n\n'
+            'Mỗi quái × style (Melee/Ranged/Magic) 1 dòng: stance cho XP/s P50 cao nhất của skill này '
+            '(tab Slayer: stance giết nhanh nhất). Level: mọi skill combat = mốc (style level = combat level), '
+            'đồ đổi theo mốc mỗi 10 level. Bấm tiêu đề cột để sort, gõ vào ô lọc để lọc (vd tên quái, style).\n\n'
             'Cột: Trúng = tỉ lệ đòn mình trúng / quái trúng mình. Chết/giờ: số lần chết mỗi giờ (P50) khi auto-eat; '
             '> 0 nghĩa là sẽ chết, XP/s khi đó không thực tế. Giết/giờ "—" = không gây được sát thương (P50); Giờ/task "∞" = không xong task.\n\n'
-            f'Số liệu đầy đủ (mọi stance, band food, rune) ở `raw/derived/combat-rates.json`.\n\n')
+            f'Số liệu đầy đủ (mọi stance, band food, rune) ở `raw/derived/combat-rates.json`; '
+            '`combat_rates.best_stance()` chọn stance như bảng.\n\n')
     nm_ = lambda r: G.name(NS + r) if r else ''
     body = head
     rows = d['rows']
@@ -1048,7 +1051,7 @@ def combat_xp_section(skill):
         return s + (f' + {nm_(r["spell"])}' if r.get('spell') else '')
 
     def base_row(r):
-        return {'n': r['name'], 'mlv': r['mlv'], 'loc': r['loc'], 'st': STANCE_VI[r['stance']], 'g': gear_of(r),
+        return {'n': r['name'], 'mlv': r['mlv'], 'loc': r['loc'], 'st': f"{r['style']} · {STANCE_VI[r['stance']]}", 'g': gear_of(r),
                 'k': fnum(r['kph'], 1) if r['killable'] else '—', 'kb': band(r['kphB'][0], r['kphB'][3], lambda v: fnum(v, 1)),
                 'hit': f'{pct(r["hit"], 0)} / {pct(r["ehit"], 0)}',
                 'tk': fnum(round(r['takenH'])) if r['takenH'] is not None else '',
@@ -1057,7 +1060,7 @@ def combat_xp_section(skill):
 
     if skill in ('Attack', 'Strength', 'Defence', 'Hitpoints', 'Ranged', 'Magic'):
         for L in d['milestones']:
-            rs = [r for r in by_lv[L] if skill in r['xps']]
+            rs = CR.best_stance(by_lv[L], skill)
             food = d['gear'][str(L)]['food']
             fname = nm_(food['id']) if food else 'food'
             out = []
@@ -1065,15 +1068,16 @@ def combat_xp_section(skill):
                 v = r['xps'][skill]
                 out.append({**base_row(r), 'x': x(v[0]), 'b4': band(v[2], v[3]), 'b1': band(v[1], v[4])})
             if skill == 'Hitpoints':  # mọi stance cho HP XP → bảng gọn, tiêu thụ xem tab của skill theo style
-                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Stance', 'st'), ('Hitpoints XP/s (P50)', 'x'), ('P40–P60', 'b4'),
+                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Style · stance', 'st'), ('Hitpoints XP/s (P50)', 'x'), ('P40–P60', 'b4'),
                         ('P10–P90', 'b1'), ('Giết/giờ', 'k'), ('Chết/giờ', 'dh'), ('Nơi', 'loc')]
             else:
-                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Stance', 'st'), ('Đồ', 'g'), (f'{skill} XP/s (P50)', 'x'),
+                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Style · stance', 'st'), ('Đồ', 'g'), (f'{skill} XP/s (P50)', 'x'),
                         ('P40–P60', 'b4'), ('P10–P90', 'b1'), ('Giết/giờ', 'k'), ('Trúng / bị trúng', 'hit'),
                         ('Máu mất/giờ', 'tk'), (f'{fname}/giờ', 'f'), (f'{fname}/giờ P10–P90', 'fb'),
                         ('Ammo·rune/giờ', 'c'), ('Chết/giờ', 'dh'), ('Nơi', 'loc')]
             note = ' Hitpoints nhận XP từ mọi stance; đồ, máu mất, food, ammo/rune xem tab XP/giây của Attack/Strength/Defence/Ranged/Magic.' if skill == 'Hitpoints' else ''
-            body += sub(f'Mốc {L}', f'{len(out)} dòng (quái × stance cho {skill} XP).{note}\n\n' + md_table(out, cols))
+            body += sub(f'Mốc {L}', f'{len(out)} dòng (quái × style; stance = stance cho {skill} XP/s P50 cao nhất).{note}\n\n'
+                        + md_table(out, cols))
     elif skill == 'Prayer':
         body += sub('Nguồn XP', 'Data không có công thức Prayer XP: chưa tính XP/s. Bury bones chỉ cho **Prayer Points** '
                     '(currency); prayer tiêu Prayer Points mỗi lượt (xem [prayers](../combat/prayers.md)). Base rate không bật prayer. '
@@ -1095,13 +1099,13 @@ def combat_xp_section(skill):
                     'trong `scripts/combat_rates.py`.\n')
         for L in d['milestones']:
             out = []
-            for r in by_lv[L]:
+            for r in CR.best_stance(by_lv[L]):
                 t = r.get('task')
                 if not t or t['slayerLv'] > L:
                     continue
                 out.append({**base_row(r), 'ms': t['master'], 'len': t['len'],
                             'h': fnum(t['hTask'], 2) if t.get('hTask') else '∞'})
-            cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Master', 'ms'), ('Task', 'len'), ('Stance', 'st'), ('Đồ', 'g'),
+            cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Master', 'ms'), ('Task', 'len'), ('Style · stance', 'st'), ('Đồ', 'g'),
                     ('Giết/giờ', 'k'), ('P10–P90', 'kb'), ('Giờ/task', 'h'), ('Trúng / bị trúng', 'hit'),
                     ('Máu mất/giờ', 'tk'), ('Food/giờ', 'f'), ('Ammo·rune/giờ', 'c'), ('Chết/giờ', 'dh'), ('Nơi', 'loc')]
             body += sub(f'Mốc {L}', f'{len(out)} dòng.\n\n' + md_table(out, cols))

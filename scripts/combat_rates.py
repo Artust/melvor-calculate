@@ -497,6 +497,21 @@ def compute():
             'assumptions': ASSUMPTIONS, 'gear': gear_out, 'rows': rows}
 
 
+def best_stance(rows, skill=None):
+    """Mỗi (mốc, quái, style) giữ 1 dòng: stance có XP/s P50 của `skill` cao nhất (skill=None → Giết/giờ P50).
+    Hoà → ít chết/giờ hơn, rồi tên stance."""
+    best = {}
+    for r in rows:
+        if skill and skill not in r['xps']:
+            continue
+        v = (r['xps'][skill][0] if skill else r['kph']) or 0
+        k = (r['lv'], r['m'], r['style'])
+        key = (v, -(r['deathsH'] or 0), r['stance'])
+        if k not in best or key > best[k][0]:
+            best[k] = (key, r)
+    return [b[1] for b in best.values()]
+
+
 def _key():
     h = hashlib.sha1()
     h.update(open(os.path.abspath(__file__), 'rb').read())
