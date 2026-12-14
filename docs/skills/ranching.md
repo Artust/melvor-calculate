@@ -268,7 +268,7 @@ Skill chạy nền: lộ trình cộng XP của mọi con mở được ở mỗ
 
 ### Trung bình theo giai đoạn
 
-XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo các giả định ở cuối mục; các bảng dưới dùng kịch bản **Giữa**.
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo tần suất vào game (cuối mục); các bảng dưới dùng kịch bản **Giữa**.
 
 | Giai đoạn | XP/s Bi quan | XP/s Giữa | XP/s Lạc quan |
 |---|---|---|---|
@@ -341,7 +341,7 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 - Con chết → chờ người chơi mua con mới (nửa khoảng cách giữa 2 lần vào game).
 - Lộ trình: số con = số land mở × sức chứa chuồng lớn nhất mở ở level đó (giả định 1 land = 1 chuồng); bỏ qua giá mua, thức ăn, độ hài lòng.
 
-Giả định chưa chắc, tách 3 kịch bản (đo được trong game thì sửa `SCENARIOS` trong `scripts/xp_rates.py`):
+Tách 3 kịch bản (sửa `SCENARIOS` trong `scripts/xp_rates.py`):
 
 | Giả định | Bi quan | Giữa | Lạc quan |
 |---|---|---|---|

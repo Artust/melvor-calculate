@@ -264,14 +264,25 @@ NPCs, Stalls, Locked Chests, Heists
 
 ### Trung bình theo giai đoạn
 
-XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo các giả định ở cuối mục; các bảng dưới dùng kịch bản **Giữa**.
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Giả định chưa chắc được gán phân phối (cuối mục); con số chính là P50 (mô hình chạy với trung vị từng giả định), các khoảng từ 300 lần mô phỏng. Giả định dạng có/không thì khoảng P40–P60 có thể trùng P50.
 
-| Giai đoạn | XP/s Bi quan | XP/s Giữa | XP/s Lạc quan |
+| Giai đoạn | XP/s (P50) | Khoảng P40–P60 | Khoảng P10–P90 |
 |---|---|---|---|
-| Level 1 → 30 | 2.091 | 2.258 | 2.403 |
-| Level 30 → 60 | 2.974 | 2.981 | 3.042 |
-| Level 60 → 80 | 3 | 3.025 | 3.668 |
-| Level 80 → 99 | 3.234 | 3.49 | 4.139 |
+| Level 1 → 30 | 2.247 | 2.235 – 2.259 | 2.16 – 2.323 |
+| Level 30 → 60 | 2.98 | 2.98 – 2.981 | 2.977 – 2.983 |
+| Level 60 → 80 | 3.016 | 3.01 – 3.025 | 3 – 3.21 |
+| Level 80 → 99 | 3.471 | 3.452 – 3.491 | 3.332 – 3.625 |
+
+### Nếu có thêm stealth
+
+Cùng mô hình, cộng thêm stealth cố định (đồ, sushi, potion, Mastery Guild, Astrology). Ô = XP/s trung bình (mục tiêu dùng nhiều nhất trong giai đoạn).
+
+| Giai đoạn | Base | +50 stealth | +100 stealth | +200 stealth |
+|---|---|---|---|---|
+| Level 1 → 30 | 2.247 (Thug) | 2.99 (Thug) | 4.132 (Craftsman) | 5.207 (Locked Thug Chest) |
+| Level 30 → 60 | 2.98 (Thug) | 3.774 (Craftsman) | 5.098 (Wizard Scholar) | 8.212 (Astrologer) |
+| Level 60 → 80 | 3.016 (Thug) | 4.544 (Craftsman) | 5.932 (Wizard Scholar) | 8.333 (Astrologer) |
+| Level 80 → 99 | 3.471 (Craftsman) | 4.802 (Wizard Scholar) | 6.613 (Wizard Scholar) | 8.707 (Runecrafter) |
 
 ### Lộ trình theo level
 
@@ -279,9 +290,9 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 
 | Level | Action tốt nhất | XP/s | Yêu cầu khác |
 |---|---|---|---|
-| 1–4 | Citizen | 1.446 → 1.517 |  |
-| 5–75 | Thug | 1.8 → 3 |  |
-| 76–99 | Craftsman | 3.02 → 3.73 |  |
+| 1–4 | Citizen | 1.434 → 1.505 |  |
+| 5–76 | Thug | 1.785 → 3 |  |
+| 77–99 | Craftsman | 3.025 → 3.714 |  |
 
 ### Xếp hạng action
 
@@ -289,60 +300,61 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 
 | Lv | Action | XP | Thời gian / lần | Thành công | XP/s | Thành công @99 | XP/s @99 | Ghi chú | Yêu cầu khác |
 |---|---|---|---|---|---|---|---|---|---|
-| 92 | Palace Battlemage | 112 | 35.06s | 15.8% | 3.194 | 16.3% | 3.321 | Desert Palace · NPCs |  |
-| 66 | Stone Mason | 62 | 22.37s | 23.6% | 2.771 | 28.3% | 3.413 | Keltesta Mining Town · NPCs |  |
-| 97 | Chieftain | 94 | 34.34s | 16.1% | 2.737 | 16.2% | 2.768 | Gol Camp · NPCs | ⚠ Hunting 80 |
-| 65 | Capital Citizen | 61 | 22.45s | 23.6% | 2.717 | 28.4% | 3.369 | Capital Marketplace · NPCs |  |
-| 89 | Palace Guard | 83 | 30.65s | 17.8% | 2.708 | 18.8% | 2.866 | Desert Palace · NPCs |  |
-| 90 | Locked Beast Chest | 379 | 2.33m | 7.7% | 2.707 | 8.1% | 2.838 | Gol Camp · Locked Chests | ⚠ Hunting 80; Toolbelt có Lockpick; HOẶC Toolbelt có Beast Chest Key |
-| 57 | Bandit Leader | 47 | 18.59s | 27.8% | 2.528 | 35.2% | 3.349 | Bandit Encampment · NPCs |  |
-| 94 | Hunter | 87 | 34.79s | 15.9% | 2.5 | 16.3% | 2.571 | Gol Camp · NPCs | ⚠ Hunting 80 |
-| 61 | Miner | 54 | 22.86s | 23.2% | 2.362 | 28.7% | 3.013 | Keltesta Mining Town · NPCs |  |
-| 47 | Runecrafter | 35 | 15.65s | 32.2% | 2.236 | 43.5% | 3.247 | Mage Tower · NPCs | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
-| 53 | Wizard | 42 | 18.88s | 27.4% | 2.224 | 35.7% | 3.038 | Mage Tower · NPCs | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
-| 53 | Blacksmith | 42 | 18.88s | 27.4% | 2.224 | 35.7% | 3.038 | Capital Marketplace · NPCs |  |
-| 50 | Bandit Woodcutter | 41 | 19.16s | 27.1% | 2.14 | 35.9% | 2.992 | Bandit Encampment · NPCs |  |
-| 63 | Locked Bank Chest | 187 | 1.47m | 12.1% | 2.127 | 14.8% | 2.617 | Capital Marketplace · Locked Chests | ⚠ Toolbelt có Lockpick; HOẶC Toolbelt có Bank Chest Key |
-| 38 | Herbalist | 25 | 12.26s | 39.3% | 2.039 | 56.7% | 3.297 | Farmers Market · NPCs |  |
-| 36 | Astrologer | 25 | 12.35s | 39.1% | 2.024 | 57.2% | 3.337 | Mage Tower · NPCs | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
-| 60 | Stolen Goods | 2,515 | 20.8m | 8.1% | 2.016 | 10.1% | 2.529 | Bandit Encampment · Heists · 15 stage | ⚠ Agility 50 |
-| 28 | Wizard Scholar | 20 | 10.55s | 44.3% | 1.896 | 68.9% | 3.5 | Mage Tower · NPCs | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
-| 42 | Bandit Fletcher | 30 | 15.97s | 31.6% | 1.878 | 44.3% | 2.847 | Bandit Encampment · NPCs |  |
-| 85 | Ore Stall | 71 | 37.82s | 22.1% | 1.878 | 23.7% | 2.032 | Keltesta Mining Town · Stalls |  |
-| 5 | Thug | 9 | 5s | 75% | 1.8 | 100% | 3 | Lowtown District · NPCs |  |
-| 50 | Forbidden Library | 1,213 | 11.32m | 9.9% | 1.786 | 13.1% | 2.404 | Mage Tower · Heists · 10 stage | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
-| 92 | Gem Stall | 76 | 42.61s | 19.7% | 1.784 | 20.5% | 1.853 | Desert Palace · Stalls |  |
-| 25 | Farmer | 19 | 10.68s | 43.9% | 1.779 | 69.8% | 3.397 | Farmers Market · NPCs |  |
-| 33 | Bandit | 22 | 12.47s | 38.8% | 1.764 | 58% | 2.997 | Bandit Encampment · NPCs |  |
-| 30 | Chef | 22 | 12.6s | 38.5% | 1.746 | 58.9% | 3.059 | Seashade Port · NPCs |  |
-| 55 | Crafting Stall | 39 | 22.49s | 35.3% | 1.734 | 45.3% | 2.314 | Capital Marketplace · Stalls |  |
-| 72 | Carpenter | 47 | 27.17s | 19.9% | 1.73 | 23% | 2.036 | Keltesta Mining Town · NPCs |  |
-| 70 | Capital Seed Stall | 57 | 33.16s | 24.9% | 1.719 | 29.1% | 2.044 | Capital Marketplace · Stalls |  |
-| 80 | Palace Citizen | 53 | 31.87s | 17.2% | 1.663 | 19% | 1.857 | Desert Palace · NPCs |  |
-| 17 | Craftsman | 14 | 8.49s | 52.2% | 1.65 | 88.8% | 3.73 | Seashade Port · NPCs |  |
-| 33 | Locked Ranchers Chest | 74 | 44.97s | 22.9% | 1.646 | 34.3% | 2.546 | Farmers Market · Locked Chests | ⚠ Toolbelt có Lockpick; HOẶC Toolbelt có Ranchers Chest Key |
-| 92 | Palace Vault | 5,152 | 54.65m | 5.2% | 1.571 | 5.4% | 1.63 | Desert Palace · Heists · 25 stage | ⚠ Agility 80 |
-| 20 | Fisherman | 17 | 10.85s | 43.3% | 1.567 | 71.8% | 3.177 | Seashade Port · NPCs |  |
-| 70 | Deep Mine | 2,364 | 25.19m | 6.7% | 1.564 | 7.9% | 1.84 | Keltesta Mining Town · Heists · 15 stage | ⚠ Agility 60 |
-| 15 | Thug Chief | 13 | 8.48s | 52.3% | 1.533 | 90.5% | 3.578 | Lowtown District · NPCs |  |
-| 1 | Citizen | 7 | 4.84s | 76.5% | 1.446 | 100% | 2.333 | Lowtown District · NPCs |  |
-| 10 | Locked Thug Chest | 38 | 27.3s | 36.3% | 1.392 | 65.7% | 2.764 | Lowtown District · Locked Chests | ⚠ Toolbelt có Lockpick; HOẶC Toolbelt có Thug Chest Key |
-| 35 | Market Seed Stall | 20 | 14.6s | 51.1% | 1.37 | 75.4% | 2.237 | Farmers Market · Stalls |  |
-| 12 | Cooking Stall | 10 | 9.86s | 70% | 1.014 | 100% | 1.667 | Seashade Port · Stalls |  |
+| 92 | Palace Battlemage | 112 | 35.75s | 15.8% | 3.133 | 16.3% | 3.257 | Desert Palace · NPCs |  |
+| 66 | Stone Mason | 62 | 22.79s | 23.6% | 2.72 | 28.3% | 3.353 | Keltesta Mining Town · NPCs |  |
+| 97 | Chieftain | 94 | 35.01s | 16.1% | 2.685 | 16.2% | 2.714 | Gol Camp · NPCs | ⚠ Hunting 80 |
+| 90 | Locked Beast Chest | 379 | 2.36m | 7.7% | 2.677 | 8.1% | 2.807 | Gol Camp · Locked Chests | ⚠ Hunting 80; Toolbelt có Lockpick; HOẶC Toolbelt có Beast Chest Key |
+| 65 | Capital Citizen | 61 | 22.87s | 23.6% | 2.667 | 28.4% | 3.31 | Capital Marketplace · NPCs |  |
+| 89 | Palace Guard | 83 | 31.25s | 17.8% | 2.656 | 18.8% | 2.812 | Desert Palace · NPCs |  |
+| 57 | Bandit Leader | 47 | 18.93s | 27.8% | 2.483 | 35.2% | 3.293 | Bandit Encampment · NPCs |  |
+| 94 | Hunter | 87 | 35.48s | 15.9% | 2.452 | 16.3% | 2.521 | Gol Camp · NPCs | ⚠ Hunting 80 |
+| 61 | Miner | 54 | 23.29s | 23.2% | 2.318 | 28.7% | 2.96 | Keltesta Mining Town · NPCs |  |
+| 47 | Runecrafter | 35 | 15.93s | 32.2% | 2.198 | 43.5% | 3.197 | Mage Tower · NPCs | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
+| 53 | Wizard | 42 | 19.22s | 27.4% | 2.185 | 35.7% | 2.988 | Mage Tower · NPCs | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
+| 53 | Blacksmith | 42 | 19.22s | 27.4% | 2.185 | 35.7% | 2.988 | Capital Marketplace · NPCs |  |
+| 63 | Locked Bank Chest | 187 | 1.48m | 12.1% | 2.105 | 14.8% | 2.59 | Capital Marketplace · Locked Chests | ⚠ Toolbelt có Lockpick; HOẶC Toolbelt có Bank Chest Key |
+| 50 | Bandit Woodcutter | 41 | 19.51s | 27.1% | 2.102 | 35.9% | 2.942 | Bandit Encampment · NPCs |  |
+| 38 | Herbalist | 25 | 12.46s | 39.3% | 2.006 | 56.7% | 3.255 | Farmers Market · NPCs |  |
+| 36 | Astrologer | 25 | 12.55s | 39.1% | 1.991 | 57.2% | 3.294 | Mage Tower · NPCs | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
+| 60 | Stolen Goods | 2,515 | 21.16m | 8.1% | 1.981 | 10.1% | 2.486 | Bandit Encampment · Heists · 15 stage | ⚠ Agility 50 |
+| 28 | Wizard Scholar | 20 | 10.71s | 44.3% | 1.868 | 68.9% | 3.465 | Mage Tower · NPCs | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
+| 85 | Ore Stall | 71 | 38.27s | 22.1% | 1.855 | 23.7% | 2.008 | Keltesta Mining Town · Stalls |  |
+| 42 | Bandit Fletcher | 30 | 16.25s | 31.6% | 1.846 | 44.3% | 2.804 | Bandit Encampment · NPCs |  |
+| 5 | Thug | 9 | 5.04s | 75% | 1.785 | 100% | 3 | Lowtown District · NPCs |  |
+| 92 | Gem Stall | 76 | 43.13s | 19.7% | 1.762 | 20.5% | 1.831 | Desert Palace · Stalls |  |
+| 50 | Forbidden Library | 1,213 | 11.52m | 9.9% | 1.755 | 13.1% | 2.363 | Mage Tower · Heists · 10 stage | ⚠ Toolbelt có Fire Wizard Hat; Toolbelt có Fire Wizard Robe |
+| 25 | Farmer | 19 | 10.85s | 43.9% | 1.752 | 69.8% | 3.364 | Farmers Market · NPCs |  |
+| 33 | Bandit | 22 | 12.68s | 38.8% | 1.735 | 58% | 2.959 | Bandit Encampment · NPCs |  |
+| 30 | Chef | 22 | 12.81s | 38.5% | 1.718 | 58.9% | 3.021 | Seashade Port · NPCs |  |
+| 55 | Crafting Stall | 39 | 22.73s | 35.3% | 1.716 | 45.3% | 2.293 | Capital Marketplace · Stalls |  |
+| 70 | Capital Seed Stall | 57 | 33.55s | 24.9% | 1.699 | 29.1% | 2.021 | Capital Marketplace · Stalls |  |
+| 72 | Carpenter | 47 | 27.69s | 19.9% | 1.697 | 23% | 1.999 | Keltesta Mining Town · NPCs |  |
+| 80 | Palace Citizen | 53 | 32.49s | 17.2% | 1.631 | 19% | 1.822 | Desert Palace · NPCs |  |
+| 33 | Locked Ranchers Chest | 74 | 45.4s | 22.9% | 1.63 | 34.3% | 2.525 | Farmers Market · Locked Chests | ⚠ Toolbelt có Lockpick; HOẶC Toolbelt có Ranchers Chest Key |
+| 17 | Craftsman | 14 | 8.61s | 52.2% | 1.627 | 88.8% | 3.714 | Seashade Port · NPCs |  |
+| 92 | Palace Vault | 5,152 | 55.63m | 5.2% | 1.544 | 5.4% | 1.601 | Desert Palace · Heists · 25 stage | ⚠ Agility 80 |
+| 20 | Fisherman | 17 | 11.02s | 43.3% | 1.543 | 71.8% | 3.147 | Seashade Port · NPCs |  |
+| 70 | Deep Mine | 2,364 | 25.64m | 6.7% | 1.537 | 7.9% | 1.808 | Keltesta Mining Town · Heists · 15 stage | ⚠ Agility 60 |
+| 15 | Thug Chief | 13 | 8.6s | 52.3% | 1.512 | 90.5% | 3.565 | Lowtown District · NPCs |  |
+| 1 | Citizen | 7 | 4.88s | 76.5% | 1.434 | 100% | 2.333 | Lowtown District · NPCs |  |
+| 10 | Locked Thug Chest | 38 | 27.53s | 36.3% | 1.38 | 65.7% | 2.75 | Lowtown District · Locked Chests | ⚠ Toolbelt có Lockpick; HOẶC Toolbelt có Thug Chest Key |
+| 35 | Market Seed Stall | 20 | 14.72s | 51.1% | 1.358 | 75.4% | 2.227 | Farmers Market · Stalls |  |
+| 12 | Cooking Stall | 10 | 9.91s | 70% | 1.009 | 100% | 1.667 | Seashade Port · Stalls |  |
 
 ### Giả định
 
 - Tỉ lệ thành công = min(1, (100 + level) / (100 + Perception)) (công thức trong guide của data); không tính stealth từ đồ/modifier.
 - Trộm hụt bị stun (data không ghi; Melvor 1 là 3s); bỏ qua máu mất/ăn.
+- Base rate không tính stealth từ đồ (+15–40/món), sushi (+10–100), potion (+20–125), Mastery Guild (+60), Astrology (+40): vì vậy mục tiêu perception thấp (Thug) thắng rất lâu. Xem bảng "Nếu có thêm stealth".
 - Heist: mỗi stage cần 1 lần thành công, hụt thì thử lại stage đó; XP cộng khi xong heist.
 - XP/s ở bảng xếp hạng tính tại level mở; cột "XP/s @99" tính ở level 99. Lộ trình tính lại theo từng level.
 - Bỏ mục tiêu/khu vực chỉ hiện khi đang làm quest (Quests, Ivory Athenaeum).
 
-Giả định chưa chắc, tách 3 kịch bản (đo được trong game thì sửa `SCENARIOS` trong `scripts/xp_rates.py`):
+Giả định chưa chắc và phân phối gán cho nó (sửa `PRIORS` trong `scripts/xp_rates.py` khi đo được trong game):
 
-| Giả định | Bi quan | Giữa | Lạc quan |
-|---|---|---|---|
-| Stun khi trộm hụt | 5s | 3s | 1.5s |
+| Giả định | Phân phối | Giá trị dùng (P50) |
+|---|---|---|
+| Stun khi trộm hụt | tam giác 1.5s – 3s – 5s (Melvor 1: 3s) | 3.13s |
 
 
 

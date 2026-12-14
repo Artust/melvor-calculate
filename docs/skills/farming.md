@@ -179,7 +179,7 @@ Skill chạy nền: lộ trình cộng XP của mọi plot mở được ở m�
 
 ### Trung bình theo giai đoạn
 
-XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo các giả định ở cuối mục; các bảng dưới dùng kịch bản **Giữa**.
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo tần suất vào game (cuối mục); các bảng dưới dùng kịch bản **Giữa**.
 
 | Giai đoạn | XP/s Bi quan | XP/s Giữa | XP/s Lạc quan |
 |---|---|---|---|
@@ -277,7 +277,7 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 - Orchard regrow: cộng 15 lần thu hoạch thêm (mỗi lần 8h, mỗi lần cũng chờ) rồi chia đều cả vòng đời cây.
 - Không tính bệnh, sâu, tưới, compost. Bỏ Compost Bins, Mill Farm (cần shop), Distillery.
 
-Giả định chưa chắc, tách 3 kịch bản (đo được trong game thì sửa `SCENARIOS` trong `scripts/xp_rates.py`):
+Tách 3 kịch bản (sửa `SCENARIOS` trong `scripts/xp_rates.py`):
 
 | Giả định | Bi quan | Giữa | Lạc quan |
 |---|---|---|---|

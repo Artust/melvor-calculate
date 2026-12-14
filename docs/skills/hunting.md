@@ -216,14 +216,14 @@ Bẫy: Snare, Small Bird Catcher, Large Bird Net, Net, Butterfly Kit, Pitfall Tr
 
 ### Trung bình theo giai đoạn
 
-XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo các giả định ở cuối mục; các bảng dưới dùng kịch bản **Giữa**.
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Giả định chưa chắc được gán phân phối (cuối mục); con số chính là P50 (mô hình chạy với trung vị từng giả định), các khoảng từ 300 lần mô phỏng. Giả định dạng có/không thì khoảng P40–P60 có thể trùng P50.
 
-| Giai đoạn | XP/s Bi quan | XP/s Giữa | XP/s Lạc quan |
+| Giai đoạn | XP/s (P50) | Khoảng P40–P60 | Khoảng P10–P90 |
 |---|---|---|---|
-| Level 1 → 30 | 0.845 | 0.866 | 1.834 |
-| Level 30 → 60 | 1.453 | 1.481 | 3.25 |
-| Level 60 → 80 | 1.911 | 1.924 | 4.376 |
-| Level 80 → 99 | 1.941 | 1.952 | 4.457 |
+| Level 1 → 30 | 0.866 | 0.866 – 0.866 | 0.845 – 1.834 |
+| Level 30 → 60 | 1.481 | 1.481 – 1.481 | 1.453 – 3.25 |
+| Level 60 → 80 | 1.924 | 1.924 – 1.924 | 1.911 – 4.376 |
+| Level 80 → 99 | 1.952 | 1.952 – 1.952 | 1.941 – 4.457 |
 
 ### Lộ trình theo level
 
@@ -300,15 +300,15 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 ### Giả định
 
 - Một lần bắt = lần dấu (số bước trung bình × interval trung bình / tỉ lệ thành công) + đặt bẫy (interval trung bình / tỉ lệ bẫy).
-- Mặc định bẫy hụt phải lần dấu lại: suy từ việc có modifier TrappingReattemptChance (cơ hội được đặt lại bẫy).
+- Bẫy hụt có thể phải lần dấu lại (game có modifier TrappingReattemptChance = cơ hội được đặt lại bẫy, nên mặc định nhiều khả năng là phải lần dấu lại); có thể phải survey trước mỗi lượt lần dấu (+thời gian, +XP survey).
 - Không tính insight, journal, trapless, mồi; bỏ khu vực chỉ có trong quest.
 
-Giả định chưa chắc, tách 3 kịch bản (đo được trong game thì sửa `SCENARIOS` trong `scripts/xp_rates.py`):
+Giả định chưa chắc và phân phối gán cho nó (sửa `PRIORS` trong `scripts/xp_rates.py` khi đo được trong game):
 
-| Giả định | Bi quan | Giữa | Lạc quan |
-|---|---|---|---|
-| Bẫy hụt | lần dấu lại | lần dấu lại | chỉ đặt lại bẫy |
-| Survey trước mỗi lượt lần dấu | có (+thời gian, +XP survey) | không | không |
+| Giả định | Phân phối | Giá trị dùng (P50) |
+|---|---|---|
+| Bẫy hụt phải lần dấu lại | 70% có / 30% chỉ đặt lại bẫy (game có modifier TrappingReattemptChance) | có |
+| Survey trước mỗi lượt lần dấu | 30% có / 70% không | không |
 
 
 

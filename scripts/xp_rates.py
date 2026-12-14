@@ -6,7 +6,7 @@
 API: rates(skill, scenario='mid') → {'source', 'passive', 'rankings', 'progression', 'perLevel', 'stages',
 'assumptions', 'scenarios'} hoặc None (combat). Bảng chính dùng kịch bản 'mid'; 'stages' có cả low/mid/high.
 """
-import sys, os
+import sys, os, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import G, NS, MAX_LEVEL, strip, xp_for_level
 
@@ -16,17 +16,43 @@ PASSIVE = ('Farming', 'Ranching')
 # Hằng số không có trong data → 3 kịch bản; chỉnh ở đây khi đo được trong game.
 # XP Farming/Ranching luôn tính mỗi lần thu hoạch / mỗi chu kỳ (không × số sản phẩm: data cho thấy XP không tỉ lệ
 # số lượng, vd Pumpkin 12 quả 794 XP vs Cabbage 50 cây 964 XP; nếu nhân thì Ashen Tree = 7.1 triệu XP/lần).
-SCENARIOS = {
-    'low': {'thieving_stun_ms': 5000, 'hunting_retrack': 1.0, 'hunting_survey': True,
-            'checkin_h': 12, 'ranching_child_xp': False},
-    'mid': {'thieving_stun_ms': 3000, 'hunting_retrack': 1.0, 'hunting_survey': False,
+SCENARIOS = {  # chỉ Farming/Ranching dùng low/high; 'mid' cũng là giá trị nền cho các skill khác
+    'low': {'checkin_h': 12, 'ranching_child_xp': False},
+    'mid': {'thieving_stun_ms': 3000, 'hunting_retrack': 0.7, 'hunting_survey': 0.3,
             'checkin_h': 4, 'ranching_child_xp': True},
-    'high': {'thieving_stun_ms': 1500, 'hunting_retrack': 0.0, 'hunting_survey': False,
-             'checkin_h': 0, 'ranching_child_xp': True},
+    'high': {'checkin_h': 0, 'ranching_child_xp': True},
 }
 SCEN_LABEL = {'low': 'Bi quan', 'mid': 'Giữa', 'high': 'Lạc quan'}
+# Thieving/Hunting: mỗi giả định là 1 phân phối. Con số chính = P50: chạy mô hình với trung vị từng giả định
+# (giả định rời rạc như Hunting thì trung bình trộn 2 luật game thành con số không xảy ra thật → dùng trung vị).
+# P40–P60, P10–P90 lấy từ Monte Carlo.
+PRIORS = {
+    'Thieving': {'thieving_stun_ms': ('tri', 1500, 3000, 5000)},
+    'Hunting': {'hunting_retrack': ('bern', 0.7), 'hunting_survey': ('bern', 0.3)},
+}
+PRIOR_DESC = {
+    'thieving_stun_ms': ('Stun khi trộm hụt', 'tam giác 1.5s – 3s – 5s (Melvor 1: 3s)', lambda v: f'{v / 1000:.2f}s'),
+    'hunting_retrack': ('Bẫy hụt phải lần dấu lại', '70% có / 30% chỉ đặt lại bẫy (game có modifier TrappingReattemptChance)',
+                        lambda v: 'có' if v else 'không'),
+    'hunting_survey': ('Survey trước mỗi lượt lần dấu', '30% có / 70% không', lambda v: 'có' if v else 'không'),
+}
+MC_N, MC_SEED = 300, 27079290
+STEALTH_STEPS = (0, 50, 100, 200)
 STAGES = ((1, 30), (30, 60), (60, 80), (80, 99))  # [từ, đến) theo level
-ASSUME = dict(SCENARIOS['mid'])
+ASSUME = dict(SCENARIOS['mid'], thieving_stealth_bonus=0)
+
+
+def _prior_median(d):
+    if d[0] == 'bern':
+        return float(d[1] >= 0.5)
+    _, a, c, b = d
+    if (c - a) / (b - a) >= 0.5:
+        return a + ((b - a) * (c - a) / 2) ** 0.5
+    return b - ((b - a) * (b - c) / 2) ** 0.5
+
+
+def _prior_sample(d, rng):
+    return rng.triangular(d[1], d[3], d[2]) if d[0] == 'tri' else float(rng.random() < d[1])
 FARM_CATS = ('Allotments', 'Herbs', 'Trees', 'Orchard', 'Flowers')
 
 
@@ -74,7 +100,7 @@ def wiki(skill):
 # ---------------------------------------------------------------- Thieving
 def thieving_xps(r, lv):
     """XP/s ở level lv: mỗi stage cần 1 lần thành công; lần hụt tốn thêm stun."""
-    p = min(1.0, (100 + lv) / (100 + r['_perc']))
+    p = min(1.0, (100 + lv + ASSUME['thieving_stealth_bonus']) / (100 + r['_perc']))
     per_try = r['_int'] + (1 - p) * ASSUME['thieving_stun_ms'] / 1000
     secs = r['_stages'] * per_try / p
     return r['xp'] / secs, secs, p
@@ -113,8 +139,8 @@ def hunting():
         t_track = steps * track / pt
         # số lượt lần dấu mỗi lần bắt: bẫy hụt (1-pr) thì lần dấu lại với xác suất hunting_retrack
         runs = 1 + ASSUME['hunting_retrack'] * (1 - pr) / pr
-        survey_s = (loc.get('BaseSurveyInterval') or 0) / 1000 if ASSUME['hunting_survey'] else 0
-        survey_xp = (loc.get('BaseSurveyingExperience') or 0) if ASSUME['hunting_survey'] else 0
+        survey_s = (loc.get('BaseSurveyInterval') or 0) / 1000 * ASSUME['hunting_survey']  # xác suất phải survey
+        survey_xp = (loc.get('BaseSurveyingExperience') or 0) * ASSUME['hunting_survey']
         secs = runs * (t_track + survey_s) + trap / pr
         xp = (a.get('BaseExperience') or 0) + runs * survey_xp
         out.append(row(G.name(a['DisplayName']), own_level('Hunting', a.get('Requirements'), loc.get('Requirements')),
@@ -298,10 +324,6 @@ def _fmt_h(h):
 
 
 SCEN_ROWS = {  # (giả định, hàm mô tả giá trị theo kịch bản)
-    'Thieving': [('Stun khi trộm hụt', lambda a: f'{a["thieving_stun_ms"] / 1000:g}s')],
-    'Hunting': [('Bẫy hụt', lambda a: 'lần dấu lại' if a['hunting_retrack'] >= 1 else 'chỉ đặt lại bẫy' if not a['hunting_retrack']
-                 else f'{a["hunting_retrack"]:.0%} lần dấu lại'),
-                ('Survey trước mỗi lượt lần dấu', lambda a: 'có (+thời gian, +XP survey)' if a['hunting_survey'] else 'không')],
     'Farming': [('Tần suất vào game', lambda a: _fmt_h(a['checkin_h']))],
     'Ranching': [('Tần suất vào game (mua lại con khi chết)', lambda a: _fmt_h(a['checkin_h'])),
                  ('XP giai đoạn con', lambda a: '−50% (theo data)' if a['ranching_child_xp'] else '0')],
@@ -310,11 +332,12 @@ SCEN_ROWS = {  # (giả định, hàm mô tả giá trị theo kịch bản)
 ASSUMPTIONS = {
     'Thieving': ['Tỉ lệ thành công = min(1, (100 + level) / (100 + Perception)) (công thức trong guide của data); không tính stealth từ đồ/modifier.',
                  'Trộm hụt bị stun (data không ghi; Melvor 1 là 3s); bỏ qua máu mất/ăn.',
+                 'Base rate không tính stealth từ đồ (+15–40/món), sushi (+10–100), potion (+20–125), Mastery Guild (+60), Astrology (+40): vì vậy mục tiêu perception thấp (Thug) thắng rất lâu. Xem bảng "Nếu có thêm stealth".',
                  'Heist: mỗi stage cần 1 lần thành công, hụt thì thử lại stage đó; XP cộng khi xong heist.',
                  'XP/s ở bảng xếp hạng tính tại level mở; cột "XP/s @99" tính ở level 99. Lộ trình tính lại theo từng level.',
                  'Bỏ mục tiêu/khu vực chỉ hiện khi đang làm quest (Quests, Ivory Athenaeum).'],
     'Hunting': ['Một lần bắt = lần dấu (số bước trung bình × interval trung bình / tỉ lệ thành công) + đặt bẫy (interval trung bình / tỉ lệ bẫy).',
-                'Mặc định bẫy hụt phải lần dấu lại: suy từ việc có modifier TrappingReattemptChance (cơ hội được đặt lại bẫy).',
+                'Bẫy hụt có thể phải lần dấu lại (game có modifier TrappingReattemptChance = cơ hội được đặt lại bẫy, nên mặc định nhiều khả năng là phải lần dấu lại); có thể phải survey trước mỗi lượt lần dấu (+thời gian, +XP survey).',
                 'Không tính insight, journal, trapless, mồi; bỏ khu vực chỉ có trong quest.'],
     'Agility': ['XP mỗi lượt = XP của path; thời gian = tổng interval obstacle. Giả định chạy sạch (technique đủ độ khó, không hụt, không dính trap) → cận trên.',
                 'Bỏ Arena (tốn vé vào) và course chỉ có trong quest (Sunken Tower, Abyssal Vault). Không tính technique XP, Agility Mark, phần thưởng hoàn thành.'],
@@ -344,23 +367,62 @@ def _compute(skill):
     return rank, prog, per
 
 
-def rates(skill, scenario='mid'):
+def _run(skill, params):
     global ASSUME
-    runs = {}
-    for sc in (('low', 'mid', 'high') if skill in SCEN_ROWS else ('mid',)):
-        old, ASSUME = ASSUME, dict(SCENARIOS[sc])
-        try:
-            runs[sc] = _compute(skill)
-        finally:
-            ASSUME = old
-        if runs[sc] is None:
+    old, ASSUME = ASSUME, {**SCENARIOS['mid'], 'thieving_stealth_bonus': 0, **params}
+    try:
+        return _compute(skill)
+    finally:
+        ASSUME = old
+
+
+def _main_seg(prog, a, b):
+    """Action dùng nhiều level nhất trong [a, b)."""
+    best = max(prog, key=lambda g: max(0, min(g['to'] + 1, b) - max(g['from'], a)), default=None)
+    return best['name'] if best else ''
+
+
+def _pct(vals, q):
+    v = sorted(x for x in vals if x is not None)
+    return v[min(len(v) - 1, int(q * len(v)))] if v else None
+
+
+def rates(skill):
+    """Bảng chính: Thieving/Hunting = tham số trung bình; Farming/Ranching = kịch bản 'mid'; còn lại = wiki."""
+    if skill in PRIORS:
+        pri = PRIORS[skill]
+        med = {k: _prior_median(d) for k, d in pri.items()}
+        main = _run(skill, med)
+        if main is None:
             return None
-    rank, prog, per = runs.get(scenario) or runs['mid']
-    stages = [{'from': a, 'to': b, **{sc: stage_avg(r[2], a, b) for sc, r in runs.items()}} for a, b in STAGES]
-    scen = [{'n': n, **{sc: f(SCENARIOS[sc]) for sc in SCENARIOS}} for n, f in SCEN_ROWS.get(skill, [])]
-    return {'source': 'estimate' if skill in ESTIMATED else 'wiki', 'passive': skill in PASSIVE, 'rankings': rank,
-            'progression': prog, 'perLevel': per, 'stages': stages, 'scenarios': scen,
-            'assumptions': ASSUMPTIONS.get(skill, [])}
+        rng = random.Random(MC_SEED)
+        samples = [_run(skill, {k: _prior_sample(d, rng) for k, d in pri.items()})[2] for _ in range(MC_N)]
+        stages = []
+        for a, b in STAGES:
+            vals = [stage_avg(per, a, b) for per in samples]
+            stages.append({'from': a, 'to': b, 'mean': stage_avg(main[2], a, b),
+                           **{f'p{q}': _pct(vals, q / 100) for q in (10, 40, 60, 90)}})
+        scen = [{'n': PRIOR_DESC[k][0], 'dist': PRIOR_DESC[k][1], 'mean': PRIOR_DESC[k][2](med[k])} for k in pri]
+        mode = 'prior'
+        extra = {}
+        if skill == 'Thieving':
+            extra['stealth'] = []
+            runs = {b: _run(skill, {**med, 'thieving_stealth_bonus': b}) for b in STEALTH_STEPS}
+            for a, b in STAGES:
+                extra['stealth'].append({'from': a, 'to': b, **{str(k): [stage_avg(r[2], a, b), _main_seg(r[1], a, b)]
+                                                                  for k, r in runs.items()}})
+    else:
+        runs = {sc: _run(skill, SCENARIOS[sc]) for sc in (('low', 'mid', 'high') if skill in SCEN_ROWS else ('mid',))}
+        if runs['mid'] is None:
+            return None
+        main = runs['mid']
+        stages = [{'from': a, 'to': b, **{sc: stage_avg(r[2], a, b) for sc, r in runs.items()}} for a, b in STAGES]
+        scen = [{'n': n, **{sc: f(SCENARIOS[sc]) for sc in SCENARIOS}} for n, f in SCEN_ROWS.get(skill, [])]
+        mode, extra = ('scenario' if skill in SCEN_ROWS else 'single'), {}
+    rank, prog, per = main
+    return {'source': 'estimate' if skill in ESTIMATED else 'wiki', 'passive': skill in PASSIVE, 'mode': mode,
+            'rankings': rank, 'progression': prog, 'perLevel': per, 'stages': stages, 'scenarios': scen,
+            'assumptions': ASSUMPTIONS.get(skill, []), **extra}
 
 
 if __name__ == '__main__':

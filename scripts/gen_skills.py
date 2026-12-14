@@ -5,7 +5,7 @@ import sys, os, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import (G, SKILL_GROUPS, ALL_SKILLS, MAX_LEVEL, fmt_ms, fnum, pct, humanize, slug,
                  md_table, header, write_md, strip, NS)
-from xp_rates import rates, SCEN_LABEL
+from xp_rates import rates, SCEN_LABEL, MC_N, STEALTH_STEPS
 
 WARN = collections.Counter()
 BBCODE = re.compile(r'\[/?(?:color(?:=[^\]]*)?|b|i|u)\]')
@@ -976,27 +976,44 @@ def xp_section(skill):
     if any(k['note'] for k in r['rankings']):
         cols.append(('Ghi chú', 'note'))
     cols.append(('Yêu cầu khác', 'q'))
-    multi = bool(r['scenarios'])
-    st_rows, st_cols = [], [('Giai đoạn', 'g')]
+    mode = r['mode']
+    ph = lambda v: '' if v is None else x(v) + (f' ({fnum(round(v * 3600))}/giờ)' if passive else '')
+    st_rows = []
     for g in r['stages']:
-        d = {'g': f'Level {g["from"]} → {g["to"]}'}
-        for sc in ('low', 'mid', 'high'):
-            v = g.get(sc)
-            d[sc] = '' if v is None else x(v) + (f' ({fnum(round(v * 3600))}/giờ)' if passive else '')
+        d = {'g': f'Level {g["from"]} → {g["to"]}', **{k: ph(g.get(k)) for k in ('low', 'mid', 'high', 'mean')}}
+        if mode == 'prior':
+            for lo, hi in ((40, 60), (10, 90)):
+                d[f'b{lo}'] = f'{x(g[f"p{lo}"])} – {x(g[f"p{hi}"])}' if g[f'p{lo}'] is not None else ''
         st_rows.append(d)
-    st_cols += [(f'XP/s {SCEN_LABEL[sc]}', sc) for sc in ('low', 'mid', 'high')] if multi else [('XP/s trung bình', 'mid')]
-    st_txt = ('XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level.'
-              + (' Ba kịch bản theo các giả định ở cuối mục; các bảng dưới dùng kịch bản **Giữa**.' if multi else '') + '\n\n')
+    if mode == 'prior':
+        st_cols = [('Giai đoạn', 'g'), ('XP/s (P50)', 'mean'), ('Khoảng P40–P60', 'b40'), ('Khoảng P10–P90', 'b10')]
+        st_note = (f' Giả định chưa chắc được gán phân phối (cuối mục); con số chính là P50 (mô hình chạy với trung vị từng giả định), '
+                   f'các khoảng từ {MC_N} lần mô phỏng. Giả định dạng có/không thì khoảng P40–P60 có thể trùng P50.')
+    elif mode == 'scenario':
+        st_cols = [('Giai đoạn', 'g')] + [(f'XP/s {SCEN_LABEL[sc]}', sc) for sc in ('low', 'mid', 'high')]
+        st_note = ' Ba kịch bản theo tần suất vào game (cuối mục); các bảng dưới dùng kịch bản **Giữa**.'
+    else:
+        st_cols, st_note = [('Giai đoạn', 'g'), ('XP/s trung bình', 'mid')], ''
+    st_txt = 'XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level.' + st_note + '\n\n'
     body = head + sub('Trung bình theo giai đoạn', st_txt + md_table(st_rows, st_cols))
+    if r.get('stealth'):
+        rows_s = [{'g': f'Level {g["from"]} → {g["to"]}', **{k: f'{x(v[0])} ({v[1]})' for k, v in g.items() if k not in ('from', 'to')}}
+                  for g in r['stealth']]
+        body += sub('Nếu có thêm stealth', 'Cùng mô hình, cộng thêm stealth cố định (đồ, sushi, potion, Mastery Guild, Astrology). '
+                    'Ô = XP/s trung bình (mục tiêu dùng nhiều nhất trong giai đoạn).\n\n'
+                    + md_table(rows_s, [('Giai đoạn', 'g')] + [('Base' if k == 0 else f'+{k} stealth', str(k)) for k in STEALTH_STEPS]))
     body += sub('Lộ trình theo level', 'Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).\n\n' + md_table(prog, pcols))
     body += sub('Xếp hạng action', f'{len(rows)} action, xếp theo XP/s' + (' tại level mở' if skill == 'Thieving' else '') + '.\n\n'
                 + md_table(rows, cols))
     notes = r['assumptions'] if est else (G.guides[skill].get('assumptions') or [])
-    if notes or multi:
+    if notes or r['scenarios']:
         txt = '\n'.join(f'- {n}' for n in notes) + '\n\n'
-        if multi:
-            txt += 'Giả định chưa chắc, tách 3 kịch bản (đo được trong game thì sửa `SCENARIOS` trong `scripts/xp_rates.py`):\n\n'
+        if mode == 'scenario':
+            txt += 'Tách 3 kịch bản (sửa `SCENARIOS` trong `scripts/xp_rates.py`):\n\n'
             txt += md_table(r['scenarios'], [('Giả định', 'n')] + [(SCEN_LABEL[sc], sc) for sc in ('low', 'mid', 'high')])
+        elif mode == 'prior':
+            txt += 'Giả định chưa chắc và phân phối gán cho nó (sửa `PRIORS` trong `scripts/xp_rates.py` khi đo được trong game):\n\n'
+            txt += md_table(r['scenarios'], [('Giả định', 'n'), ('Phân phối', 'dist'), ('Giá trị dùng (P50)', 'mean')])
         body += sub('Giả định', txt)
     return sec('XP/giây', body)
 
