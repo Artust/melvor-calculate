@@ -1023,8 +1023,8 @@ def combat_xp_section(skill):
     band = lambda a, b, f=x: f'{f(a)} – {f(b)}' if a is not None and b is not None else ''
     head = ('**Ước tính** (data không có bảng XP cho combat): mô phỏng từng trận, mỗi quái × stance × mốc level. '
             'Base rate: không prayer, potion, modifier. Con số chính = P50 (mô hình với trung vị từng giả định); '
-            f'khoảng P40–P60 / P10–P90 từ {CR.MC_N} mẫu giả định. P50 không phải trung vị kết quả nên có thể lệch nhẹ ra ngoài '
-            'P40–P60; quái có Armour thì khoảng rất rộng vì cách tính armour chưa rõ (50/50). Giả định ở cuối mục.\n\n'
+            f'khoảng P40–P60 / P10–P90 của XP/s (từ {CR.MC_N} mẫu giả định) có trong `raw/derived/combat-rates.json`, '
+            'không hiện ở bảng. Giả định ở cuối mục.\n\n'
             'Mỗi mốc: đồ của mốc đó + quái có level trong khoảng của mốc (vd mốc 30: quái lv 21–30). Level: mọi skill combat = mốc '
             '(style level = combat level), đồ đổi mỗi 10 level. Mỗi quái × style (Melee/Ranged/Magic) 1 dòng: stance cho XP/s P50 '
             'cao nhất của skill này (tab Slayer: stance giết nhanh nhất); cột "XP/s P50 từng skill" = XP/s mọi skill stance đó cho. '
@@ -1097,11 +1097,10 @@ def combat_xp_section(skill):
                 v = r['xps'][skill]
                 out.append({**base_row(r), 'x': x(v[0]), 'b4': band(v[2], v[3]), 'b1': band(v[1], v[4])})
             if skill == 'Hitpoints':  # bảng gọn; tiêu thụ xem tab của skill theo style
-                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Stance', 'st'), ('Hitpoints XP/s (P50)', 'x'), ('P40–P60', 'b4'),
-                        ('P10–P90', 'b1'), ('XP/s P50 từng skill', 'xe'), ('Giết/giờ', 'k'), ('Chết/giờ', 'dh'), ('Nơi', 'loc')]
+                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Stance', 'st'), ('XP/s P50 từng skill', 'xe'), ('Giết/giờ', 'k'),
+                        ('Chết/giờ', 'dh'), ('Nơi', 'loc')]
             else:
-                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Stance', 'st'), ('Đồ', 'g'), (f'{skill} XP/s (P50)', 'x'),
-                        ('P40–P60', 'b4'), ('P10–P90', 'b1'), ('XP/s P50 từng skill', 'xe'), ('Giết/giờ', 'k'),
+                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Stance', 'st'), ('Đồ', 'g'), ('XP/s P50 từng skill', 'xe'), ('Giết/giờ', 'k'),
                         ('Trúng / bị trúng', 'hit'), ('Máu mất/giờ', 'tk'), (f'{fname}/giờ', 'f'),
                         (f'{fname}/giờ P10–P90', 'fb'), ('Ammo·rune/giờ', 'c'), ('Chết/giờ', 'dh'), ('Nơi', 'loc')]
             note = (' Đồ, máu mất, food, ammo/rune: xem tab XP/giây của Attack/Strength/Defence/Ranged/Magic.'
