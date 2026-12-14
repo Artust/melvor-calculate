@@ -268,14 +268,14 @@ Skill chạy nền: lộ trình cộng XP của mọi con mở được ở mỗ
 
 ### Trung bình theo giai đoạn
 
-XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo tần suất vào game (cuối mục); các bảng dưới dùng kịch bản **Giữa**.
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level.
 
-| Giai đoạn | XP/s Bi quan | XP/s Giữa | XP/s Lạc quan |
-|---|---|---|---|
-| Level 1 → 30 | 0.128 (462/giờ) | 0.139 (500/giờ) | 0.141 (507/giờ) |
-| Level 30 → 60 | 0.593 (2,135/giờ) | 0.647 (2,331/giờ) | 0.659 (2,372/giờ) |
-| Level 60 → 80 | 1.195 (4,301/giờ) | 1.305 (4,697/giờ) | 1.328 (4,779/giờ) |
-| Level 80 → 99 | 2.428 (8,739/giờ) | 2.619 (9,428/giờ) | 2.659 (9,572/giờ) |
+| Giai đoạn | XP/s trung bình |
+|---|---|
+| Level 1 → 30 | 0.139 (500/giờ) |
+| Level 30 → 60 | 0.647 (2,331/giờ) |
+| Level 60 → 80 | 1.305 (4,697/giờ) |
+| Level 80 → 99 | 2.619 (9,428/giờ) |
 
 ### Lộ trình theo level
 
@@ -338,15 +338,9 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 
 - Skill chạy nền. Bảng xếp hạng là XP/s của 1 con: XP mỗi chu kỳ sản phẩm (1h), trung bình cả đời gồm giai đoạn con và bonus XP của variant theo tỉ lệ.
 - Không nhân số sản phẩm (XP không tỉ lệ số lượng: Bee 3 sản phẩm 6 XP, Golem 6 sản phẩm 178 XP).
-- Con chết → chờ người chơi mua con mới (nửa khoảng cách giữa 2 lần vào game).
+- Giả định vào game mỗi 4h: con chết thì chờ TB 2h mới mua con mới.
 - Lộ trình: số con = số land mở × sức chứa chuồng lớn nhất mở ở level đó (giả định 1 land = 1 chuồng); bỏ qua giá mua, thức ăn, độ hài lòng.
 
-Tách 3 kịch bản (sửa `SCENARIOS` trong `scripts/xp_rates.py`):
-
-| Giả định | Bi quan | Giữa | Lạc quan |
-|---|---|---|---|
-| Tần suất vào game (mua lại con khi chết) | vào game mỗi 12h (chờ TB 6h) | vào game mỗi 4h (chờ TB 2h) | thu hoạch / mua lại ngay |
-| XP giai đoạn con | 0 | −50% (theo data) | −50% (theo data) |
 
 
 

@@ -13,16 +13,15 @@ from lib import G, NS, MAX_LEVEL, strip, xp_for_level
 ESTIMATED = ('Thieving', 'Farming', 'Ranching', 'Hunting', 'Agility')
 PASSIVE = ('Farming', 'Ranching')
 
-# Hằng số không có trong data → 3 kịch bản; chỉnh ở đây khi đo được trong game.
+# Hằng số không có trong data; chỉnh ở đây khi đo được trong game.
 # XP Farming/Ranching luôn tính mỗi lần thu hoạch / mỗi chu kỳ (không × số sản phẩm: data cho thấy XP không tỉ lệ
 # số lượng, vd Pumpkin 12 quả 794 XP vs Cabbage 50 cây 964 XP; nếu nhân thì Ashen Tree = 7.1 triệu XP/lần).
-SCENARIOS = {  # chỉ Farming/Ranching dùng low/high; 'mid' cũng là giá trị nền cho các skill khác
-    'low': {'checkin_h': 12, 'ranching_child_xp': False},
-    'mid': {'thieving_stun_ms': 3000, 'hunting_retrack': 0.7, 'hunting_survey': 0.3,
-            'checkin_h': 4, 'ranching_child_xp': True},
-    'high': {'checkin_h': 0, 'ranching_child_xp': True},
+DEFAULTS = {
+    'thieving_stun_ms': 3000, 'hunting_retrack': 0.7, 'hunting_survey': 0.3,  # Thieving/Hunting: ghi đè bởi PRIORS
+    'thieving_stealth_bonus': 0,
+    'checkin_h': 4,             # Farming/Ranching: vào game mỗi 4h → chờ TB 2h mỗi lần thu hoạch / mua lại con
+    'ranching_child_xp': True,  # giai đoạn con có XP theo bonus variant trong data (−50%)
 }
-SCEN_LABEL = {'low': 'Bi quan', 'mid': 'Giữa', 'high': 'Lạc quan'}
 # Thieving/Hunting: mỗi giả định là 1 phân phối. Con số chính = P50: chạy mô hình với trung vị từng giả định
 # (giả định rời rạc như Hunting thì trung bình trộn 2 luật game thành con số không xảy ra thật → dùng trung vị).
 # P40–P60, P10–P90 lấy từ Monte Carlo.
@@ -39,7 +38,7 @@ PRIOR_DESC = {
 MC_N, MC_SEED = 300, 27079290
 STEALTH_STEPS = (0, 50, 100, 200)
 STAGES = ((1, 30), (30, 60), (60, 80), (80, 99))  # [từ, đến) theo level
-ASSUME = dict(SCENARIOS['mid'], thieving_stealth_bonus=0)
+ASSUME = dict(DEFAULTS)
 
 
 def _prior_median(d):
@@ -319,16 +318,6 @@ def progression(skill, rank):
 
 
 # ---------------------------------------------------------------- API
-def _fmt_h(h):
-    return 'thu hoạch / mua lại ngay' if not h else f'vào game mỗi {h:g}h (chờ TB {h / 2:g}h)'
-
-
-SCEN_ROWS = {  # (giả định, hàm mô tả giá trị theo kịch bản)
-    'Farming': [('Tần suất vào game', lambda a: _fmt_h(a['checkin_h']))],
-    'Ranching': [('Tần suất vào game (mua lại con khi chết)', lambda a: _fmt_h(a['checkin_h'])),
-                 ('XP giai đoạn con', lambda a: '−50% (theo data)' if a['ranching_child_xp'] else '0')],
-}
-
 ASSUMPTIONS = {
     'Thieving': ['Tỉ lệ thành công = min(1, (100 + level) / (100 + Perception)) (công thức trong guide của data); không tính stealth từ đồ/modifier.',
                  'Trộm hụt bị stun (data không ghi; Melvor 1 là 3s); bỏ qua máu mất/ăn.',
@@ -343,12 +332,12 @@ ASSUMPTIONS = {
                 'Bỏ Arena (tốn vé vào) và course chỉ có trong quest (Sunken Tower, Abyssal Vault). Không tính technique XP, Agility Mark, phần thưởng hoàn thành.'],
     'Farming': ['Skill chạy nền: plot lớn song song. Bảng xếp hạng là XP/s của 1 plot; lộ trình cộng mọi plot mở theo level (bỏ qua giá mua plot).',
                 'XP = XP của cây cho mỗi lần thu hoạch 1 plot, không nhân số sản phẩm (trong data XP không tỉ lệ số lượng: Pumpkin 12 quả 794 XP, Cabbage 50 cây 964 XP; nếu nhân thì 1 lần Ashen Tree = 7.1 triệu XP).',
-                'Mỗi vòng cộng thời gian chờ người chơi vào thu hoạch/trồng lại = nửa khoảng cách giữa 2 lần vào game.',
+                f'Giả định vào game mỗi {DEFAULTS["checkin_h"]:g}h: mỗi lần thu hoạch cộng thêm {DEFAULTS["checkin_h"] / 2:g}h chờ người chơi thu hoạch/trồng lại.',
                 'Orchard regrow: cộng 15 lần thu hoạch thêm (mỗi lần 8h, mỗi lần cũng chờ) rồi chia đều cả vòng đời cây.',
                 'Không tính bệnh, sâu, tưới, compost. Bỏ Compost Bins, Mill Farm (cần shop), Distillery.'],
     'Ranching': ['Skill chạy nền. Bảng xếp hạng là XP/s của 1 con: XP mỗi chu kỳ sản phẩm (1h), trung bình cả đời gồm giai đoạn con và bonus XP của variant theo tỉ lệ.',
                  'Không nhân số sản phẩm (XP không tỉ lệ số lượng: Bee 3 sản phẩm 6 XP, Golem 6 sản phẩm 178 XP).',
-                 'Con chết → chờ người chơi mua con mới (nửa khoảng cách giữa 2 lần vào game).',
+                 f'Giả định vào game mỗi {DEFAULTS["checkin_h"]:g}h: con chết thì chờ TB {DEFAULTS["checkin_h"] / 2:g}h mới mua con mới.',
                  'Lộ trình: số con = số land mở × sức chứa chuồng lớn nhất mở ở level đó (giả định 1 land = 1 chuồng); bỏ qua giá mua, thức ăn, độ hài lòng.'],
 }
 
@@ -369,7 +358,7 @@ def _compute(skill):
 
 def _run(skill, params):
     global ASSUME
-    old, ASSUME = ASSUME, {**SCENARIOS['mid'], 'thieving_stealth_bonus': 0, **params}
+    old, ASSUME = ASSUME, {**DEFAULTS, **params}
     try:
         return _compute(skill)
     finally:
@@ -412,13 +401,11 @@ def rates(skill):
                 extra['stealth'].append({'from': a, 'to': b, **{str(k): [stage_avg(r[2], a, b), _main_seg(r[1], a, b)]
                                                                   for k, r in runs.items()}})
     else:
-        runs = {sc: _run(skill, SCENARIOS[sc]) for sc in (('low', 'mid', 'high') if skill in SCEN_ROWS else ('mid',))}
-        if runs['mid'] is None:
+        main = _run(skill, {})
+        if main is None:
             return None
-        main = runs['mid']
-        stages = [{'from': a, 'to': b, **{sc: stage_avg(r[2], a, b) for sc, r in runs.items()}} for a, b in STAGES]
-        scen = [{'n': n, **{sc: f(SCENARIOS[sc]) for sc in SCENARIOS}} for n, f in SCEN_ROWS.get(skill, [])]
-        mode, extra = ('scenario' if skill in SCEN_ROWS else 'single'), {}
+        stages = [{'from': a, 'to': b, 'mean': stage_avg(main[2], a, b)} for a, b in STAGES]
+        scen, mode, extra = [], 'single', {}
     rank, prog, per = main
     return {'source': 'estimate' if skill in ESTIMATED else 'wiki', 'passive': skill in PASSIVE, 'mode': mode,
             'rankings': rank, 'progression': prog, 'perLevel': per, 'stages': stages, 'scenarios': scen,
@@ -430,6 +417,6 @@ if __name__ == '__main__':
     from lib import SKILL_GROUPS
     res = {s: rates(s) for g in ('Gathering', 'Artisan') for s in SKILL_GROUPS[g]}
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'raw/derived/xp-rates.json')
-    json.dump({'scenarios': SCENARIOS, 'skills': res}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'defaults': DEFAULTS, 'priors': PRIORS, 'skills': res}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for s, r in res.items():
         print(s, r and r['source'], r and len(r['rankings']), r and len(r['progression']))

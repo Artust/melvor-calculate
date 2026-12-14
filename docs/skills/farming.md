@@ -179,14 +179,14 @@ Skill chạy nền: lộ trình cộng XP của mọi plot mở được ở m�
 
 ### Trung bình theo giai đoạn
 
-XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo tần suất vào game (cuối mục); các bảng dưới dùng kịch bản **Giữa**.
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level.
 
-| Giai đoạn | XP/s Bi quan | XP/s Giữa | XP/s Lạc quan |
-|---|---|---|---|
-| Level 1 → 30 | 0.019 (70/giờ) | 0.035 (127/giờ) | 0.061 (218/giờ) |
-| Level 30 → 60 | 0.217 (781/giờ) | 0.304 (1,094/giờ) | 0.39 (1,405/giờ) |
-| Level 60 → 80 | 0.717 (2,582/giờ) | 0.905 (3,257/giờ) | 1.068 (3,844/giờ) |
-| Level 80 → 99 | 1.382 (4,975/giờ) | 1.663 (5,987/giờ) | 1.882 (6,776/giờ) |
+| Giai đoạn | XP/s trung bình |
+|---|---|
+| Level 1 → 30 | 0.035 (127/giờ) |
+| Level 30 → 60 | 0.304 (1,094/giờ) |
+| Level 60 → 80 | 0.905 (3,257/giờ) |
+| Level 80 → 99 | 1.663 (5,987/giờ) |
 
 ### Lộ trình theo level
 
@@ -273,15 +273,10 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 
 - Skill chạy nền: plot lớn song song. Bảng xếp hạng là XP/s của 1 plot; lộ trình cộng mọi plot mở theo level (bỏ qua giá mua plot).
 - XP = XP của cây cho mỗi lần thu hoạch 1 plot, không nhân số sản phẩm (trong data XP không tỉ lệ số lượng: Pumpkin 12 quả 794 XP, Cabbage 50 cây 964 XP; nếu nhân thì 1 lần Ashen Tree = 7.1 triệu XP).
-- Mỗi vòng cộng thời gian chờ người chơi vào thu hoạch/trồng lại = nửa khoảng cách giữa 2 lần vào game.
+- Giả định vào game mỗi 4h: mỗi lần thu hoạch cộng thêm 2h chờ người chơi thu hoạch/trồng lại.
 - Orchard regrow: cộng 15 lần thu hoạch thêm (mỗi lần 8h, mỗi lần cũng chờ) rồi chia đều cả vòng đời cây.
 - Không tính bệnh, sâu, tưới, compost. Bỏ Compost Bins, Mill Farm (cần shop), Distillery.
 
-Tách 3 kịch bản (sửa `SCENARIOS` trong `scripts/xp_rates.py`):
-
-| Giả định | Bi quan | Giữa | Lạc quan |
-|---|---|---|---|
-| Tần suất vào game | vào game mỗi 12h (chờ TB 6h) | vào game mỗi 4h (chờ TB 2h) | thu hoạch / mua lại ngay |
 
 
 

@@ -5,7 +5,7 @@ import sys, os, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import (G, SKILL_GROUPS, ALL_SKILLS, MAX_LEVEL, fmt_ms, fnum, pct, humanize, slug,
                  md_table, header, write_md, strip, NS)
-from xp_rates import rates, SCEN_LABEL, MC_N, STEALTH_STEPS
+from xp_rates import rates, MC_N, STEALTH_STEPS
 
 WARN = collections.Counter()
 BBCODE = re.compile(r'\[/?(?:color(?:=[^\]]*)?|b|i|u)\]')
@@ -980,7 +980,7 @@ def xp_section(skill):
     ph = lambda v: '' if v is None else x(v) + (f' ({fnum(round(v * 3600))}/giờ)' if passive else '')
     st_rows = []
     for g in r['stages']:
-        d = {'g': f'Level {g["from"]} → {g["to"]}', **{k: ph(g.get(k)) for k in ('low', 'mid', 'high', 'mean')}}
+        d = {'g': f'Level {g["from"]} → {g["to"]}', 'mean': ph(g.get('mean'))}
         if mode == 'prior':
             for lo, hi in ((40, 60), (10, 90)):
                 d[f'b{lo}'] = f'{x(g[f"p{lo}"])} – {x(g[f"p{hi}"])}' if g[f'p{lo}'] is not None else ''
@@ -989,11 +989,8 @@ def xp_section(skill):
         st_cols = [('Giai đoạn', 'g'), ('XP/s (P50)', 'mean'), ('Khoảng P40–P60', 'b40'), ('Khoảng P10–P90', 'b10')]
         st_note = (f' Giả định chưa chắc được gán phân phối (cuối mục); con số chính là P50 (mô hình chạy với trung vị từng giả định), '
                    f'các khoảng từ {MC_N} lần mô phỏng. Giả định dạng có/không thì khoảng P40–P60 có thể trùng P50.')
-    elif mode == 'scenario':
-        st_cols = [('Giai đoạn', 'g')] + [(f'XP/s {SCEN_LABEL[sc]}', sc) for sc in ('low', 'mid', 'high')]
-        st_note = ' Ba kịch bản theo tần suất vào game (cuối mục); các bảng dưới dùng kịch bản **Giữa**.'
     else:
-        st_cols, st_note = [('Giai đoạn', 'g'), ('XP/s trung bình', 'mid')], ''
+        st_cols, st_note = [('Giai đoạn', 'g'), ('XP/s trung bình', 'mean')], ''
     st_txt = 'XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level.' + st_note + '\n\n'
     body = head + sub('Trung bình theo giai đoạn', st_txt + md_table(st_rows, st_cols))
     if r.get('stealth'):
@@ -1008,10 +1005,7 @@ def xp_section(skill):
     notes = r['assumptions'] if est else (G.guides[skill].get('assumptions') or [])
     if notes or r['scenarios']:
         txt = '\n'.join(f'- {n}' for n in notes) + '\n\n'
-        if mode == 'scenario':
-            txt += 'Tách 3 kịch bản (sửa `SCENARIOS` trong `scripts/xp_rates.py`):\n\n'
-            txt += md_table(r['scenarios'], [('Giả định', 'n')] + [(SCEN_LABEL[sc], sc) for sc in ('low', 'mid', 'high')])
-        elif mode == 'prior':
+        if mode == 'prior':
             txt += 'Giả định chưa chắc và phân phối gán cho nó (sửa `PRIORS` trong `scripts/xp_rates.py` khi đo được trong game):\n\n'
             txt += md_table(r['scenarios'], [('Giả định', 'n'), ('Phân phối', 'dist'), ('Giá trị dùng (P50)', 'mean')])
         body += sub('Giả định', txt)
