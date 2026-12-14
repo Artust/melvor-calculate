@@ -262,6 +262,17 @@ NPCs, Stalls, Locked Chests, Heists
 
 **Ước tính** từ raw data (wiki không có số cho skill này); xem giả định cuối mục, chỉnh được bằng số đo trong game. Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
 
+### Trung bình theo giai đoạn
+
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo các giả định ở cuối mục; các bảng dưới dùng kịch bản **Giữa**.
+
+| Giai đoạn | XP/s Bi quan | XP/s Giữa | XP/s Lạc quan |
+|---|---|---|---|
+| Level 1 → 30 | 2.091 | 2.258 | 2.403 |
+| Level 30 → 60 | 2.974 | 2.981 | 3.042 |
+| Level 60 → 80 | 3 | 3.025 | 3.668 |
+| Level 80 → 99 | 3.234 | 3.49 | 4.139 |
+
 ### Lộ trình theo level
 
 Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
@@ -322,10 +333,17 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 ### Giả định
 
 - Tỉ lệ thành công = min(1, (100 + level) / (100 + Perception)) (công thức trong guide của data); không tính stealth từ đồ/modifier.
-- Trộm hụt bị stun 3s (giả định, data không ghi); bỏ qua máu mất/ăn.
+- Trộm hụt bị stun (data không ghi; Melvor 1 là 3s); bỏ qua máu mất/ăn.
 - Heist: mỗi stage cần 1 lần thành công, hụt thì thử lại stage đó; XP cộng khi xong heist.
 - XP/s ở bảng xếp hạng tính tại level mở; cột "XP/s @99" tính ở level 99. Lộ trình tính lại theo từng level.
 - Bỏ mục tiêu/khu vực chỉ hiện khi đang làm quest (Quests, Ivory Athenaeum).
+
+Giả định chưa chắc, tách 3 kịch bản (đo được trong game thì sửa `SCENARIOS` trong `scripts/xp_rates.py`):
+
+| Giả định | Bi quan | Giữa | Lạc quan |
+|---|---|---|---|
+| Stun khi trộm hụt | 5s | 3s | 1.5s |
+
 
 
 ## Tools / Toolbelt

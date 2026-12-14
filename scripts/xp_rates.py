@@ -3,22 +3,30 @@
 - 12 skill có `rankings` của wiki (G.guides): dùng nguyên.
 - Thieving, Farming, Ranching, Hunting, Agility: ước tính từ raw data (wiki để trống); giả định ở ASSUME.
 
-API: rates(skill) → {'source', 'passive', 'rankings', 'progression', 'assumptions'} hoặc None (combat).
+API: rates(skill, scenario='mid') → {'source', 'passive', 'rankings', 'progression', 'perLevel', 'stages',
+'assumptions', 'scenarios'} hoặc None (combat). Bảng chính dùng kịch bản 'mid'; 'stages' có cả low/mid/high.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lib import G, NS, MAX_LEVEL, strip
+from lib import G, NS, MAX_LEVEL, strip, xp_for_level
 
 ESTIMATED = ('Thieving', 'Farming', 'Ranching', 'Hunting', 'Agility')
 PASSIVE = ('Farming', 'Ranching')
 
-# Hằng số không có trong data: chỉnh ở đây khi đo được trong game.
-ASSUME = {
-    'thieving_stun_ms': 3000,           # stun khi trộm hụt (giá trị Melvor 1)
-    'hunting_trap_fail_retracks': True,  # bẫy hụt → lần dấu lại (suy từ modifier TrappingReattemptChance)
-    'farming_xp_per_item': False,        # False: XP mỗi lần thu hoạch (data: XP không tỉ lệ số item, cây gỗ 28,500 XP × 250 log vô lý)
-    'ranching_one_enclosure_per_land': True,
+# Hằng số không có trong data → 3 kịch bản; chỉnh ở đây khi đo được trong game.
+# XP Farming/Ranching luôn tính mỗi lần thu hoạch / mỗi chu kỳ (không × số sản phẩm: data cho thấy XP không tỉ lệ
+# số lượng, vd Pumpkin 12 quả 794 XP vs Cabbage 50 cây 964 XP; nếu nhân thì Ashen Tree = 7.1 triệu XP/lần).
+SCENARIOS = {
+    'low': {'thieving_stun_ms': 5000, 'hunting_retrack': 1.0, 'hunting_survey': True,
+            'checkin_h': 12, 'ranching_child_xp': False},
+    'mid': {'thieving_stun_ms': 3000, 'hunting_retrack': 1.0, 'hunting_survey': False,
+            'checkin_h': 4, 'ranching_child_xp': True},
+    'high': {'thieving_stun_ms': 1500, 'hunting_retrack': 0.0, 'hunting_survey': False,
+             'checkin_h': 0, 'ranching_child_xp': True},
 }
+SCEN_LABEL = {'low': 'Bi quan', 'mid': 'Giữa', 'high': 'Lạc quan'}
+STAGES = ((1, 30), (30, 60), (60, 80), (80, 99))  # [từ, đến) theo level
+ASSUME = dict(SCENARIOS['mid'])
 FARM_CATS = ('Allotments', 'Herbs', 'Trees', 'Orchard', 'Flowers')
 
 
@@ -103,8 +111,12 @@ def hunting():
         trap = ((a.get('BaseMinTrapInterval') or 0) + (a.get('BaseMaxTrapInterval') or 0)) / 2000
         pt, pr = a.get('BaseTrackSuccessChance') or 1, a.get('BaseTrapSuccessChance') or 1
         t_track = steps * track / pt
-        secs = (t_track + trap) / pr if ASSUME['hunting_trap_fail_retracks'] else t_track + trap / pr
-        xp = a.get('BaseExperience') or 0
+        # số lượt lần dấu mỗi lần bắt: bẫy hụt (1-pr) thì lần dấu lại với xác suất hunting_retrack
+        runs = 1 + ASSUME['hunting_retrack'] * (1 - pr) / pr
+        survey_s = (loc.get('BaseSurveyInterval') or 0) / 1000 if ASSUME['hunting_survey'] else 0
+        survey_xp = (loc.get('BaseSurveyingExperience') or 0) if ASSUME['hunting_survey'] else 0
+        secs = runs * (t_track + survey_s) + trap / pr
+        xp = (a.get('BaseExperience') or 0) + runs * survey_xp
         out.append(row(G.name(a['DisplayName']), own_level('Hunting', a.get('Requirements'), loc.get('Requirements')),
                        xp, secs, xp / secs if secs else 0,
                        other_reqs('Hunting', a.get('Requirements'), loc.get('Requirements')), pt * pr,
@@ -157,14 +169,14 @@ def farming():
         if o.get('Category') not in cats:
             continue
         qty = (o.get('Product') or {}).get('Quantity') or 1
-        xp = (o.get('BaseExperience') or 0) * (qty if ASSUME['farming_xp_per_item'] else 1)
+        xp = o.get('BaseExperience') or 0
         secs = (o.get('BaseInterval') or 0) / 1000
         if not secs:
             continue
         n_reg = o.get('Regrows') or 0  # regrow: thêm n lần thu hoạch, mỗi lần RegrowInterval → chia đều
-        if n_reg:
-            xp *= 1 + n_reg
-            secs += n_reg * (o.get('RegrowInterval') or 0) / 1000
+        xp *= 1 + n_reg
+        secs += n_reg * (o.get('RegrowInterval') or 0) / 1000
+        secs += (1 + n_reg) * ASSUME['checkin_h'] / 2 * 3600  # chờ người chơi vào thu hoạch: TB nửa chu kỳ vào game
         note = f'{G.name(o["Category"], hint="FarmingCategory")} · {qty} sản phẩm' + (f' · regrow {o["Regrows"]}×' if o.get('Regrows') else '')
         out.append(row(G.name(o['DisplayName']), max(own_level('Farming', o.get('Requirements')), cats[o['Category']]),
                        xp, secs, xp / secs, other_reqs('Farming', o.get('Requirements')), None, note, cat=o['Category']))
@@ -203,10 +215,12 @@ def ranching():
         tot_w = sum(v.get('Weight', 0) for v in a.get('Variants') or []) or 1
         adult = sum(v.get('Weight', 0) * _xp_bonus(v['Variant']) for v in a.get('Variants') or []) / tot_w
         f = child / life
-        mult = f * (1 + _xp_bonus(a.get('BaseVariant'))) + (1 - f) * (1 + adult)
+        child_mult = (1 + _xp_bonus(a.get('BaseVariant'))) if ASSUME['ranching_child_xp'] else 0
+        mult = f * child_mult + (1 - f) * (1 + adult)
+        mult *= life / (life + ASSUME['checkin_h'] / 2 * 3.6e6)  # chết → chờ người chơi mua con mới
         out.append(row(G.name(a['DisplayName']), own_level('Ranching', a.get('Requirements')), xp, prod, xp * mult / prod,
                        other_reqs('Ranching', a.get('Requirements')), None,
-                       f'giai đoạn con {f:.0%} đời (XP ×{1 + _xp_bonus(a.get("BaseVariant")):g})', ref=NS + a['Id']))
+                       f'giai đoạn con {f:.0%} đời (XP ×{child_mult:g}), sống {life / 8.64e7:g} ngày', ref=NS + a['Id']))
     return out
 
 
@@ -219,10 +233,11 @@ def ranching_capacity(animal_ref, lv):
 
 # ---------------------------------------------------------------- progression
 def _segments(best_at):
-    """best_at(lv) → (key, name, xps, req, extra) ; gộp các level liền nhau cùng key."""
-    segs = []
+    """best_at(lv) → (key, name, xps, req, extra) ; gộp các level liền nhau cùng key. → (segs, xps theo level 1..99)"""
+    segs, per = [], []
     for lv in range(1, MAX_LEVEL + 1):
         b = best_at(lv)
+        per.append(b[2] if b else 0)
         if not b:
             continue
         key, name, xps, req, extra = b
@@ -232,7 +247,17 @@ def _segments(best_at):
             segs.append({'key': key, 'from': lv, 'to': lv, 'name': name, 'x0': xps, 'x1': xps, 'req': req, 'extra': extra})
     for s in segs:
         s.pop('key')
-    return segs
+    return segs, per
+
+
+def stage_avg(per, a, b):
+    """XP/s trung bình khi lên từ level a → b = tổng XP / tổng thời gian (None nếu có level không có action)."""
+    t = 0.0
+    for lv in range(a, b):
+        if per[lv - 1] <= 0:
+            return None
+        t += (xp_for_level(lv + 1) - xp_for_level(lv)) / per[lv - 1]
+    return (xp_for_level(b) - xp_for_level(a)) / t
 
 
 def progression(skill, rank):
@@ -268,41 +293,73 @@ def progression(skill, rank):
 
 
 # ---------------------------------------------------------------- API
+def _fmt_h(h):
+    return 'thu hoạch / mua lại ngay' if not h else f'vào game mỗi {h:g}h (chờ TB {h / 2:g}h)'
+
+
+SCEN_ROWS = {  # (giả định, hàm mô tả giá trị theo kịch bản)
+    'Thieving': [('Stun khi trộm hụt', lambda a: f'{a["thieving_stun_ms"] / 1000:g}s')],
+    'Hunting': [('Bẫy hụt', lambda a: 'lần dấu lại' if a['hunting_retrack'] >= 1 else 'chỉ đặt lại bẫy' if not a['hunting_retrack']
+                 else f'{a["hunting_retrack"]:.0%} lần dấu lại'),
+                ('Survey trước mỗi lượt lần dấu', lambda a: 'có (+thời gian, +XP survey)' if a['hunting_survey'] else 'không')],
+    'Farming': [('Tần suất vào game', lambda a: _fmt_h(a['checkin_h']))],
+    'Ranching': [('Tần suất vào game (mua lại con khi chết)', lambda a: _fmt_h(a['checkin_h'])),
+                 ('XP giai đoạn con', lambda a: '−50% (theo data)' if a['ranching_child_xp'] else '0')],
+}
+
 ASSUMPTIONS = {
     'Thieving': ['Tỉ lệ thành công = min(1, (100 + level) / (100 + Perception)) (công thức trong guide của data); không tính stealth từ đồ/modifier.',
-                 f'Trộm hụt bị stun {ASSUME["thieving_stun_ms"] / 1000:g}s (giả định, data không ghi); bỏ qua máu mất/ăn.',
+                 'Trộm hụt bị stun (data không ghi; Melvor 1 là 3s); bỏ qua máu mất/ăn.',
                  'Heist: mỗi stage cần 1 lần thành công, hụt thì thử lại stage đó; XP cộng khi xong heist.',
                  'XP/s ở bảng xếp hạng tính tại level mở; cột "XP/s @99" tính ở level 99. Lộ trình tính lại theo từng level.',
                  'Bỏ mục tiêu/khu vực chỉ hiện khi đang làm quest (Quests, Ivory Athenaeum).'],
-    'Hunting': ['Một lần bắt = lần dấu (số bước trung bình × interval trung bình / tỉ lệ thành công) + đặt bẫy (interval trung bình).',
-                'Bẫy hụt → lần dấu lại từ đầu (suy từ modifier TrappingReattemptChance); tỉ lệ cột = track × trap.' if ASSUME['hunting_trap_fail_retracks']
-                else 'Bẫy hụt → đặt bẫy lại, không lần dấu lại.',
-                'Không tính XP survey, insight, journal, trapless, mồi; bỏ khu vực chỉ có trong quest.'],
+    'Hunting': ['Một lần bắt = lần dấu (số bước trung bình × interval trung bình / tỉ lệ thành công) + đặt bẫy (interval trung bình / tỉ lệ bẫy).',
+                'Mặc định bẫy hụt phải lần dấu lại: suy từ việc có modifier TrappingReattemptChance (cơ hội được đặt lại bẫy).',
+                'Không tính insight, journal, trapless, mồi; bỏ khu vực chỉ có trong quest.'],
     'Agility': ['XP mỗi lượt = XP của path; thời gian = tổng interval obstacle. Giả định chạy sạch (technique đủ độ khó, không hụt, không dính trap) → cận trên.',
                 'Bỏ Arena (tốn vé vào) và course chỉ có trong quest (Sunken Tower, Abyssal Vault). Không tính technique XP, Agility Mark, phần thưởng hoàn thành.'],
     'Farming': ['Skill chạy nền: plot lớn song song. Bảng xếp hạng là XP/s của 1 plot; lộ trình cộng mọi plot mở theo level (bỏ qua giá mua plot).',
-                'XP mỗi lần thu hoạch = XP × số sản phẩm (giả định).' if ASSUME['farming_xp_per_item']
-                else 'XP = XP của cây cho mỗi lần thu hoạch 1 plot (không nhân số sản phẩm: trong data XP không tỉ lệ số lượng, vd Pumpkin 12 quả 794 XP, Cabbage 50 cây 964 XP). Chưa kiểm chứng trong game.',
-                'Orchard regrow: cộng 15 lần thu hoạch thêm (mỗi lần 8h) rồi chia đều cả vòng đời cây.',
-                'Không tính bệnh, sâu, tưới, compost, thời gian người chơi trồng lại. Bỏ Compost Bins, Mill Farm (cần shop), Distillery.'],
-    'Ranching': ['Skill chạy nền. Bảng xếp hạng là XP/s của 1 con: XP mỗi chu kỳ sản phẩm (giả định), trung bình cả đời gồm giai đoạn con (−50% XP) và bonus XP của variant theo tỉ lệ.',
+                'XP = XP của cây cho mỗi lần thu hoạch 1 plot, không nhân số sản phẩm (trong data XP không tỉ lệ số lượng: Pumpkin 12 quả 794 XP, Cabbage 50 cây 964 XP; nếu nhân thì 1 lần Ashen Tree = 7.1 triệu XP).',
+                'Mỗi vòng cộng thời gian chờ người chơi vào thu hoạch/trồng lại = nửa khoảng cách giữa 2 lần vào game.',
+                'Orchard regrow: cộng 15 lần thu hoạch thêm (mỗi lần 8h, mỗi lần cũng chờ) rồi chia đều cả vòng đời cây.',
+                'Không tính bệnh, sâu, tưới, compost. Bỏ Compost Bins, Mill Farm (cần shop), Distillery.'],
+    'Ranching': ['Skill chạy nền. Bảng xếp hạng là XP/s của 1 con: XP mỗi chu kỳ sản phẩm (1h), trung bình cả đời gồm giai đoạn con và bonus XP của variant theo tỉ lệ.',
+                 'Không nhân số sản phẩm (XP không tỉ lệ số lượng: Bee 3 sản phẩm 6 XP, Golem 6 sản phẩm 178 XP).',
+                 'Con chết → chờ người chơi mua con mới (nửa khoảng cách giữa 2 lần vào game).',
                  'Lộ trình: số con = số land mở × sức chứa chuồng lớn nhất mở ở level đó (giả định 1 land = 1 chuồng); bỏ qua giá mua, thức ăn, độ hài lòng.'],
 }
 
 
-def rates(skill):
+def _compute(skill):
     if skill in ESTIMATED:
         rank = {'Thieving': thieving, 'Hunting': hunting, 'Agility': agility, 'Farming': farming, 'Ranching': ranching}[skill]()
-        src = 'estimate'
     elif (G.guides.get(skill) or {}).get('rankings'):
-        rank, src = wiki(skill), 'wiki'
+        rank = wiki(skill)
     else:
         return None
     rank.sort(key=lambda r: -r['xpPerSecond'])
-    prog = progression(skill, rank)
+    prog, per = progression(skill, rank)
     for r in rank:
         r.pop('_r', None)
-    return {'source': src, 'passive': skill in PASSIVE, 'rankings': rank, 'progression': prog,
+    return rank, prog, per
+
+
+def rates(skill, scenario='mid'):
+    global ASSUME
+    runs = {}
+    for sc in (('low', 'mid', 'high') if skill in SCEN_ROWS else ('mid',)):
+        old, ASSUME = ASSUME, dict(SCENARIOS[sc])
+        try:
+            runs[sc] = _compute(skill)
+        finally:
+            ASSUME = old
+        if runs[sc] is None:
+            return None
+    rank, prog, per = runs.get(scenario) or runs['mid']
+    stages = [{'from': a, 'to': b, **{sc: stage_avg(r[2], a, b) for sc, r in runs.items()}} for a, b in STAGES]
+    scen = [{'n': n, **{sc: f(SCENARIOS[sc]) for sc in SCENARIOS}} for n, f in SCEN_ROWS.get(skill, [])]
+    return {'source': 'estimate' if skill in ESTIMATED else 'wiki', 'passive': skill in PASSIVE, 'rankings': rank,
+            'progression': prog, 'perLevel': per, 'stages': stages, 'scenarios': scen,
             'assumptions': ASSUMPTIONS.get(skill, [])}
 
 
@@ -311,6 +368,6 @@ if __name__ == '__main__':
     from lib import SKILL_GROUPS
     res = {s: rates(s) for g in ('Gathering', 'Artisan') for s in SKILL_GROUPS[g]}
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'raw/derived/xp-rates.json')
-    json.dump({'assume': ASSUME, 'skills': res}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'scenarios': SCENARIOS, 'skills': res}, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for s, r in res.items():
         print(s, r and r['source'], r and len(r['rankings']), r and len(r['progression']))

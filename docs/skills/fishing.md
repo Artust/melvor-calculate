@@ -91,6 +91,17 @@ XP is awarded after each fishing action, including junk results. Fish chance, pr
 
 _(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
 
+### Trung bình theo giai đoạn
+
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level.
+
+| Giai đoạn | XP/s trung bình |
+|---|---|
+| Level 1 → 30 | 2.339 |
+| Level 30 → 60 | 5.235 |
+| Level 60 → 80 | 9.681 |
+| Level 80 → 99 | 13.784 |
+
 ### Lộ trình theo level
 
 Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
@@ -154,6 +165,8 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 - Base rates omit modifiers and temporary events. Conditions remain in source records.
 - Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
 - Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 
 
 ## Tools / Toolbelt

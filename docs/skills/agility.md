@@ -500,6 +500,17 @@ Maps are required to be found prior to attempting._
 
 **Ước tính** từ raw data (wiki không có số cho skill này); xem giả định cuối mục, chỉnh được bằng số đo trong game. Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
 
+### Trung bình theo giai đoạn
+
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level.
+
+| Giai đoạn | XP/s trung bình |
+|---|---|
+| Level 1 → 30 | 1.45 |
+| Level 30 → 60 | 4.999 |
+| Level 60 → 80 | 12.557 |
+| Level 80 → 99 | 15.933 |
+
 ### Lộ trình theo level
 
 Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
@@ -579,6 +590,8 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 
 - XP mỗi lượt = XP của path; thời gian = tổng interval obstacle. Giả định chạy sạch (technique đủ độ khó, không hụt, không dính trap) → cận trên.
 - Bỏ Arena (tốn vé vào) và course chỉ có trong quest (Sunken Tower, Abyssal Vault). Không tính technique XP, Agility Mark, phần thưởng hoàn thành.
+
+
 
 
 ## Tools / Toolbelt

@@ -214,6 +214,17 @@ Bẫy: Snare, Small Bird Catcher, Large Bird Net, Net, Butterfly Kit, Pitfall Tr
 
 **Ước tính** từ raw data (wiki không có số cho skill này); xem giả định cuối mục, chỉnh được bằng số đo trong game. Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
 
+### Trung bình theo giai đoạn
+
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level. Ba kịch bản theo các giả định ở cuối mục; các bảng dưới dùng kịch bản **Giữa**.
+
+| Giai đoạn | XP/s Bi quan | XP/s Giữa | XP/s Lạc quan |
+|---|---|---|---|
+| Level 1 → 30 | 0.845 | 0.866 | 1.834 |
+| Level 30 → 60 | 1.453 | 1.481 | 3.25 |
+| Level 60 → 80 | 1.911 | 1.924 | 4.376 |
+| Level 80 → 99 | 1.941 | 1.952 | 4.457 |
+
 ### Lộ trình theo level
 
 Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
@@ -288,9 +299,17 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 
 ### Giả định
 
-- Một lần bắt = lần dấu (số bước trung bình × interval trung bình / tỉ lệ thành công) + đặt bẫy (interval trung bình).
-- Bẫy hụt → lần dấu lại từ đầu (suy từ modifier TrappingReattemptChance); tỉ lệ cột = track × trap.
-- Không tính XP survey, insight, journal, trapless, mồi; bỏ khu vực chỉ có trong quest.
+- Một lần bắt = lần dấu (số bước trung bình × interval trung bình / tỉ lệ thành công) + đặt bẫy (interval trung bình / tỉ lệ bẫy).
+- Mặc định bẫy hụt phải lần dấu lại: suy từ việc có modifier TrappingReattemptChance (cơ hội được đặt lại bẫy).
+- Không tính insight, journal, trapless, mồi; bỏ khu vực chỉ có trong quest.
+
+Giả định chưa chắc, tách 3 kịch bản (đo được trong game thì sửa `SCENARIOS` trong `scripts/xp_rates.py`):
+
+| Giả định | Bi quan | Giữa | Lạc quan |
+|---|---|---|---|
+| Bẫy hụt | lần dấu lại | lần dấu lại | chỉ đặt lại bẫy |
+| Survey trước mỗi lượt lần dấu | có (+thời gian, +XP survey) | không | không |
+
 
 
 ## Tools / Toolbelt

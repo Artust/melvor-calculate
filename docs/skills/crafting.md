@@ -252,6 +252,17 @@ Compare XP per completed multi-step recipe. Leather, jewellery, traps and utilit
 
 _(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
 
+### Trung bình theo giai đoạn
+
+XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level.
+
+| Giai đoạn | XP/s trung bình |
+|---|---|
+| Level 1 → 30 | 6.202 |
+| Level 30 → 60 | 19.366 |
+| Level 60 → 80 | 30.443 |
+| Level 80 → 99 | 98.238 |
+
 ### Lộ trình theo level
 
 Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
@@ -443,6 +454,8 @@ Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
 - Base rates omit modifiers and temporary events. Conditions remain in source records.
 - Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
 - Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 
 
 ## Tools / Toolbelt

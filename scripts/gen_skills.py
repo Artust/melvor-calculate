@@ -5,7 +5,7 @@ import sys, os, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import (G, SKILL_GROUPS, ALL_SKILLS, MAX_LEVEL, fmt_ms, fnum, pct, humanize, slug,
                  md_table, header, write_md, strip, NS)
-from xp_rates import rates
+from xp_rates import rates, SCEN_LABEL
 
 WARN = collections.Counter()
 BBCODE = re.compile(r'\[/?(?:color(?:=[^\]]*)?|b|i|u)\]')
@@ -976,12 +976,28 @@ def xp_section(skill):
     if any(k['note'] for k in r['rankings']):
         cols.append(('Ghi chú', 'note'))
     cols.append(('Yêu cầu khác', 'q'))
-    body = head + sub('Lộ trình theo level', 'Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).\n\n' + md_table(prog, pcols))
+    multi = bool(r['scenarios'])
+    st_rows, st_cols = [], [('Giai đoạn', 'g')]
+    for g in r['stages']:
+        d = {'g': f'Level {g["from"]} → {g["to"]}'}
+        for sc in ('low', 'mid', 'high'):
+            v = g.get(sc)
+            d[sc] = '' if v is None else x(v) + (f' ({fnum(round(v * 3600))}/giờ)' if passive else '')
+        st_rows.append(d)
+    st_cols += [(f'XP/s {SCEN_LABEL[sc]}', sc) for sc in ('low', 'mid', 'high')] if multi else [('XP/s trung bình', 'mid')]
+    st_txt = ('XP/s trung bình khi lên hết giai đoạn = tổng XP / tổng thời gian, luôn dùng action tốt nhất ở mỗi level.'
+              + (' Ba kịch bản theo các giả định ở cuối mục; các bảng dưới dùng kịch bản **Giữa**.' if multi else '') + '\n\n')
+    body = head + sub('Trung bình theo giai đoạn', st_txt + md_table(st_rows, st_cols))
+    body += sub('Lộ trình theo level', 'Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).\n\n' + md_table(prog, pcols))
     body += sub('Xếp hạng action', f'{len(rows)} action, xếp theo XP/s' + (' tại level mở' if skill == 'Thieving' else '') + '.\n\n'
                 + md_table(rows, cols))
     notes = r['assumptions'] if est else (G.guides[skill].get('assumptions') or [])
-    if notes:
-        body += sub('Giả định', '\n'.join(f'- {n}' for n in notes))
+    if notes or multi:
+        txt = '\n'.join(f'- {n}' for n in notes) + '\n\n'
+        if multi:
+            txt += 'Giả định chưa chắc, tách 3 kịch bản (đo được trong game thì sửa `SCENARIOS` trong `scripts/xp_rates.py`):\n\n'
+            txt += md_table(r['scenarios'], [('Giả định', 'n')] + [(SCEN_LABEL[sc], sc) for sc in ('low', 'mid', 'high')])
+        body += sub('Giả định', txt)
     return sec('XP/giây', body)
 
 
