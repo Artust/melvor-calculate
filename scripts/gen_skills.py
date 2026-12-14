@@ -5,6 +5,7 @@ import sys, os, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import (G, SKILL_GROUPS, ALL_SKILLS, MAX_LEVEL, fmt_ms, fnum, pct, humanize, slug,
                  md_table, header, write_md, strip, NS)
+from xp_rates import rates
 
 WARN = collections.Counter()
 BBCODE = re.compile(r'\[/?(?:color(?:=[^\]]*)?|b|i|u)\]')
@@ -933,6 +934,57 @@ def guide(skill):
     return sec('Hướng dẫn train', '_(Nguồn: guide trong game data, tiếng Anh, rút gọn.)_\n\n' + '\n'.join(out))
 
 
+# ---------------------------------------------------------------- XP/giây
+def xp_section(skill):
+    r = rates(skill)
+    if not r or not r['rankings']:
+        return ''
+    est, passive = r['source'] == 'estimate', r['passive']
+    unit = {'Farming': 'plot', 'Ranching': 'con'}.get(skill)
+    x = lambda v: fnum(v, 3) if v is not None else ''
+    warn = lambda q: f'⚠ {q}' if q else ''
+    head = ('**Ước tính** từ raw data (wiki không có số cho skill này); xem giả định cuối mục, chỉnh được bằng số đo trong game.'
+            if est else '_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_')
+    head += ' Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.\n\n'
+    if passive:
+        head += f'Skill chạy nền: lộ trình cộng XP của mọi {unit} mở được ở mỗi level, kèm XP/giờ.\n\n'
+    prog = []
+    for g in r['progression']:
+        lv = str(g['from']) if g['from'] == g['to'] else f'{g["from"]}–{g["to"]}'
+        xs = x(g['x0']) if abs(g['x0'] - g['x1']) < 5e-4 else f'{x(g["x0"])} → {x(g["x1"])}'
+        prog.append({'lv': lv, 'n': g['name'], 'x': xs, 'h': fnum(round(g['x0'] * 3600)), 'e': g['extra'], 'q': warn(g['req'])})
+    pcols = [('Level', 'lv'), ('Action tốt nhất', 'n'), ('XP/s', 'x')]
+    if passive:
+        pcols += [('XP/giờ', 'h'), (unit.capitalize(), 'e')]
+    pcols.append(('Yêu cầu khác', 'q'))
+    rows = []
+    for k in r['rankings']:
+        rows.append({'lv': k['level'], 'n': k['name'], 'xp': fnum(k['xp']), 't': fmt_ms((k['seconds'] or 0) * 1000),
+                     'p': pct(k['successChance'], 1) if k.get('successChance') not in (None, 1) else '',
+                     'x': x(k['xpPerSecond']), 'x99': x(k.get('xpPerSecond99')),
+                     'p99': pct(k.get('success99'), 1) if k.get('success99') is not None else '',
+                     'tx': fnum(k.get('techXP')), 'note': k['note'], 'q': warn(k['req'])})
+    t_lbl = {'Farming': 'Thời gian / vòng', 'Ranching': 'Chu kỳ', 'Agility': 'Thời gian / lượt'}.get(skill, 'Thời gian / lần')
+    cols = [('Lv', 'lv'), ('Action', 'n'), ('XP', 'xp'), (t_lbl, 't')]
+    if any(k.get('successChance') not in (None, 1) for k in r['rankings']):
+        cols.append(('Thành công', 'p'))
+    cols.append((f'XP/s mỗi {unit}' if unit else 'XP/s', 'x'))
+    if skill == 'Thieving':
+        cols += [('Thành công @99', 'p99'), ('XP/s @99', 'x99')]
+    if skill == 'Agility':
+        cols.append(('Technique XP', 'tx'))
+    if any(k['note'] for k in r['rankings']):
+        cols.append(('Ghi chú', 'note'))
+    cols.append(('Yêu cầu khác', 'q'))
+    body = head + sub('Lộ trình theo level', 'Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).\n\n' + md_table(prog, pcols))
+    body += sub('Xếp hạng action', f'{len(rows)} action, xếp theo XP/s' + (' tại level mở' if skill == 'Thieving' else '') + '.\n\n'
+                + md_table(rows, cols))
+    notes = r['assumptions'] if est else (G.guides[skill].get('assumptions') or [])
+    if notes:
+        body += sub('Giả định', '\n'.join(f'- {n}' for n in notes))
+    return sec('XP/giây', body)
+
+
 # ---------------------------------------------------------------- main
 def group_of(skill):
     return next(g for g, l in SKILL_GROUPS.items() if skill in l)
@@ -954,7 +1006,7 @@ def gen_skill(skill):
         body, count = RECIPE_FN[skill](skill)
         title = {'Astrology': 'Constellation & Node', 'Agility': 'Course & Obstacle', 'Hunting': 'Con mồi',
                  'Ranching': 'Động vật & Chuồng', 'Fishing': 'Điểm câu'}.get(skill, 'Recipes / Actions')
-        text += sec(title, body)
+        text += sec(title, body) + xp_section(skill)
     mg, ntasks = mastery(skill)
     text += toolbelt(skill) + mg + pets(skill) + shop(skill) + astrology_related(skill) + milestones(skill) + guide(skill)
     text = BBCODE.sub('', text)

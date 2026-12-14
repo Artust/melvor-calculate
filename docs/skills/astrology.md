@@ -384,6 +384,56 @@ Constellations grant XP and knowledge, with secondary skill requirements and eve
 _Ngoài ra có 86 observation event (flavour text)._
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–9 | Deedree | 1.333 |  |
+| 10–24 | Terra | 2.333 |  |
+| 25–34 | Ameria | 3.333 |  |
+| 35–44 | Ceedyr | 4 |  |
+| 45–54 | Iridan | 5 |  |
+| 55–69 | Syllia | 7 |  |
+| 70–79 | Arachi | 10.333 |  |
+| 80–84 | Hyden | 11.667 |  |
+| 85–89 | Vale | 13 |  |
+| 90–91 | Ko | 14 |  |
+| 92–94 | Tellus | 15 |  |
+| 95–99 | Qimican | 15.667 |  |
+
+### Xếp hạng action
+
+12 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 95 | Qimican | 47 | 3s | 15.667 |  |
+| 92 | Tellus | 45 | 3s | 15 |  |
+| 90 | Ko | 42 | 3s | 14 |  |
+| 85 | Vale | 39 | 3s | 13 |  |
+| 80 | Hyden | 35 | 3s | 11.667 |  |
+| 70 | Arachi | 31 | 3s | 10.333 |  |
+| 55 | Syllia | 21 | 3s | 7 |  |
+| 45 | Iridan | 15 | 3s | 5 |  |
+| 35 | Ceedyr | 12 | 3s | 4 |  |
+| 25 | Ameria | 10 | 3s | 3.333 |  |
+| 10 | Terra | 7 | 3s | 2.333 |  |
+| 1 | Deedree | 4 | 3s | 1.333 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

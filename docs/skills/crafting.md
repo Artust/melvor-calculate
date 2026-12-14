@@ -248,6 +248,203 @@ Compare XP per completed multi-step recipe. Leather, jewellery, traps and utilit
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–2 | Leather | 1.5 |  |
+| 3–4 | Basic Snare | 2.5 |  |
+| 5–9 | Unpowered Orb | 3 |  |
+| 10–17 | Basic Small Bird Catcher | 5 |  |
+| 18–19 | Astral Silver Topaz Amulet | 5.333 |  |
+| 20–29 | Basic Butterfly Kit | 8.5 |  |
+| 30–45 | Empty Lantern | 11.5 |  |
+| 46–52 | Basic Pitfall Trap | 18.5 |  |
+| 53–72 | Basic Large Bird Net | 27.5 |  |
+| 73–83 | Basic Spirit Box | 33 |  |
+| 84 | Black Spirit Box | 50.25 |  |
+| 85–89 | Caribou Leather | 75.5 |  |
+| 90–91 | Basic Torag Trap | 133.5 |  |
+| 92–93 | Sand Wurm Leather | 147.5 |  |
+| 94–96 | Reinforced Torag Trap | 149 |  |
+| 97–99 | Fortified Torag Trap | 186.5 |  |
+
+### Xếp hạng action
+
+155 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 97 | Fortified Torag Trap | 373 | 2s | 186.5 |  |
+| 94 | Reinforced Torag Trap | 298 | 2s | 149 |  |
+| 92 | Sand Wurm Leather | 295 | 2s | 147.5 |  |
+| 90 | Basic Torag Trap | 267 | 2s | 133.5 |  |
+| 92 | Storm Lynx Leather | 199 | 2s | 99.5 |  |
+| 90 | Torag Leather | 160 | 2s | 80 |  |
+| 85 | Caribou Leather | 151 | 2s | 75.5 |  |
+| 92 | Storm Dragonhide Leather | 103 | 2s | 51.5 |  |
+| 84 | Black Spirit Box | 201 | 4s | 50.25 |  |
+| 97 | Jadestone | 88 | 2s | 44 |  |
+| 73 | Basic Spirit Box | 66 | 2s | 33 |  |
+| 86 | Fortified Large Bird Net | 188 | 6s | 31.333 |  |
+| 90 | Diamond | 59 | 2s | 29.5 |  |
+| 73 | Reinforced Large Bird Net | 118 | 4s | 29.5 |  |
+| 85 | Studded Elk Leather Body | 624 | 22s | 28.364 |  |
+| 53 | Basic Large Bird Net | 55 | 2s | 27.5 |  |
+| 86 | Gold Black Opal Amulet | 358 | 14s | 25.571 |  |
+| 83 | Studded Elk Leather Chaps | 487 | 20s | 24.35 |  |
+| 75 | Silver Black Opal Amulet | 288 | 12s | 24 |  |
+| 86 | Gold Black Opal Ring | 333 | 14s | 23.786 |  |
+| 66 | Striped Hyena Leather | 47 | 2s | 23.5 |  |
+| 81 | Reinforced Spirit Box | 93 | 4s | 23.25 |  |
+| 88 | Fortified Pitfall Trap | 139 | 6s | 23.167 |  |
+| 98 | Astral Gold Jadestone Amulet | 362 | 16s | 22.625 |  |
+| 75 | Silver Black Opal Ring | 267 | 12s | 22.25 |  |
+| 84 | Black Dragonhide Leather | 44 | 2s | 22 |  |
+| 97 | Astral Silver Jadestone Amulet | 352 | 16s | 22 |  |
+| 92 | Astral Gold Diamond Amulet | 305 | 14s | 21.786 |  |
+| 95 | Caribou Leather Body | 522 | 24s | 21.75 |  |
+| 66 | Reinforced Pitfall Trap | 86 | 4s | 21.5 |  |
+| 90 | Astral Silver Diamond Amulet | 299 | 14s | 21.357 |  |
+| 90 | Fortified Spirit Box | 126 | 6s | 21 |  |
+| 55 | Elk Leather | 42 | 2s | 21 |  |
+| 81 | Studded Elk Leather Shield | 377 | 18s | 20.944 |  |
+| 92 | Dragonrune Snare | 166 | 8s | 20.75 |  |
+| 98 | Astral Gold Jadestone Ring | 329 | 16s | 20.562 |  |
+| 75 | Hard Elk Leather Body | 405 | 20s | 20.25 |  |
+| 97 | Astral Silver Jadestone Ring | 321 | 16s | 20.062 |  |
+| 80 | Fortified Snare | 119 | 6s | 19.833 |  |
+| 85 | Fortified Butterfly Kits | 119 | 6s | 19.833 |  |
+| 92 | Astral Gold Diamond Ring | 275 | 14s | 19.643 |  |
+| 78 | Astral Gold Emerald Amulet | 233 | 12s | 19.417 |  |
+| 98 | Gold Jadestone Amulet | 310 | 16s | 19.375 |  |
+| 90 | Astral Silver Diamond Ring | 271 | 14s | 19.357 |  |
+| 79 | Studded Elk Leather Cowl | 346 | 18s | 19.222 |  |
+| 93 | Caribou Leather Chaps | 419 | 22s | 19.045 |  |
+| 97 | Silver Jadestone Amulet | 301 | 16s | 18.812 |  |
+| 73 | Hard Elk Leather Chaps | 336 | 18s | 18.667 |  |
+| 92 | Gold Diamond Amulet | 259 | 14s | 18.5 |  |
+| 46 | Basic Pitfall Trap | 37 | 2s | 18.5 |  |
+| 90 | Silver Diamond Amulet | 254 | 14s | 18.143 |  |
+| 65 | Emerald | 36 | 2s | 18 |  |
+| 71 | Hard Elk Leather Shield | 285 | 16s | 17.812 |  |
+| 98 | Gold Jadestone Ring | 279 | 16s | 17.438 |  |
+| 78 | Astral Gold Emerald Ring | 208 | 12s | 17.333 |  |
+| 97 | Silver Jadestone Ring | 272 | 16s | 17 |  |
+| 82 | Fortified Small Bird Catcher | 102 | 6s | 17 |  |
+| 69 | Hard Elk Leather Cowl | 266 | 16s | 16.625 |  |
+| 91 | Caribou Leather Shield | 332 | 20s | 16.6 |  |
+| 92 | Gold Diamond Ring | 231 | 14s | 16.5 |  |
+| 74 | Red Dragonhide Leather | 33 | 2s | 16.5 |  |
+| 65 | Astral Silver Emerald Amulet | 198 | 12s | 16.5 |  |
+| 78 | Gold Emerald Amulet | 196 | 12s | 16.333 |  |
+| 90 | Silver Diamond Ring | 228 | 14s | 16.286 |  |
+| 67 | Hard Elk Leather Boots | 218 | 14s | 15.571 |  |
+| 89 | Caribou Leather Cowl | 311 | 20s | 15.55 |  |
+| 54 | Ironsteel Pitfall Trap | 93 | 6s | 15.5 |  |
+| 65 | Hard Elk Leather Vambraces | 215 | 14s | 15.357 |  |
+| 77 | Studded Elk Leather Boots | 245 | 16s | 15.312 |  |
+| 75 | Studded Elk Leather Vambraces | 240 | 16s | 15 |  |
+| 65 | Astral Silver Emerald Ring | 178 | 12s | 14.833 |  |
+| 66 | Blue Dragonhide Leather | 29 | 2s | 14.5 |  |
+| 80 | Fortified String | 29 | 2s | 14.5 |  |
+| 78 | Gold Emerald Ring | 173 | 12s | 14.417 |  |
+| 65 | Elk Leather Body | 255 | 18s | 14.167 |  |
+| 55 | Reinforced Butterfly Kits | 56 | 4s | 14 |  |
+| 58 | Astral Gold Ruby Amulet | 139 | 10s | 13.9 |  |
+| 65 | Silver Emerald Amulet | 166 | 12s | 13.833 |  |
+| 84 | Fortified Net | 82 | 6s | 13.667 |  |
+| 85 | Caribou Leather Vambraces | 238 | 18s | 13.222 |  |
+| 87 | Caribou Leather Boots | 229 | 18s | 12.722 |  |
+| 65 | Silver Emerald Ring | 148 | 12s | 12.333 |  |
+| 58 | Astral Gold Ruby Ring | 123 | 10s | 12.3 |  |
+| 63 | Elk Leather Chaps | 190 | 16s | 11.875 |  |
+| 58 | Gold Ruby Amulet | 116 | 10s | 11.6 |  |
+| 30 | Empty Lantern | 23 | 2s | 11.5 |  |
+| 48 | Astral Gold Sapphire Amulet | 92 | 8s | 11.5 |  |
+| 61 | Elk Leather Shield | 146 | 14s | 10.429 |  |
+| 58 | Gold Ruby Ring | 100 | 10s | 10 |  |
+| 54 | Green Dragonhide Leather | 20 | 2s | 10 |  |
+| 47 | Astral Silver Ruby Amulet | 100 | 10s | 10 |  |
+| 48 | Astral Gold Sapphire Ring | 79 | 8s | 9.875 |  |
+| 45 | Chainmail Body | 154 | 16s | 9.625 |  |
+| 48 | Gold Sapphire Amulet | 75 | 8s | 9.375 |  |
+| 38 | Astral Gold Topaz Amulet | 56 | 6s | 9.333 |  |
+| 59 | Elk Leather Cowl | 127 | 14s | 9.071 |  |
+| 47 | Ruby | 18 | 2s | 9 |  |
+| 47 | Astral Silver Ruby Ring | 88 | 10s | 8.8 |  |
+| 43 | Chainmail Chaps | 119 | 14s | 8.5 |  |
+| 44 | Reinforced Snare | 34 | 4s | 8.5 |  |
+| 20 | Basic Butterfly Kit | 17 | 2s | 8.5 |  |
+| 47 | Silver Ruby Amulet | 83 | 10s | 8.3 |  |
+| 48 | Gold Sapphire Ring | 64 | 8s | 8 |  |
+| 47 | Reinforced Small Bird Catcher | 32 | 4s | 8 |  |
+| 38 | Astral Gold Topaz Ring | 48 | 6s | 8 |  |
+| 41 | Chainmail Shield | 93 | 12s | 7.75 |  |
+| 38 | Gold Topaz Amulet | 45 | 6s | 7.5 |  |
+| 57 | Elk Leather Boots | 89 | 12s | 7.417 |  |
+| 49 | Reinforced Net | 29 | 4s | 7.25 |  |
+| 47 | Silver Ruby Ring | 72 | 10s | 7.2 |  |
+| 55 | Elk Leather Vambraces | 85 | 12s | 7.083 |  |
+| 32 | Astral Silver Sapphire Amulet | 56 | 8s | 7 |  |
+| 39 | Chainmail Cowl | 78 | 12s | 6.5 |  |
+| 38 | Gold Topaz Ring | 37 | 6s | 6.167 |  |
+| 32 | Astral Silver Sapphire Ring | 49 | 8s | 6.125 |  |
+| 35 | Studded Leather Body | 84 | 14s | 6 |  |
+| 32 | Silver Sapphire Amulet | 46 | 8s | 5.75 |  |
+| 33 | Studded Leather Chaps | 66 | 12s | 5.5 |  |
+| 37 | Chainmail Boots | 55 | 10s | 5.5 |  |
+| 18 | Astral Silver Topaz Amulet | 32 | 6s | 5.333 |  |
+| 35 | Chainmail Vambraces | 52 | 10s | 5.2 |  |
+| 31 | Studded Leather Shield | 50 | 10s | 5 |  |
+| 32 | Sapphire | 10 | 2s | 5 |  |
+| 10 | Basic Small Bird Catcher | 10 | 2s | 5 |  |
+| 23 | Basic Net | 10 | 2s | 5 |  |
+| 32 | Silver Sapphire Ring | 39 | 8s | 4.875 |  |
+| 29 | Studded Leather Cowl | 45 | 10s | 4.5 |  |
+| 18 | Astral Silver Topaz Ring | 27 | 6s | 4.5 |  |
+| 18 | Silver Topaz Amulet | 25 | 6s | 4.167 |  |
+| 22 | Hard Leather Body | 48 | 12s | 4 |  |
+| 20 | Glass Jar | 8 | 2s | 4 |  |
+| 20 | Hard Leather Chaps | 39 | 10s | 3.9 |  |
+| 27 | Studded Leather Boots | 31 | 8s | 3.875 |  |
+| 25 | Studded Leather Vambraces | 30 | 8s | 3.75 |  |
+| 18 | Silver Topaz Ring | 21 | 6s | 3.5 |  |
+| 18 | Hard Leather Shield | 26 | 8s | 3.25 |  |
+| 17 | Hard Leather Cowl | 25 | 8s | 3.125 |  |
+| 15 | Hard Leather Vambraces | 18 | 6s | 3 |  |
+| 16 | Hard Leather Boots | 18 | 6s | 3 |  |
+| 5 | Unpowered Orb | 6 | 2s | 3 |  |
+| 45 | Nightreed Braid | 12 | 4s | 3 |  |
+| 12 | Topaz | 5 | 2s | 2.5 |  |
+| 44 | Reinforced String | 5 | 2s | 2.5 |  |
+| 3 | Basic Snare | 5 | 2s | 2.5 |  |
+| 11 | Leather Body | 22 | 10s | 2.2 |  |
+| 9 | Leather Chaps | 15 | 8s | 1.875 |  |
+| 7 | Leather Shield | 11 | 6s | 1.833 |  |
+| 10 | Pack of Vials | 7 | 4s | 1.75 |  |
+| 5 | Leather Cowl | 10 | 6s | 1.667 |  |
+| 3 | Leather Boots | 6 | 4s | 1.5 |  |
+| 1 | Leather | 3 | 2s | 1.5 |  |
+| 23 | Rope | 3 | 2s | 1.5 |  |
+| 1 | Leather Vambraces | 5 | 4s | 1.25 |  |
+| 1 | Bowstring | 2 | 2s | 1 |  |
+| 3 | String | 1 | 2s | 0.5 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

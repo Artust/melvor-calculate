@@ -210,6 +210,89 @@ Bẫy: Snare, Small Bird Catcher, Large Bird Net, Net, Butterfly Kit, Pitfall Tr
 
 
 
+## XP/giây
+
+**Ước tính** từ raw data (wiki không có số cho skill này); xem giả định cuối mục, chỉnh được bằng số đo trong game. Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–4 | Wild Chicken | 0.593 |  |
+| 5–14 | Wild Cow | 0.6 |  |
+| 15–19 | Bushland Rabbit | 0.784 |  |
+| 20–22 | Green Butterfly | 0.824 |  |
+| 23–26 | Thornback Lizard | 1.062 |  |
+| 27–35 | Scamp Toad | 1.089 |  |
+| 36–39 | Swamp Snake | 1.101 |  |
+| 40–41 | Yellowtail Bird | 1.195 |  |
+| 42–44 | Steppes Rabbit | 1.228 |  |
+| 45 | Green Toad | 1.298 |  |
+| 46–54 | Giant Spider | 1.532 |  |
+| 55–56 | Skull Butterfly | 1.593 |  |
+| 57–58 | Blacktail Bird | 1.672 |  |
+| 59–61 | Black Fang Spider | 1.715 |  |
+| 62–64 | Vulture | 1.763 |  |
+| 65–72 | Striped Hyena | 1.937 |  |
+| 73–99 | Phantom | 1.952 |  |
+
+### Xếp hạng action
+
+41 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | Thành công | XP/s | Ghi chú | Yêu cầu khác |
+|---|---|---|---|---|---|---|---|
+| 73 | Phantom | 805 | 6.88m | 20% | 1.952 | Mire · track 8 bước × 9.5s @ 50%, trap 13s @ 40% |  |
+| 65 | Striped Hyena | 821 | 7.06m | 20% | 1.937 | Plains · track 7.5 bước × 10.5s @ 50%, trap 12s @ 40% |  |
+| 67 | Ghostly Butterfly | 1,076 | 9.29m | 20% | 1.93 | Mire · track 7.5 bước × 14s @ 50%, trap 13s @ 40% |  |
+| 97 | Cul Torag | 1,351 | 11.83m | 20% | 1.903 | Torag Grounds · track 9 bước × 15s @ 50%, trap 14s @ 40% | ⚠ Agility Course Completed: Torag Grounds Trail ≥ 50 |
+| 85 | Spectre | 1,359 | 11.92m | 20% | 1.901 | Mire · track 8.5 bước × 16s @ 50%, trap 14s @ 40% |  |
+| 87 | Griffin | 1,749 | 15.46m | 20% | 1.886 | Highlands · track 8.5 bước × 21s @ 50%, trap 14s @ 40% |  |
+| 71 | Wildebeast | 938 | 8.35m | 20% | 1.871 | Plains · track 7.5 bước × 12.5s @ 50%, trap 13s @ 40% |  |
+| 86 | Night Raven | 1,013 | 9.04m | 20% | 1.867 | Moonlit Hills · track 8.5 bước × 12s @ 50%, trap 13s @ 40% | ⚠ Astrology Times Event Observed: Moonlit Hills of Ceedyr ≥ 1 |
+| 75 | Raptor | 615 | 5.54m | 20% | 1.85 | Highlands · track 8 bước × 7.5s @ 50%, trap 13s @ 40% |  |
+| 80 | Spirit | 975 | 8.88m | 20% | 1.831 | Mire · track 8 bước × 12.5s @ 50%, trap 13s @ 40% |  |
+| 90 | Belra Torag | 990 | 9.08m | 20% | 1.817 | Torag Grounds · track 8.5 bước × 12s @ 50%, trap 14s @ 40% | ⚠ Agility Course Completed: Torag Grounds Trail ≥ 50 |
+| 81 | Giant Eagle | 1,244 | 11.52m | 20% | 1.8 | Highlands · track 8.5 bước × 15.5s @ 50%, trap 13s @ 40% |  |
+| 94 | Fin Torag | 1,272 | 11.83m | 20% | 1.792 | Torag Grounds · track 9 bước × 15s @ 50%, trap 14s @ 40% | ⚠ Agility Course Completed: Torag Grounds Trail ≥ 50 |
+| 80 | Wild Caribou | 1,168 | 10.88m | 20% | 1.79 | Plains · track 8 bước × 15.5s @ 50%, trap 13s @ 40% |  |
+| 83 | Scabjaw Beast | 1,502 | 14m | 20% | 1.788 | Plains · track 8.5 bước × 19s @ 50%, trap 13s @ 40% |  |
+| 78 | Blood Hawk | 843 | 7.88m | 20% | 1.784 | Highlands · track 8 bước × 11s @ 50%, trap 13s @ 40% |  |
+| 83 | Crescent Butterfly | 1,175 | 10.98m | 20% | 1.784 | Moonlit Hills · track 8.5 bước × 15s @ 50%, trap 8.5s @ 40% | ⚠ Astrology Times Event Observed: Moonlit Hills of Ceedyr ≥ 1 |
+| 92 | Gar Torag | 1,262 | 11.83m | 20% | 1.777 | Torag Grounds · track 9 bước × 15s @ 50%, trap 14s @ 40% | ⚠ Agility Course Completed: Torag Grounds Trail ≥ 50 |
+| 96 | Shadow Fox | 1,456 | 13.71m | 20% | 1.77 | Moonlit Hills · track 9 bước × 17.5s @ 50%, trap 14s @ 40% | ⚠ Astrology Times Event Observed: Moonlit Hills of Ceedyr ≥ 1 |
+| 62 | Vulture | 681 | 6.44m | 20% | 1.763 | Plains · track 7.5 bước × 9.5s @ 50%, trap 12s @ 40% |  |
+| 92 | Moonscale Gecko | 958 | 9.21m | 20% | 1.734 | Moonlit Hills · track 9 bước × 11.5s @ 50%, trap 14s @ 40% | ⚠ Astrology Times Event Observed: Moonlit Hills of Ceedyr ≥ 1 |
+| 59 | Black Fang Spider | 866 | 8.42m | 20% | 1.715 | Thicket · track 7 bước × 13.5s @ 50%, trap 13s @ 40% |  |
+| 57 | Blacktail Bird | 694 | 6.92m | 20% | 1.672 | Thicket · track 7 bước × 11s @ 50%, trap 12s @ 40% |  |
+| 55 | Skull Butterfly | 661 | 6.92m | 20% | 1.593 | Thicket · track 7 bước × 11s @ 50%, trap 12s @ 40% |  |
+| 46 | Giant Spider | 295 | 3.21m | 20% | 1.532 | Thicket · track 6.5 bước × 5s @ 50%, trap 12s @ 40% |  |
+| 51 | Wild Wolf | 610 | 6.96m | 20% | 1.461 | Steppes · track 6.5 bước × 12s @ 50%, trap 11s @ 40% |  |
+| 53 | Harpy | 798 | 9.17m | 20% | 1.451 | Steppes · track 6.5 bước × 16s @ 50%, trap 12s @ 40% |  |
+| 47 | Wild Elk | 438 | 5.06m | 20% | 1.442 | Steppes · track 6.5 bước × 8.5s @ 50%, trap 11s @ 40% |  |
+| 45 | Green Toad | 605 | 7.77m | 20% | 1.298 | Swamps · track 6.5 bước × 13.5s @ 50%, trap 11s @ 40% |  |
+| 42 | Steppes Rabbit | 453 | 6.15m | 20% | 1.228 | Steppes · track 6.5 bước × 10.5s @ 50%, trap 11s @ 40% |  |
+| 40 | Yellowtail Bird | 445 | 6.21m | 20% | 1.195 | Swamps · track 6 bước × 11.5s @ 50%, trap 11s @ 40% |  |
+| 36 | Swamp Snake | 333 | 5.04m | 20% | 1.101 | Swamps · track 5.5 bước × 10s @ 50%, trap 11s @ 40% |  |
+| 27 | Scamp Toad | 162 | 2.48m | 20% | 1.089 | Swamps · track 5.5 bước × 4.5s @ 50%, trap 10s @ 40% |  |
+| 23 | Thornback Lizard | 231 | 3.62m | 20% | 1.062 | Woodlands · track 5.5 bước × 7s @ 50%, trap 10s @ 40% |  |
+| 33 | Wild Boar | 395 | 6.6m | 20% | 0.997 | Woodlands · track 5.5 bước × 13.5s @ 50%, trap 10s @ 40% |  |
+| 20 | Green Butterfly | 175 | 3.54m | 20% | 0.824 | Woodlands · track 5 bước × 7.5s @ 50%, trap 10s @ 40% |  |
+| 25 | Bluetail Bird | 211 | 4.31m | 20% | 0.815 | Woodlands · track 5.5 bước × 8.5s @ 50%, trap 10s @ 40% |  |
+| 15 | Bushland Rabbit | 194 | 4.12m | 20% | 0.784 | Bushlands · track 4.5 bước × 10s @ 50%, trap 9s @ 40% |  |
+| 5 | Wild Cow | 108 | 3m | 20% | 0.6 | Bushlands · track 4.5 bước × 7s @ 50%, trap 9s @ 40% |  |
+| 1 | Wild Chicken | 80 | 2.25m | 20% | 0.593 | Bushlands · track 4.5 bước × 5s @ 50%, trap 9s @ 40% |  |
+| 10 | Greentail Bird | 118 | 3.38m | 20% | 0.583 | Bushlands · track 4.5 bước × 8s @ 50%, trap 9s @ 40% |  |
+
+### Giả định
+
+- Một lần bắt = lần dấu (số bước trung bình × interval trung bình / tỉ lệ thành công) + đặt bẫy (interval trung bình).
+- Bẫy hụt → lần dấu lại từ đầu (suy từ modifier TrappingReattemptChance); tỉ lệ cột = track × trap.
+- Không tính XP survey, insight, journal, trapless, mồi; bỏ khu vực chỉ có trong quest.
+
+
 ## Tools / Toolbelt
 
 ### Slot

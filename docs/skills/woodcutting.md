@@ -55,6 +55,57 @@ Each swing deals one base damage and XP arrives when the tree falls. Compare XP 
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–4 | Normal Tree | 1 |  |
+| 5–9 | Flax Bush | 1.5 |  |
+| 10–24 | Oak Tree | 2 |  |
+| 25–34 | Willow Tree | 3.4 |  |
+| 35–44 | Teak Tree | 3.667 |  |
+| 45–54 | Maple Tree | 4.375 |  |
+| 55–59 | Mahogany Tree | 5.1 |  |
+| 60–74 | Yew Tree | 5.929 |  |
+| 75–79 | Magic Tree | 6.75 |  |
+| 80–99 | Ashen Tree | 8.643 | ⚠ Agility Course Completed: Ashen Lands Trail ≥ 50 |
+
+### Xếp hạng action
+
+15 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 80 | Ashen Tree | 121 | 14s | 8.643 | ⚠ Agility Course Completed: Ashen Lands Trail ≥ 50 |
+| 75 | Magic Tree | 135 | 20s | 6.75 |  |
+| 85 | Hard Oak Tree | 146 | 22s | 6.636 |  |
+| 92 | Redwood Tree | 168 | 26s | 6.462 |  |
+| 80 | Duskleaf Bush | 12 | 2s | 6 |  |
+| 60 | Yew Tree | 83 | 14s | 5.929 |  |
+| 55 | Mahogany Tree | 51 | 10s | 5.1 |  |
+| 45 | Maple Tree | 35 | 8s | 4.375 |  |
+| 50 | Spikemoss Shrub | 8 | 2s | 4 |  |
+| 35 | Teak Tree | 22 | 6s | 3.667 |  |
+| 25 | Willow Tree | 17 | 5s | 3.4 |  |
+| 10 | Oak Tree | 8 | 4s | 2 |  |
+| 20 | Ambervine Bush | 4 | 2s | 2 |  |
+| 5 | Flax Bush | 3 | 2s | 1.5 |  |
+| 1 | Normal Tree | 3 | 3s | 1 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

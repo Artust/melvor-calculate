@@ -260,6 +260,75 @@ Enclosure capacity, food, treats, satisfaction, maturity and lifespan govern the
 
 
 
+## XP/giây
+
+**Ước tính** từ raw data (wiki không có số cho skill này); xem giả định cuối mục, chỉnh được bằng số đo trong game. Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+Skill chạy nền: lộ trình cộng XP của mọi con mở được ở mỗi level, kèm XP/giờ.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | XP/giờ | Con | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 1 | Sheep | 0.018 | 65 | 2 con (1 land × 2) |  |
+| 2–4 | Sheep | 0.027 | 97 | 3 con (1 land × 3) |  |
+| 5–9 | Sheep | 0.054 | 194 | 6 con (2 land × 3) |  |
+| 10–14 | Sheep | 0.108 | 388 | 12 con (3 land × 4) |  |
+| 15–19 | Cow | 0.156 | 562 | 16 con (4 land × 4) |  |
+| 20–24 | Cow | 0.195 | 703 | 20 con (5 land × 4) |  |
+| 25–29 | Chicken | 0.245 | 884 | 30 con (5 land × 6) |  |
+| 30–34 | Chicken | 0.294 | 1,060 | 36 con (6 land × 6) |  |
+| 35–39 | Chicken | 0.393 | 1,414 | 48 con (6 land × 8) |  |
+| 40–44 | Chicken | 0.458 | 1,649 | 56 con (7 land × 8) |  |
+| 45–49 | Chicken | 0.573 | 2,062 | 70 con (7 land × 10) |  |
+| 50–59 | Pig | 0.844 | 3,040 | 80 con (8 land × 10) |  |
+| 60–64 | Pig | 0.95 | 3,420 | 90 con (9 land × 10) |  |
+| 65–69 | Pig | 1.14 | 4,104 | 108 con (9 land × 12) |  |
+| 70–74 | Pig | 1.267 | 4,560 | 120 con (10 land × 12) |  |
+| 75–79 | Chicken | 1.62 | 5,831 | 198 con (11 land × 18) |  |
+| 80–84 | Pig | 1.9 | 6,840 | 180 con (12 land × 15) |  |
+| 85–89 | Chicken | 2.127 | 7,657 | 260 con (13 land × 20) |  |
+| 90–91 | Chicken | 2.291 | 8,246 | 280 con (14 land × 20) |  |
+| 92 | Chicken | 2.52 | 9,071 | 308 con (14 land × 22) |  |
+| 93–94 | Pig | 2.66 | 9,576 | 252 con (14 land × 18) |  |
+| 95–97 | Caribou | 3.61 | 12,996 | 180 con (15 land × 12) | ⚠ Hunting Animal Species Trapped: Tame Caribou ≥ 1 |
+| 98–99 | Jadestone Golem | 4.228 | 15,219 | 90 con (15 land × 6) | ⚠ Mining 99 |
+
+### Xếp hạng action
+
+20 action, xếp theo XP/s.
+
+| Lv | Action | XP | Chu kỳ | XP/s mỗi con | Ghi chú | Yêu cầu khác |
+|---|---|---|---|---|---|---|
+| 98 | Jadestone Golem | 178 | 1h | 0.047 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Mining 99 |
+| 96 | Diamond Golem | 170 | 1h | 0.045 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Mining 99 |
+| 95 | Emerald Golem | 162 | 1h | 0.043 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Mining 99 |
+| 94 | Ruby Golem | 154 | 1h | 0.041 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Mining 99 |
+| 93 | Sapphire Golem | 146 | 1h | 0.039 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Mining 99 |
+| 92 | Topaz Golem | 138 | 1h | 0.036 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Mining 99 |
+| 86 | Black Dragon | 127 | 1h | 0.034 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Enemy Tasks Completed Black Dragon ≥ 1 |
+| 82 | Red Dragon | 124 | 1h | 0.033 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Enemy Tasks Completed Red Dragon ≥ 1 |
+| 78 | Blue Dragon | 120 | 1h | 0.032 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Enemy Tasks Completed Blue Dragon ≥ 1 |
+| 75 | Green Dragon | 116 | 1h | 0.031 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Enemy Tasks Completed Green Dragon ≥ 1 |
+| 80 | Caribou | 76 | 1h | 0.02 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Hunting Animal Species Trapped: Tame Caribou ≥ 1 |
+| 70 | Wolf | 68 | 1h | 0.018 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Enemy Tasks Completed Wolf ≥ 1 |
+| 55 | Elk | 52 | 1h | 0.014 | giai đoạn con 10% đời (XP ×0.5) | ⚠ Hunting Animal Species Trapped: Tame Elk ≥ 1 |
+| 35 | Pig | 40 | 1h | 0.011 | giai đoạn con 10% đời (XP ×0.5) |  |
+| 15 | Cow | 37 | 1h | 0.01 | giai đoạn con 10% đời (XP ×0.5) |  |
+| 1 | Sheep | 34 | 1h | 0.009 | giai đoạn con 10% đời (XP ×0.5) |  |
+| 5 | Chicken | 31 | 1h | 0.008 | giai đoạn con 10% đời (XP ×0.5) |  |
+| 45 | Silkworm | 8 | 1h | 0.002 | giai đoạn con 10% đời (XP ×0.5) |  |
+| 60 | Mealworm | 8 | 1h | 0.002 | giai đoạn con 10% đời (XP ×0.5) |  |
+| 25 | Bee | 6 | 1h | 0.002 | giai đoạn con 10% đời (XP ×0.5) |  |
+
+### Giả định
+
+- Skill chạy nền. Bảng xếp hạng là XP/s của 1 con: XP mỗi chu kỳ sản phẩm (giả định), trung bình cả đời gồm giai đoạn con (−50% XP) và bonus XP của variant theo tỉ lệ.
+- Lộ trình: số con = số land mở × sức chứa chuồng lớn nhất mở ở level đó (giả định 1 land = 1 chuồng); bỏ qua giá mua, thức ăn, độ hài lòng.
+
+
 ## Tools / Toolbelt
 
 ### Slot

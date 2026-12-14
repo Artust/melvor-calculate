@@ -268,6 +268,194 @@ The verified base cycle is preparing + heating + stirring + ten times bottling i
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–14 | Woodcutting Potion P1-A | 0.1 |  |
+| 15–24 | Illness Cure Potion P1-A | 0.267 |  |
+| 25–29 | Slow Potion P1-A | 0.367 |  |
+| 30–34 | Fishing Potion P2-A | 0.429 | ⚠ Herblore Item Gained: Fishing Potion P1-A ≥ 250 |
+| 35–44 | Prayer Potion P1-A | 0.6 |  |
+| 45–54 | Ranged Potion P2-A | 0.64 | ⚠ Herblore Item Gained: Ranged Potion P1-A ≥ 1,000 |
+| 55–59 | Slow Potion P2-A | 1.133 | ⚠ Herblore Item Gained: Slow Potion P1-A ≥ 2,500 |
+| 60–84 | Prayer Potion P2-A | 2.067 | ⚠ Herblore Item Gained: Prayer Potion P1-A ≥ 1,000 |
+| 85–91 | Super Mining Potion P2-A | 2.567 | ⚠ Herblore Item Gained: Super Mining Potion P1-A ≥ 15,000 |
+| 92–99 | Super Cooking Potion P2-A | 3.2 | ⚠ Herblore Item Gained: Super Cooking Potion P1-A ≥ 10,000 |
+
+### Xếp hạng action
+
+152 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 92 | Super Cooking Potion P2-A | 160 | 50s | 3.2 | ⚠ Herblore Item Gained: Super Cooking Potion P1-A ≥ 10,000 |
+| 92 | Super Cooking Potion P2-B | 160 | 50s | 3.2 | ⚠ Herblore Item Gained: Super Cooking Potion P1-A ≥ 10,000 |
+| 85 | Super Mining Potion P2-A | 77 | 30s | 2.567 | ⚠ Herblore Item Gained: Super Mining Potion P1-A ≥ 15,000 |
+| 85 | Super Mining Potion P2-B | 77 | 30s | 2.567 | ⚠ Herblore Item Gained: Super Mining Potion P1-A ≥ 15,000 |
+| 92 | Super Crafting Potion P2-A | 88 | 40s | 2.2 | ⚠ Herblore Item Gained: Super Crafting Potion P1-A ≥ 20,000 |
+| 92 | Super Crafting Potion P2-B | 88 | 40s | 2.2 | ⚠ Herblore Item Gained: Super Crafting Potion P1-A ≥ 20,000 |
+| 96 | Super Thieving Potion P2-A | 99 | 45s | 2.2 | ⚠ Herblore Item Gained: Super Thieving Potion P1-A ≥ 10,000 |
+| 96 | Super Thieving Potion P2-B | 99 | 45s | 2.2 | ⚠ Herblore Item Gained: Super Thieving Potion P1-A ≥ 10,000 |
+| 92 | Super Ranching Potion P2-A | 120 | 55s | 2.182 | ⚠ Herblore Item Gained: Super Ranching Potion P1-A ≥ 5,500 |
+| 92 | Super Ranching Potion P2-B | 120 | 55s | 2.182 | ⚠ Herblore Item Gained: Super Ranching Potion P1-A ≥ 5,500 |
+| 60 | Prayer Potion P2-A | 62 | 30s | 2.067 | ⚠ Herblore Item Gained: Prayer Potion P1-A ≥ 1,000 |
+| 60 | Prayer Potion P2-B | 62 | 30s | 2.067 | ⚠ Herblore Item Gained: Prayer Potion P1-A ≥ 1,000 |
+| 96 | Super Prayer Potion P2-A | 140 | 1.17m | 2 | ⚠ Herblore Item Gained: Super Prayer Potion P1-A ≥ 20,000 |
+| 96 | Super Prayer Potion P2-B | 140 | 1.17m | 2 | ⚠ Herblore Item Gained: Super Prayer Potion P1-A ≥ 20,000 |
+| 85 | Super Fishing Potion P2-A | 137 | 1.17m | 1.957 | ⚠ Herblore Item Gained: Super Fishing Potion P1-A ≥ 4,000 |
+| 85 | Super Fishing Potion P2-B | 137 | 1.17m | 1.957 | ⚠ Herblore Item Gained: Super Fishing Potion P1-A ≥ 4,000 |
+| 92 | Super Melee Potion P2-A | 97 | 50s | 1.94 | ⚠ Herblore Item Gained: Super Melee Potion P1-A ≥ 25,000 |
+| 92 | Super Melee Potion P2-B | 97 | 50s | 1.94 | ⚠ Herblore Item Gained: Super Melee Potion P1-A ≥ 25,000 |
+| 80 | Super Cooking Potion P1-A | 89 | 50s | 1.78 | ⚠ Mua shop "Super Potion Research" |
+| 92 | Super Astrology Potion P2-A | 77 | 45s | 1.711 | ⚠ Herblore Item Gained: Super Astrology Potion P1-A ≥ 15,000 |
+| 92 | Super Astrology Potion P2-B | 77 | 45s | 1.711 | ⚠ Herblore Item Gained: Super Astrology Potion P1-A ≥ 15,000 |
+| 85 | Super Woodcutting Potion P2-A | 45 | 30s | 1.5 | ⚠ Herblore Item Gained: Super Woodcutting Potion P1-A ≥ 40,000 |
+| 85 | Super Woodcutting Potion P2-B  | 45 | 30s | 1.5 | ⚠ Herblore Item Gained: Super Woodcutting Potion P1-A ≥ 40,000 |
+| 94 | Super Slow Potion P2-A | 90 | 1m | 1.5 | ⚠ Herblore Item Gained: Super Slow Potion P1-A ≥ 25,000 |
+| 94 | Super Slow Potion P2-B | 90 | 1m | 1.5 | ⚠ Herblore Item Gained: Super Slow Potion P1-A ≥ 25,000 |
+| 94 | Super Ward Breaker Potion P2-A | 74 | 50s | 1.48 | ⚠ Herblore Item Gained: Super Ward Breaker Potion P1-A ≥ 10,000 |
+| 94 | Super Ward Breaker Potion P2-B | 74 | 50s | 1.48 | ⚠ Herblore Item Gained: Super Ward Breaker Potion P1-A ≥ 10,000 |
+| 96 | Super Beastcrafting Potion P2-A | 50 | 35s | 1.429 | ⚠ Herblore Item Gained: Super Beastcrafting Potion P1-A ≥ 22,000 |
+| 96 | Super Beastcrafting Potion P2-B | 50 | 35s | 1.429 | ⚠ Herblore Item Gained: Super Beastcrafting Potion P1-A ≥ 22,000 |
+| 70 | Super Mining Potion P1-A | 41 | 30s | 1.367 | ⚠ Mua shop "Super Potion Research" |
+| 90 | Super Thieving Potion P1-A | 61 | 45s | 1.356 | ⚠ Mua shop "Super Potion Research" |
+| 96 | Super Slayer Potion P2-A | 54 | 40s | 1.35 | ⚠ Herblore Item Gained: Super Slayer Potion P1-A ≥ 20,000 |
+| 96 | Super Slayer Potion P2-B | 54 | 40s | 1.35 | ⚠ Herblore Item Gained: Super Slayer Potion P1-A ≥ 20,000 |
+| 90 | Super Prayer Potion P1-A | 92 | 1.17m | 1.314 | ⚠ Mua shop "Super Potion Research" |
+| 60 | Slayer Potion P2-A | 39 | 30s | 1.3 | ⚠ Herblore Item Gained: Slayer Potion P1-A ≥ 750 |
+| 60 | Slayer Potion P2-B | 39 | 30s | 1.3 | ⚠ Herblore Item Gained: Slayer Potion P1-A ≥ 750 |
+| 80 | Super Crafting Potion P1-A | 51 | 40s | 1.275 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Melee Potion P1-A | 60 | 50s | 1.2 | ⚠ Mua shop "Super Potion Research" |
+| 92 | Super Farming Potion P2-A | 176 | 2.5m | 1.173 | ⚠ Herblore Item Gained: Super Farming Potion P1-A ≥ 1,000 |
+| 92 | Super Farming Potion P2-B | 176 | 2.5m | 1.173 | ⚠ Herblore Item Gained: Super Farming Potion P1-A ≥ 1,000 |
+| 60 | Beastcrafting Potion P2-A | 40 | 35s | 1.143 | ⚠ Herblore Item Gained: Beastcrafting Potion P1-A ≥ 1,000 |
+| 60 | Beastcrafting Potion P2-B | 40 | 35s | 1.143 | ⚠ Herblore Item Gained: Beastcrafting Potion P1-A ≥ 1,000 |
+| 55 | Slow Potion P2-A | 34 | 30s | 1.133 | ⚠ Herblore Item Gained: Slow Potion P1-A ≥ 2,500 |
+| 55 | Slow Potion P2-B | 34 | 30s | 1.133 | ⚠ Herblore Item Gained: Slow Potion P1-A ≥ 2,500 |
+| 92 | Super Smithing Potion P2-A | 44 | 40s | 1.1 | ⚠ Herblore Item Gained: Super Smithing Potion P1-A ≥ 20,000 |
+| 92 | Super Smithing Potion P2-B | 44 | 40s | 1.1 | ⚠ Herblore Item Gained: Super Smithing Potion P1-A ≥ 20,000 |
+| 92 | Super Hunting Potion P2-A | 132 | 2m | 1.1 | ⚠ Herblore Item Gained: Super Hunting Potion P1-A ≥ 1,800 |
+| 92 | Super Hunting Potion P2-B | 132 | 2m | 1.1 | ⚠ Herblore Item Gained: Super Hunting Potion P1-A ≥ 1,800 |
+| 55 | Resilience Potion P2-A | 33 | 30s | 1.1 | ⚠ Herblore Item Gained: Resilience Potion P1-A ≥ 800 |
+| 55 | Resilience Potion P2-B | 33 | 30s | 1.1 | ⚠ Herblore Item Gained: Resilience Potion P1-A ≥ 800 |
+| 92 | Super Herblore Potion P2-A | 53 | 50s | 1.06 | ⚠ Herblore Item Gained: Super Herblore Potion P1-A ≥ 20,000 |
+| 92 | Super Herblore Potion P2-B | 53 | 50s | 1.06 | ⚠ Herblore Item Gained: Super Herblore Potion P1-A ≥ 20,000 |
+| 70 | Super Fishing Potion P1-A | 74 | 1.17m | 1.057 | ⚠ Mua shop "Super Potion Research" |
+| 90 | Super Beastcrafting Potion P1-A | 37 | 35s | 1.057 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Ranching Potion P1-A | 58 | 55s | 1.055 | ⚠ Mua shop "Super Potion Research" |
+| 94 | Super Resilience Potion P2-A | 58 | 55s | 1.055 | ⚠ Herblore Item Gained: Super Resilience Potion P1-A ≥ 12,500 |
+| 94 | Super Resilience Potion P2-B | 58 | 55s | 1.055 | ⚠ Herblore Item Gained: Super Resilience Potion P1-A ≥ 12,500 |
+| 92 | Super Fletching Potion P2-A | 42 | 40s | 1.05 | ⚠ Herblore Item Gained: Super Fletching Potion P1-A ≥ 20,000 |
+| 92 | Super Fletching Potion P2-B | 42 | 40s | 1.05 | ⚠ Herblore Item Gained: Super Fletching Potion P1-A ≥ 20,000 |
+| 60 | Thieving Potion P2-A | 45 | 45s | 1 | ⚠ Herblore Item Gained: Thieving Potion P1-A ≥ 750 |
+| 60 | Thieving Potion P2-B | 45 | 45s | 1 | ⚠ Herblore Item Gained: Thieving Potion P1-A ≥ 750 |
+| 92 | Super Runecrafting Potion P2-A | 40 | 40s | 1 | ⚠ Herblore Item Gained: Super Runecrafting Potion P1-A ≥ 20,000 |
+| 92 | Super Runecrafting Potion P2-B | 40 | 40s | 1 | ⚠ Herblore Item Gained: Super Runecrafting Potion P1-A ≥ 20,000 |
+| 92 | Super Ranged Potion P2-A | 50 | 50s | 1 | ⚠ Herblore Item Gained: Super Ranged Potion P1-A ≥ 25,000 |
+| 92 | Super Ranged Potion P2-B | 50 | 50s | 1 | ⚠ Herblore Item Gained: Super Ranged Potion P1-A ≥ 25,000 |
+| 92 | Super Magic Potion P2-A | 50 | 50s | 1 | ⚠ Herblore Item Gained: Super Magic Potion P1-A ≥ 25,000 |
+| 92 | Super Magic Potion P2-B | 50 | 50s | 1 | ⚠ Herblore Item Gained: Super Magic Potion P1-A ≥ 25,000 |
+| 85 | Super Slow Potion P1-A | 60 | 1m | 1 | ⚠ Mua shop "Super Potion Research" |
+| 82 | Super Ward Breaker Potion P1-A | 49 | 50s | 0.98 | ⚠ Mua shop "Super Potion Research" |
+| 92 | Super Firemaking Potion P2-A | 88 | 1.5m | 0.978 | ⚠ Herblore Item Gained: Super Firemaking Potion P1-A ≥ 2,500 |
+| 92 | Super Firemaking Potion P2-B | 88 | 1.5m | 0.978 | ⚠ Herblore Item Gained: Super Firemaking Potion P1-A ≥ 2,500 |
+| 90 | Super Slayer Potion P1-A | 37 | 40s | 0.925 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Smithing Potion P1-A | 34 | 40s | 0.85 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Astrology Potion P1-A | 38 | 45s | 0.844 | ⚠ Mua shop "Super Potion Research" |
+| 70 | Super Woodcutting Potion P1-A | 25 | 30s | 0.833 | ⚠ Mua shop "Super Potion Research" |
+| 96 | Super Agility Potion P2-A | 50 | 1m | 0.833 | ⚠ Herblore Item Gained: Super Agility Potion P1-A ≥ 20,000 |
+| 96 | Super Agility Potion P2-B | 50 | 1m | 0.833 | ⚠ Herblore Item Gained: Super Agility Potion P1-A ≥ 20,000 |
+| 80 | Super Fletching Potion P1-A | 33 | 40s | 0.825 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Herblore Potion P1-A | 41 | 50s | 0.82 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Farming Potion P1-A | 122 | 2.5m | 0.813 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Hunting Potion P1-A | 94 | 2m | 0.783 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Runecrafting Potion P1-A | 31 | 40s | 0.775 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Ranged Potion P1-A | 38 | 50s | 0.76 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Magic Potion P1-A | 38 | 50s | 0.76 | ⚠ Mua shop "Super Potion Research" |
+| 80 | Super Firemaking Potion P1-A | 67 | 1.5m | 0.744 | ⚠ Mua shop "Super Potion Research" |
+| 85 | Super Resilience Potion P1-A | 40 | 55s | 0.727 | ⚠ Mua shop "Super Potion Research" |
+| 90 | Super Agility Potion P1-A | 42 | 1m | 0.7 | ⚠ Mua shop "Super Potion Research" |
+| 65 | Ward Breaker Potion P2-A | 49 | 1.17m | 0.7 | ⚠ Herblore Item Gained: Ward Breaker Potion P1-A ≥ 1,000 |
+| 65 | Ward Breaker Potion P2-B | 49 | 1.17m | 0.7 | ⚠ Herblore Item Gained: Ward Breaker Potion P1-A ≥ 1,000 |
+| 45 | Ranged Potion P2-A | 32 | 50s | 0.64 | ⚠ Herblore Item Gained: Ranged Potion P1-A ≥ 1,000 |
+| 45 | Ranged Potion P2-B | 32 | 50s | 0.64 | ⚠ Herblore Item Gained: Ranged Potion P1-A ≥ 1,000 |
+| 35 | Prayer Potion P1-A | 18 | 30s | 0.6 |  |
+| 45 | Melee Potion P2-A | 29 | 50s | 0.58 | ⚠ Herblore Item Gained: Melee Potion P1-A ≥ 1,000 |
+| 45 | Melee Potion P2-B | 29 | 50s | 0.58 | ⚠ Herblore Item Gained: Melee Potion P1-A ≥ 1,000 |
+| 45 | Cooking Potion P2-A | 25 | 50s | 0.5 | ⚠ Herblore Item Gained: Cooking Potion P1-A ≥ 700 |
+| 45 | Cooking Potion P2-B | 25 | 50s | 0.5 | ⚠ Herblore Item Gained: Cooking Potion P1-A ≥ 700 |
+| 45 | Hunting Potion P2-A | 56 | 2m | 0.467 | ⚠ Herblore Item Gained: Hunting Potion P1-A ≥ 50 |
+| 45 | Hunting Potion P2-B | 56 | 2m | 0.467 | ⚠ Herblore Item Gained: Hunting Potion P1-A ≥ 50 |
+| 60 | Agility Potion P2-A | 28 | 1m | 0.467 | ⚠ Herblore Item Gained: Agility Potion P1-A ≥ 1,000 |
+| 60 | Agility Potion P2-B | 28 | 1m | 0.467 | ⚠ Herblore Item Gained: Agility Potion P1-A ≥ 1,000 |
+| 45 | Magic Potion P2-A | 23 | 50s | 0.46 | ⚠ Herblore Item Gained: Magic Potion P1-A ≥ 1,000 |
+| 45 | Magic Potion P2-B | 23 | 50s | 0.46 | ⚠ Herblore Item Gained: Magic Potion P1-A ≥ 1,000 |
+| 45 | Firemaking Potion P2-A | 41 | 1.5m | 0.456 | ⚠ Herblore Item Gained: Firemaking Potion P1-A ≥ 125 |
+| 45 | Firemaking Potion P2-B | 41 | 1.5m | 0.456 | ⚠ Herblore Item Gained: Firemaking Potion P1-A ≥ 125 |
+| 45 | Ranching Potion P2-A | 25 | 55s | 0.455 | ⚠ Herblore Item Gained: Ranching Potion P1-A ≥ 750 |
+| 45 | Ranching Potion P2-B | 25 | 55s | 0.455 | ⚠ Herblore Item Gained: Ranching Potion P1-A ≥ 750 |
+| 45 | Smithing Potion P2-A | 18 | 40s | 0.45 | ⚠ Herblore Item Gained: Smithing Potion P1-A ≥ 1,000 |
+| 45 | Smithing Potion P2-B | 18 | 40s | 0.45 | ⚠ Herblore Item Gained: Smithing Potion P1-A ≥ 1,000 |
+| 30 | Fishing Potion P2-A | 30 | 1.17m | 0.429 | ⚠ Herblore Item Gained: Fishing Potion P1-A ≥ 250 |
+| 30 | Fishing Potion P2-B | 30 | 1.17m | 0.429 | ⚠ Herblore Item Gained: Fishing Potion P1-A ≥ 250 |
+| 45 | Astrology Potion P2-A | 21 | 50s | 0.42 | ⚠ Herblore Item Gained: Astrology Potion P1-A ≥ 750 |
+| 45 | Astrology Potion P2-B | 21 | 50s | 0.42 | ⚠ Herblore Item Gained: Astrology Potion P1-A ≥ 750 |
+| 45 | Crafting Potion P2-A | 16 | 40s | 0.4 | ⚠ Herblore Item Gained: Crafting Potion P1-A ≥ 1,000 |
+| 45 | Crafting Potion P2-B | 16 | 40s | 0.4 | ⚠ Herblore Item Gained: Crafting Potion P1-A ≥ 1,000 |
+| 45 | Fletching Potion P2-A | 15 | 40s | 0.375 | ⚠ Herblore Item Gained: Fletching Potion P1-A ≥ 1,000 |
+| 45 | Fletching Potion P2-B | 15 | 40s | 0.375 | ⚠ Herblore Item Gained: Fletching Potion P1-A ≥ 1,000 |
+| 30 | Beastcrafting Potion P1-A | 13 | 35s | 0.371 |  |
+| 25 | Slow Potion P1-A | 11 | 30s | 0.367 |  |
+| 25 | Resilience Potion P1-A | 11 | 30s | 0.367 |  |
+| 35 | Slayer Potion P1-A | 11 | 30s | 0.367 |  |
+| 45 | Herblore Potion P2-A | 18 | 50s | 0.36 | ⚠ Herblore Item Gained: Herblore Potion P1-A ≥ 300 |
+| 45 | Herblore Potion P2-B | 18 | 50s | 0.36 | ⚠ Herblore Item Gained: Herblore Potion P1-A ≥ 300 |
+| 45 | Runecrafting Potion P2-A | 14 | 40s | 0.35 | ⚠ Herblore Item Gained: Runecrafting Potion P1-A ≥ 1,000 |
+| 45 | Runecrafting Potion P2-B | 14 | 40s | 0.35 | ⚠ Herblore Item Gained: Runecrafting Potion P1-A ≥ 1,000 |
+| 30 | Mining Potion P2-A | 10 | 30s | 0.333 | ⚠ Herblore Item Gained: Mining Potion P1-A ≥ 750 |
+| 30 | Mining Potion P2-B | 10 | 30s | 0.333 | ⚠ Herblore Item Gained: Mining Potion P1-A ≥ 750 |
+| 30 | Woodcutting Potion P2-A | 9 | 30s | 0.3 | ⚠ Herblore Item Gained: Woodcutting Potion P1-A ≥ 1,000 |
+| 30 | Woodcutting Potion P2-B | 9 | 30s | 0.3 | ⚠ Herblore Item Gained: Woodcutting Potion P1-A ≥ 1,000 |
+| 45 | Ward Breaker Potion P1-A | 21 | 1.17m | 0.3 |  |
+| 30 | Thieving Potion P1-A | 13 | 45s | 0.289 |  |
+| 45 | Farming Potion P2-A | 43 | 2.5m | 0.287 | ⚠ Herblore Item Gained: Farming Potion P1-A ≥ 20 |
+| 45 | Farming Potion P2-B | 43 | 2.5m | 0.287 | ⚠ Herblore Item Gained: Farming Potion P1-A ≥ 20 |
+| 15 | Illness Cure Potion P1-A | 8 | 30s | 0.267 |  |
+| 30 | Agility Potion P1-A | 11 | 1m | 0.183 |  |
+| 15 | Runecrafting Potion P1-A | 7 | 40s | 0.175 |  |
+| 15 | Melee Potion P1-A | 8 | 50s | 0.16 |  |
+| 15 | Smithing Potion P1-A | 6 | 40s | 0.15 |  |
+| 15 | Ranching Potion P1-A | 8 | 55s | 0.145 |  |
+| 15 | Firemaking Potion P1-A | 13 | 1.5m | 0.144 |  |
+| 15 | Hunting Potion P1-A | 17 | 2m | 0.142 |  |
+| 15 | Cooking Potion P1-A | 7 | 50s | 0.14 |  |
+| 15 | Herblore Potion P1-A | 7 | 50s | 0.14 |  |
+| 15 | Astrology Potion P1-A | 7 | 50s | 0.14 |  |
+| 20 | Poison Fish Potion P1-A | 4 | 30s | 0.133 |  |
+| 15 | Crafting Potion P1-A | 5 | 40s | 0.125 |  |
+| 15 | Fletching Potion P1-A | 5 | 40s | 0.125 |  |
+| 15 | Ranged Potion P1-A | 6 | 50s | 0.12 |  |
+| 15 | Magic Potion P1-A | 6 | 50s | 0.12 |  |
+| 15 | Farming Potion P1-A | 16 | 2.5m | 0.107 |  |
+| 1 | Woodcutting Potion P1-A | 3 | 30s | 0.1 |  |
+| 1 | Fishing Potion P1-A | 7 | 1.17m | 0.1 |  |
+| 1 | Mining Potion P1-A | 3 | 30s | 0.1 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

@@ -220,6 +220,201 @@ This build exposes Beastcrafting as an artisan skill. Inspect its actual recipe 
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–3 | Fur Camo Hat | 1.222 |  |
+| 4–6 | Fur Camo Legs | 1.25 |  |
+| 7 | Bone Casing | 1.333 |  |
+| 8–9 | Fur Camo Body | 1.467 |  |
+| 10–43 | Rabbit Foot Necklace | 4.133 |  |
+| 44–48 | Elk Antler Chisel | 4.667 |  |
+| 49–50 | Wolf Fang Amulet | 4.714 |  |
+| 51–53 | Spider Silk Trapping Satchel | 5.074 |  |
+| 54 | Harpy Bow | 6.625 |  |
+| 55 | Green Dragonhide Cowl | 6.667 |  |
+| 56 | Harpy 2H Crossbow | 6.86 |  |
+| 57 | Green Dragonhide Chaps | 7.333 |  |
+| 58 | Black Fang Claws | 7.357 |  |
+| 59–64 | Black Fang Mallet | 7.561 |  |
+| 65–68 | Beastslayer Helmet II | 9.778 |  |
+| 69–71 | Blue Dragonhide Body | 9.967 |  |
+| 72 | Raptor 2H Crossbow | 9.968 |  |
+| 73–74 | Phantom Staff | 10.014 |  |
+| 75–76 | Beastslayer Helmet III | 10.722 |  |
+| 77–78 | Beastslayer Bottoms III | 11.433 |  |
+| 79–82 | Red Dragonhide Body | 11.606 |  |
+| 83 | Scabjaw Beast Dagger | 11.917 |  |
+| 84 | Scabjaw Beast Mallet | 12.017 |  |
+| 85–87 | Black Dragonhide Cowl | 13.5 |  |
+| 88–90 | Black Dragon Spear | 14.014 |  |
+| 91–99 | Gar Belra Ring | 333.333 |  |
+
+### Xếp hạng action
+
+143 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 91 | Gar Belra Ring | 50,000 | 2.5m | 333.333 |  |
+| 92 | Fin Belra Ring | 50,000 | 2.5m | 333.333 |  |
+| 93 | Cul Belra Ring | 50,000 | 2.5m | 333.333 |  |
+| 94 | Dracolith Ravager Amulet | 25,000 | 2.5m | 166.667 |  |
+| 95 | Dracolith Spitfire Amulet | 25,000 | 2.5m | 166.667 |  |
+| 96 | Dracolith Tyrant Amulet | 25,000 | 2.5m | 166.667 |  |
+| 88 | Black Dragon Spear | 967 | 1.15m | 14.014 |  |
+| 94 | Storm Fang 2H Sword | 1,035 | 1.25m | 13.8 |  |
+| 94 | Storm Dragonhide Body | 989 | 1.2m | 13.736 |  |
+| 90 | Black Dragon Staff | 938 | 1.15m | 13.594 |  |
+| 95 | Storm Elemental Staff | 1,018 | 1.25m | 13.573 |  |
+| 93 | Storm Dragonhide Chaps | 772 | 57s | 13.544 |  |
+| 85 | Black Dragonhide Cowl | 243 | 18s | 13.5 |  |
+| 89 | Black Dragonhide Body | 521 | 39s | 13.359 |  |
+| 89 | Beastslayer Body IV | 921 | 1.15m | 13.348 |  |
+| 87 | Nightscale Bottoms | 478 | 36s | 13.278 |  |
+| 92 | Storm Dragonhide Cowl | 557 | 42s | 13.262 |  |
+| 89 | Black Dragon Bow | 912 | 1.15m | 13.217 |  |
+| 88 | Nightscale Robes | 592 | 45s | 13.156 |  |
+| 85 | Beastslayer Helmet IV | 312 | 24s | 13 |  |
+| 87 | Beastslayer Bottoms IV | 618 | 48s | 12.875 |  |
+| 86 | Griffin 2H Crossbow | 915 | 1.2m | 12.708 |  |
+| 87 | Black Dragonhide Chaps | 380 | 30s | 12.667 |  |
+| 85 | Nightscale Hat | 376 | 30s | 12.533 |  |
+| 85 | Griffin Crossbow | 483 | 39s | 12.385 |  |
+| 85 | Spectre Staff | 885 | 1.2m | 12.292 |  |
+| 85 | Griffin Claws | 698 | 57s | 12.246 |  |
+| 85 | Griffin Bow | 698 | 57s | 12.246 |  |
+| 93 | Storm Lynx 2H Crossbow | 907 | 1.25m | 12.093 |  |
+| 84 | Scabjaw Beast Mallet | 721 | 1m | 12.017 |  |
+| 83 | Scabjaw Beast Dagger | 429 | 36s | 11.917 |  |
+| 97 | Shadow Tail Pants | 493 | 42s | 11.738 |  |
+| 79 | Red Dragonhide Body | 383 | 33s | 11.606 |  |
+| 94 | Beastslayer Body V | 1,183 | 1.7m | 11.598 |  |
+| 93 | Beastslayer Bottoms V | 866 | 1.25m | 11.547 |  |
+| 84 | Spectre Wand | 657 | 57s | 11.526 |  |
+| 92 | Beastslayer Helmet V | 552 | 48s | 11.5 |  |
+| 77 | Beastslayer Bottoms III | 343 | 30s | 11.433 |  |
+| 77 | Red Dragonhide Chaps | 273 | 24s | 11.375 |  |
+| 79 | Beastslayer Body III | 475 | 42s | 11.31 |  |
+| 87 | Griffin Trapping Satchel | 397 | 36s | 11.028 |  |
+| 89 | Striped Beast Camo Body | 517 | 48s | 10.771 |  |
+| 94 | Cloak of Shadows | 646 | 1m | 10.767 |  |
+| 75 | Beastslayer Helmet III | 193 | 18s | 10.722 |  |
+| 75 | Red Dragonhide Cowl | 188 | 18s | 10.444 |  |
+| 85 | Griffin Cloak | 459 | 45s | 10.2 |  |
+| 84 | Spectre Amulet | 481 | 48s | 10.021 |  |
+| 73 | Phantom Staff | 691 | 1.15m | 10.014 |  |
+| 72 | Raptor 2H Crossbow | 628 | 1.05m | 9.968 |  |
+| 69 | Blue Dragonhide Body | 299 | 30s | 9.967 |  |
+| 83 | Scabjaw Beast Amulet | 358 | 36s | 9.944 |  |
+| 70 | Wildebeast Dagger | 328 | 33s | 9.939 |  |
+| 71 | Wildebeast Claws | 445 | 45s | 9.889 |  |
+| 92 | Moonscale Net | 89 | 9s | 9.889 |  |
+| 72 | Wildebeast Mallet | 563 | 57s | 9.877 |  |
+| 71 | Raptor Bow | 384 | 39s | 9.846 |  |
+| 85 | Black Dragonscale Shield | 324 | 33s | 9.818 |  |
+| 71 | Raptor Crossbow | 353 | 36s | 9.806 |  |
+| 65 | Beastslayer Helmet II | 176 | 18s | 9.778 |  |
+| 69 | Beastslayer Body II | 379 | 39s | 9.718 |  |
+| 80 | Caribou Antler Helmet | 261 | 27s | 9.667 |  |
+| 87 | Striped Beast Camo Legs | 289 | 30s | 9.633 |  |
+| 65 | Blue Dragonhide Cowl | 115 | 12s | 9.583 |  |
+| 84 | Griffin Vambraces | 371 | 39s | 9.513 |  |
+| 72 | Phantom Wand | 541 | 57s | 9.491 |  |
+| 67 | Beastslayer Bottoms II | 282 | 30s | 9.4 |  |
+| 83 | Spectre Mitts | 338 | 36s | 9.389 |  |
+| 82 | Scabjaw Beast Gauntlets | 338 | 36s | 9.389 |  |
+| 67 | Blue Dragonhide Chaps | 224 | 24s | 9.333 |  |
+| 76 | Bloodhawk Amulet | 304 | 33s | 9.212 |  |
+| 95 | Shadowflame Tinderbox | 193 | 21s | 9.19 |  |
+| 92 | Dragonrune Food Pouch | 162 | 18s | 9 |  |
+| 75 | Phantom Amulet | 268 | 30s | 8.933 |  |
+| 80 | Tracker's Band V | 294 | 33s | 8.909 |  |
+| 71 | Wildebeast Stake | 26 | 3s | 8.667 |  |
+| 82 | Caribou Antler Chisel | 26 | 3s | 8.667 |  |
+| 84 | Caribou Antler Carver | 26 | 3s | 8.667 |  |
+| 72 | Wildebeast Ring | 204 | 24s | 8.5 |  |
+| 85 | Striped Beast Camo Hat | 152 | 18s | 8.444 |  |
+| 75 | Red Dragonscale Shield | 227 | 27s | 8.407 |  |
+| 73 | Phantom Shield | 216 | 27s | 8 |  |
+| 67 | Striped Cape | 234 | 30s | 7.8 |  |
+| 59 | Black Fang Mallet | 431 | 57s | 7.561 |  |
+| 59 | Green Dragonhide Body | 158 | 21s | 7.524 |  |
+| 58 | Black Fang Claws | 309 | 42s | 7.357 |  |
+| 57 | Green Dragonhide Chaps | 110 | 15s | 7.333 |  |
+| 58 | Skulls Staff | 456 | 1.05m | 7.238 |  |
+| 57 | Black Fang Dagger | 193 | 27s | 7.148 |  |
+| 57 | Skulls Wand | 407 | 57s | 7.14 |  |
+| 56 | Harpy 2H Crossbow | 391 | 57s | 6.86 |  |
+| 55 | Green Dragonhide Cowl | 60 | 9s | 6.667 |  |
+| 55 | Harpy Crossbow | 199 | 30s | 6.633 |  |
+| 54 | Harpy Bow | 159 | 24s | 6.625 |  |
+| 62 | Striped Fur Boots | 178 | 27s | 6.593 |  |
+| 58 | Black Fang Ring | 154 | 24s | 6.417 |  |
+| 55 | Beastslayer Helmet I | 56 | 9s | 6.222 |  |
+| 60 | Tracker's Band IV | 158 | 27s | 5.852 |  |
+| 80 | Crushed Dragon Bone | 35 | 6s | 5.833 |  |
+| 56 | Blue Dragonscale Shield | 156 | 27s | 5.778 |  |
+| 57 | Black Fang Camo Body | 205 | 36s | 5.694 |  |
+| 55 | Black Fang Camo Legs | 133 | 24s | 5.542 |  |
+| 60 | Crushed Large Bone | 32 | 6s | 5.333 |  |
+| 57 | Beastslayer Bottoms I | 94 | 18s | 5.222 |  |
+| 51 | Spider Silk Trapping Satchel | 137 | 27s | 5.074 |  |
+| 53 | Dragonbone Offhand Glaive | 121 | 24s | 5.042 |  |
+| 59 | Beastslayer Body I | 136 | 27s | 5.037 |  |
+| 53 | Black Fang Camo Hat | 75 | 15s | 5 |  |
+| 56 | Ironsteel Food Pouch | 43 | 9s | 4.778 |  |
+| 49 | Wolf Fang Amulet | 99 | 21s | 4.714 |  |
+| 44 | Elk Antler Chisel | 14 | 3s | 4.667 |  |
+| 45 | Elk Antler Carver | 14 | 3s | 4.667 |  |
+| 54 | Monster Lure | 26 | 6s | 4.333 |  |
+| 10 | Rabbit Foot Necklace | 62 | 15s | 4.133 |  |
+| 48 | Tracker's Band III | 97 | 24s | 4.042 |  |
+| 46 | Green Dragonscale Shield | 108 | 27s | 4 |  |
+| 45 | Firefly Noose Wand | 48 | 12s | 4 |  |
+| 43 | Elk Antler Helmet | 47 | 12s | 3.917 |  |
+| 40 | Toadskin Amulet | 76 | 21s | 3.619 |  |
+| 48 | Wolf Fang Knife | 32 | 9s | 3.556 |  |
+| 40 | Green Toadskin Shield | 42 | 12s | 3.5 |  |
+| 37 | Snakeskin Cape | 47 | 15s | 3.133 |  |
+| 36 | Snakeskin Trapping Satchel | 63 | 21s | 3 |  |
+| 31 | Snake Fang Ring | 44 | 15s | 2.933 |  |
+| 28 | Thornback Camo Body | 68 | 24s | 2.833 |  |
+| 33 | Snakeskin Mage Shield | 34 | 12s | 2.833 |  |
+| 26 | Thornback Camo Legs | 49 | 18s | 2.722 |  |
+| 32 | Snakeskin Coinbag | 16 | 6s | 2.667 |  |
+| 30 | Snakeskin Farm Gloves | 32 | 12s | 2.667 |  |
+| 24 | Thornback Camo Hat | 30 | 12s | 2.5 |  |
+| 31 | Tracker's Band II | 59 | 24s | 2.458 |  |
+| 22 | Toadskin Trap Gloves | 34 | 15s | 2.267 |  |
+| 22 | Tracker's Band I | 36 | 18s | 2 |  |
+| 19 | Thornback Shaft Cutter | 29 | 15s | 1.933 |  |
+| 18 | Thornback Spiked Nails | 10 | 6s | 1.667 |  |
+| 40 | Crushed Big Bone | 10 | 6s | 1.667 |  |
+| 10 | Fur Trapping Satchel | 27 | 18s | 1.5 |  |
+| 8 | Fur Camo Body | 22 | 15s | 1.467 |  |
+| 7 | Bone Casing | 4 | 3s | 1.333 |  |
+| 11 | Rabbit Oven Mitts | 8 | 6s | 1.333 |  |
+| 4 | Fur Camo Legs | 15 | 12s | 1.25 |  |
+| 1 | Fur Camo Hat | 11 | 9s | 1.222 |  |
+| 6 | Feathers Flax Basket | 7 | 6s | 1.167 |  |
+| 20 | Crushed Bone | 4 | 6s | 0.667 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

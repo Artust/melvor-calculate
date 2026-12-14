@@ -70,6 +70,73 @@ Each swing rolls an early break. A failed roll adds break chance to prospecting 
 - Essence item: Rune Essence, Pure Essence
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–2 | Stone | 1.02 |  |
+| 3–4 | Clay | 1.263 |  |
+| 5–9 | Copper Ore | 1.579 |  |
+| 10–11 | Iron Ore | 2.143 |  |
+| 12–17 | Topaz Vein | 2.337 |  |
+| 18–24 | Silver Ore | 2.474 |  |
+| 25–29 | Coal | 2.755 |  |
+| 30–31 | Fallen Star | 3.17 | ⚠ Toolbelt có Starfall Sightings Log |
+| 32–34 | Sapphire Vein | 3.236 |  |
+| 35–37 | Mithril Ore | 3.238 |  |
+| 38–44 | Gold Ore | 3.448 |  |
+| 45–46 | Adamantite Ore | 4.317 |  |
+| 47–54 | Ruby Vein | 4.78 |  |
+| 55–64 | Runite Ore | 5.118 |  |
+| 65–79 | Emerald Vein | 6.379 |  |
+| 80–99 | Dense Coal | 10.503 | ⚠ Agility Course Completed: Dense Cave Trail ≥ 50 |
+
+### Xếp hạng action
+
+25 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 80 | Dense Coal | 49 | 4.67s | 10.503 | ⚠ Agility Course Completed: Dense Cave Trail ≥ 50 |
+| 97 | Jadestone Vein | 333 | 47.69s | 6.983 |  |
+| 85 | Dragonite Ore | 93 | 14.21s | 6.543 |  |
+| 90 | Diamond Vein | 210 | 32.25s | 6.512 |  |
+| 65 | Emerald Vein | 153 | 23.99s | 6.379 |  |
+| 80 | Pure Essence | 29 | 5.04s | 5.751 |  |
+| 70 | Dawnsteel Ore | 62 | 11.29s | 5.491 |  |
+| 75 | Meteorite Ore | 64 | 12.41s | 5.158 | ⚠ Toolbelt có Meteorite Sightings Log |
+| 55 | Runite Ore | 50 | 9.77s | 5.118 |  |
+| 47 | Ruby Vein | 92 | 19.25s | 4.78 |  |
+| 50 | Golden Fallen Star | 24 | 5.04s | 4.76 | ⚠ Toolbelt có Golden Starfall Sightings Log |
+| 45 | Adamantite Ore | 34 | 7.88s | 4.317 |  |
+| 38 | Gold Ore | 20 | 5.8s | 3.448 |  |
+| 35 | Mithril Ore | 22 | 6.79s | 3.238 |  |
+| 32 | Sapphire Vein | 46 | 14.21s | 3.236 |  |
+| 30 | Fallen Star | 13 | 4.1s | 3.17 | ⚠ Toolbelt có Starfall Sightings Log |
+| 25 | Coal | 10 | 3.63s | 2.755 |  |
+| 42 | Attuned Essence | 13 | 5.04s | 2.578 |  |
+| 18 | Silver Ore | 12 | 4.85s | 2.474 |  |
+| 12 | Topaz Vein | 29 | 12.41s | 2.337 |  |
+| 10 | Iron Ore | 10 | 4.67s | 2.143 |  |
+| 5 | Copper Ore | 6 | 3.8s | 1.579 |  |
+| 8 | Rune Essence | 5 | 3.17s | 1.579 |  |
+| 3 | Clay | 4 | 3.17s | 1.263 |  |
+| 1 | Stone | 3 | 2.94s | 1.02 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

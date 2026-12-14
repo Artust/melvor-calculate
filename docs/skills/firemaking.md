@@ -92,6 +92,68 @@ Burning consumes a log per base cycle. XP per second and XP per log answer diffe
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–9 | Normal Log | 1.5 |  |
+| 10–24 | Oak Log | 2.5 |  |
+| 25–34 | Willow Log | 4.125 |  |
+| 35–36 | Teak Log | 4.7 |  |
+| 37–44 | Blessed Log | 5.4 |  |
+| 45–49 | Maple Log | 6.833 |  |
+| 50–54 | Blessed Oak Log | 8.75 |  |
+| 55–59 | Mahogany Log | 9.286 |  |
+| 60–64 | Yew Log | 11.062 |  |
+| 65–71 | Blessed Willow Log | 13.167 |  |
+| 72–74 | Blessed Core | 13.833 | ⚠ Smithing 72 |
+| 75–79 | Magic Log | 14.611 |  |
+| 80–99 | Ashen Log | 23.588 |  |
+
+### Xếp hạng action
+
+23 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 80 | Ashen Log | 401 | 17s | 23.588 |  |
+| 95 | Dragonrune Lantern (Lit) | 74 | 4s | 18.5 |  |
+| 92 | Redwood Log | 400 | 22s | 18.182 |  |
+| 85 | Hard Oak Log | 340 | 20s | 17 |  |
+| 82 | Blessed Iron Core | 193 | 12s | 16.083 | ⚠ Smithing 82 |
+| 75 | Magic Log | 263 | 18s | 14.611 |  |
+| 72 | Blessed Core | 166 | 12s | 13.833 | ⚠ Smithing 72 |
+| 90 | Dragon Lantern (Lit) | 53 | 4s | 13.25 |  |
+| 65 | Blessed Willow Log | 158 | 12s | 13.167 |  |
+| 60 | Yew Log | 177 | 16s | 11.062 |  |
+| 75 | Dawnsteel Lantern (Lit) | 44 | 4s | 11 |  |
+| 55 | Mahogany Log | 130 | 14s | 9.286 |  |
+| 50 | Blessed Oak Log | 70 | 8s | 8.75 |  |
+| 60 | Rune Lantern (Lit) | 35 | 4s | 8.75 |  |
+| 45 | Maple Log | 82 | 12s | 6.833 |  |
+| 50 | Adamant Lantern (Lit) | 26 | 4s | 6.5 |  |
+| 37 | Blessed Log | 27 | 5s | 5.4 |  |
+| 40 | Mithril Lantern (Lit) | 19 | 4s | 4.75 |  |
+| 35 | Teak Log | 47 | 10s | 4.7 |  |
+| 25 | Willow Log | 33 | 8s | 4.125 |  |
+| 30 | Steel Lantern (Lit) | 14 | 4s | 3.5 |  |
+| 10 | Oak Log | 15 | 6s | 2.5 |  |
+| 1 | Normal Log | 6 | 4s | 1.5 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

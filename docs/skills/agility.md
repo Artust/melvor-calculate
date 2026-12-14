@@ -496,6 +496,91 @@ Maps are required to be found prior to attempting._
 
 
 
+## XP/giây
+
+**Ước tính** từ raw data (wiki không có số cho skill này); xem giả định cuối mục, chỉnh được bằng số đo trong game. Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–9 | Climb 1 – Simple Path | 0.6 |  |
+| 10–24 | Jump 1 – Simple Path | 1.333 |  |
+| 25–29 | Jump 2 – Simple Path | 2.429 |  |
+| 30–39 | Climb 4 – Simple Path | 2.75 |  |
+| 40–44 | Evade 2 – Simple Path | 3.895 |  |
+| 45–49 | Jump 3 – Simple Path | 4.333 |  |
+| 50–54 | Night Climb – Advanced Path | 6.15 | ⚠ Mở major node Major 4 |
+| 55–59 | Balance 1 – Simple Path | 6.167 |  |
+| 60–79 | Ashen Lands Trail – Advanced Path | 12.557 | ⚠ Bank Item Found: Map to Ashen Lands ≥ 1 |
+| 80–84 | Dense Cave Trail – Advanced Path | 15.01 | ⚠ Bank Item Found: Map to Dense Cave ≥ 1 |
+| 85–99 | Torag Grounds Trail – Advanced Path | 16.062 | ⚠ Bank Item Found: Map to Torag Grounds ≥ 1 |
+
+### Xếp hạng action
+
+50 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lượt | XP/s | Technique XP | Ghi chú | Yêu cầu khác |
+|---|---|---|---|---|---|---|---|
+| 85 | Torag Grounds Trail – Advanced Path | 1,558 | 1.62m | 16.062 | 0 | 10 obstacle, độ khó max 38, 3 trap | ⚠ Bank Item Found: Map to Torag Grounds ≥ 1 |
+| 94 | Balance 4 – Advanced Path | 1,120 | 1.22m | 15.342 | 934 | 8 obstacle, độ khó max 38 |  |
+| 80 | Dense Cave Trail – Advanced Path | 1,546 | 1.72m | 15.01 | 0 | 10 obstacle, độ khó max 33, 2 trap | ⚠ Bank Item Found: Map to Dense Cave ≥ 1 |
+| 95 | Rappell 3 – Advanced Path | 1,106 | 1.23m | 14.946 | 750 | 8 obstacle, độ khó max 39 |  |
+| 93 | Evade 5 – Advanced Path | 1,016 | 1.17m | 14.514 | 1,033 | 8 obstacle, độ khó max 38 |  |
+| 90 | Climb 7 – Advanced Path | 971 | 1.12m | 14.493 | 1,001 | 8 obstacle, độ khó max 38 |  |
+| 85 | Jump 5 – Advanced Path | 719 | 52s | 13.827 | 698 | 7 obstacle, độ khó max 31 |  |
+| 92 | Jump 6 – Advanced Path | 829 | 1m | 13.817 | 1,094 | 8 obstacle, độ khó max 39 |  |
+| 95 | Rappell 3 – Simple Path | 967 | 1.17m | 13.814 | 750 | 8 obstacle, độ khó max 38 |  |
+| 94 | Balance 4 – Simple Path | 883 | 1.1m | 13.379 | 934 | 8 obstacle, độ khó max 38 |  |
+| 93 | Evade 5 – Simple Path | 932 | 1.17m | 13.314 | 1,033 | 8 obstacle, độ khó max 38 |  |
+| 87 | Balance 3 – Advanced Path | 824 | 1.03m | 13.29 | 696 | 7 obstacle, độ khó max 33 |  |
+| 92 | Jump 6 – Simple Path | 783 | 59s | 13.271 | 1,094 | 8 obstacle, độ khó max 38 |  |
+| 90 | Climb 7 – Simple Path | 750 | 57s | 13.158 | 1,001 | 8 obstacle, độ khó max 37 |  |
+| 80 | Evade 4 – Advanced Path | 643 | 51s | 12.608 | 812 | 7 obstacle, độ khó max 31 |  |
+| 83 | Rappell 2 – Advanced Path | 479 | 38s | 12.605 | 369 | 5 obstacle, độ khó max 21 |  |
+| 60 | Ashen Lands Trail – Advanced Path | 1,105 | 1.47m | 12.557 | 0 | 9 obstacle, độ khó max 30, 3 trap | ⚠ Bank Item Found: Map to Ashen Lands ≥ 1 |
+| 87 | Balance 3 – Simple Path | 622 | 50s | 12.44 | 696 | 7 obstacle, độ khó max 32 |  |
+| 90 | Midnight Escape – Advanced Path | 1,482 | 2m | 12.35 | 0 | 15 obstacle, độ khó max 41 | ⚠ Mở major node Major 4 |
+| 85 | Jump 5 – Simple Path | 624 | 51s | 12.235 | 698 | 7 obstacle, độ khó max 30 |  |
+| 83 | Rappell 2 – Simple Path | 477 | 41s | 11.634 | 369 | 5 obstacle, độ khó max 20 |  |
+| 80 | Evade 4 – Simple Path | 560 | 49s | 11.429 | 812 | 7 obstacle, độ khó max 32 |  |
+| 75 | Balance 2 – Simple Path | 411 | 40s | 10.275 | 336 | 5 obstacle, độ khó max 18 |  |
+| 70 | Climb 6 – Advanced Path | 478 | 48s | 9.958 | 516 | 7 obstacle, độ khó max 29 |  |
+| 75 | Balance 2 – Advanced Path | 424 | 43s | 9.86 | 336 | 5 obstacle, độ khó max 19 |  |
+| 70 | Moonlight Dash – Advanced Path | 870 | 1.5m | 9.667 | 0 | 12 obstacle, độ khó max 34 | ⚠ Mở major node Major 4 |
+| 70 | Rappell 1 – Simple Path | 153 | 16s | 9.562 | 40 | 2 obstacle, độ khó max 5 |  |
+| 70 | Climb 6 – Simple Path | 449 | 47s | 9.553 | 516 | 7 obstacle, độ khó max 31 |  |
+| 65 | Jump 4 – Advanced Path | 362 | 41s | 8.829 | 406 | 6 obstacle, độ khó max 29 |  |
+| 65 | Jump 4 – Simple Path | 360 | 41s | 8.78 | 406 | 6 obstacle, độ khó max 28 |  |
+| 60 | Evade 3 – Advanced Path | 238 | 31s | 7.677 | 255 | 5 obstacle, độ khó max 23 |  |
+| 60 | Evade 3 – Simple Path | 244 | 32s | 7.625 | 255 | 5 obstacle, độ khó max 24 |  |
+| 55 | Balance 1 – Simple Path | 74 | 12s | 6.167 | 28 | 2 obstacle, độ khó max 5 |  |
+| 50 | Night Climb – Advanced Path | 369 | 1m | 6.15 | 0 | 10 obstacle, độ khó max 26 | ⚠ Mở major node Major 4 |
+| 50 | Climb 5 – Advanced Path | 196 | 33s | 5.939 | 132 | 6 obstacle, độ khó max 26 |  |
+| 50 | Climb 5 – Simple Path | 185 | 33s | 5.606 | 132 | 6 obstacle, độ khó max 27 |  |
+| 45 | Jump 3 – Simple Path | 91 | 21s | 4.333 | 111 | 4 obstacle, độ khó max 19 |  |
+| 45 | Jump 3 – Advanced Path | 92 | 22s | 4.182 | 111 | 4 obstacle, độ khó max 20 |  |
+| 40 | Evade 2 – Simple Path | 74 | 19s | 3.895 | 49 | 4 obstacle, độ khó max 15 |  |
+| 40 | Evade 2 – Advanced Path | 102 | 28s | 3.643 | 49 | 4 obstacle, độ khó max 16 |  |
+| 30 | Climb 4 – Simple Path | 55 | 20s | 2.75 | 44 | 4 obstacle, độ khó max 19 |  |
+| 30 | Climb 4 – Advanced Path | 52 | 21s | 2.476 | 44 | 4 obstacle, độ khó max 20 |  |
+| 25 | Jump 2 – Simple Path | 34 | 14s | 2.429 | 31 | 3 obstacle, độ khó max 14 |  |
+| 25 | Evade 1 – Simple Path | 17 | 7s | 2.429 | 13 | 2 obstacle, độ khó max 4 |  |
+| 25 | Jump 2 – Advanced Path | 24 | 11s | 2.182 | 31 | 3 obstacle, độ khó max 15 |  |
+| 10 | Jump 1 – Simple Path | 8 | 6s | 1.333 | 10 | 2 obstacle, độ khó max 4 |  |
+| 10 | Climb 3 – Simple Path | 13 | 10s | 1.3 | 19 | 3 obstacle, độ khó max 8 |  |
+| 10 | Climb 3 – Advanced Path | 10 | 9s | 1.111 | 19 | 3 obstacle, độ khó max 8 |  |
+| 1 | Climb 1 – Simple Path | 3 | 5s | 0.6 | 5 | 2 obstacle, độ khó max 3 |  |
+| 5 | Climb 2 – Simple Path | 3 | 6s | 0.5 | 7 | 3 obstacle, độ khó max 5 |  |
+
+### Giả định
+
+- XP mỗi lượt = XP của path; thời gian = tổng interval obstacle. Giả định chạy sạch (technique đủ độ khó, không hụt, không dính trap) → cận trên.
+- Bỏ Arena (tốn vé vào) và course chỉ có trong quest (Sunken Tower, Abyssal Vault). Không tính technique XP, Agility Mark, phần thưởng hoàn thành.
+
+
 ## Tools / Toolbelt
 
 ### Slot

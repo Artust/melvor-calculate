@@ -192,6 +192,162 @@ Compare complete multi-step recipes and expected spell consumption. An XP-focuse
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–47 | Elemental Rune Pack | 10.5 | ⚠ Mastery Guild rank "Veteran Runecrafter" |
+| 48–50 | Nightreed Cloak | 10.812 |  |
+| 51–58 | Fire Battlestaff | 12.071 |  |
+| 59–60 | Mystic Earth Wand | 12.562 |  |
+| 61–69 | Mystic Fire Wand | 13.812 |  |
+| 70–71 | Mystic Air Staff | 17.6 |  |
+| 72–73 | Mystic Water Staff | 17.85 |  |
+| 74–75 | Mystic Earth Staff | 18.05 |  |
+| 76–77 | Mystic Fire Staff | 19.15 |  |
+| 78–84 | Astral Cloak | 22.25 |  |
+| 85–99 | Elemental Wizard Hat | 24.958 |  |
+
+### Xếp hạng action
+
+119 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 85 | Elemental Wizard Hat | 599 | 24s | 24.958 |  |
+| 88 | Elemental Wizard Boots | 599 | 24s | 24.958 |  |
+| 92 | Elemental Wizard Bottoms | 629 | 26s | 24.192 |  |
+| 95 | Elemental Wizard Robes | 658 | 28s | 23.5 |  |
+| 93 | Fire Fury Staff | 629 | 28s | 22.464 |  |
+| 92 | Earth Fury Staff | 627 | 28s | 22.393 |  |
+| 91 | Water Fury Staff | 624 | 28s | 22.286 |  |
+| 78 | Astral Cloak | 534 | 24s | 22.25 |  |
+| 90 | Air Fury Staff | 622 | 28s | 22.214 |  |
+| 88 | Fire Fury Wand | 468 | 24s | 19.5 |  |
+| 87 | Earth Fury Wand | 465 | 24s | 19.375 |  |
+| 86 | Water Fury Wand | 461 | 24s | 19.208 |  |
+| 76 | Mystic Fire Staff | 383 | 20s | 19.15 |  |
+| 85 | Air Fury Wand | 457 | 24s | 19.042 |  |
+| 74 | Mystic Earth Staff | 361 | 20s | 18.05 |  |
+| 72 | Mystic Water Staff | 357 | 20s | 17.85 |  |
+| 70 | Mystic Air Staff | 352 | 20s | 17.6 |  |
+| 87 | Meteorite Fire Sceptre | 405 | 24s | 16.875 |  |
+| 83 | Meteorite Earth Sceptre | 379 | 24s | 15.792 |  |
+| 77 | Lava Wizard Robes | 300 | 20s | 15 |  |
+| 77 | Mist Wizard Robes | 300 | 20s | 15 |  |
+| 79 | Meteorite Water Sceptre | 360 | 24s | 15 |  |
+| 74 | Mist Wizard Bottoms | 267 | 18s | 14.833 |  |
+| 74 | Lava Wizard Bottoms | 267 | 18s | 14.833 |  |
+| 70 | Mist Wizard Hat | 235 | 16s | 14.688 |  |
+| 72 | Lava Wizard Boots | 235 | 16s | 14.688 |  |
+| 70 | Lava Wizard Hat | 235 | 16s | 14.688 |  |
+| 72 | Mist Wizard Boots | 235 | 16s | 14.688 |  |
+| 95 | Soul Rune | 29 | 2s | 14.5 |  |
+| 75 | Meteorite Air Sceptre | 346 | 24s | 14.417 |  |
+| 95 | Refined Meteorite Fire Sceptre | 447 | 32s | 13.969 |  |
+| 61 | Mystic Fire Wand | 221 | 16s | 13.812 |  |
+| 94 | Refined Meteorite Earth Sceptre | 432 | 32s | 13.5 |  |
+| 93 | Refined Meteorite Water Sceptre | 431 | 32s | 13.469 |  |
+| 92 | Refined Meteorite Air Sceptre | 429 | 32s | 13.406 |  |
+| 75 | Advanced Mageshield | 257 | 20s | 12.85 |  |
+| 59 | Mystic Earth Wand | 201 | 16s | 12.562 |  |
+| 51 | Fire Battlestaff | 169 | 14s | 12.071 |  |
+| 57 | Mystic Water Wand | 192 | 16s | 12 |  |
+| 85 | Blood Rune | 23 | 2s | 11.5 |  |
+| 62 | Smoke Wizard Robes | 207 | 18s | 11.5 |  |
+| 62 | Mud Wizard Robes | 207 | 18s | 11.5 |  |
+| 55 | Mystic Air Wand | 183 | 16s | 11.438 |  |
+| 59 | Mud Wizard Bottoms | 182 | 16s | 11.375 |  |
+| 59 | Smoke Wizard Bottoms | 182 | 16s | 11.375 |  |
+| 55 | Mud Wizard Hat | 156 | 14s | 11.143 |  |
+| 57 | Smoke Wizard Boots | 156 | 14s | 11.143 |  |
+| 55 | Smoke Wizard Hat | 156 | 14s | 11.143 |  |
+| 57 | Mud Wizard Boots | 156 | 14s | 11.143 |  |
+| 48 | Nightreed Cloak | 173 | 16s | 10.812 |  |
+| 49 | Earth Battlestaff | 151 | 14s | 10.786 |  |
+| 70 | Battlemage Mitts | 172 | 16s | 10.75 |  |
+| 1 | Elemental Rune Pack | 21 | 2s | 10.5 | ⚠ Mastery Guild rank "Veteran Runecrafter" |
+| 47 | Water Battlestaff | 143 | 14s | 10.214 |  |
+| 45 | Air Battlestaff | 135 | 14s | 9.643 |  |
+| 70 | Decay Rune | 19 | 2s | 9.5 |  |
+| 75 | Meteorite Runegrafter | 38 | 4s | 9.5 |  |
+| 75 | Astral Rune | 18 | 2s | 9 |  |
+| 41 | Fire Battlewand | 89 | 10s | 8.9 |  |
+| 52 | Steam Wizard Robes | 138 | 16s | 8.625 |  |
+| 52 | Dust Wizard Robes | 138 | 16s | 8.625 |  |
+| 49 | Dust Wizard Bottoms | 119 | 14s | 8.5 |  |
+| 49 | Steam Wizard Bottoms | 119 | 14s | 8.5 |  |
+| 45 | Dust Wizard Hat | 100 | 12s | 8.333 |  |
+| 47 | Steam Wizard Boots | 100 | 12s | 8.333 |  |
+| 45 | Steam Wizard Hat | 100 | 12s | 8.333 |  |
+| 47 | Dust Wizard Boots | 100 | 12s | 8.333 |  |
+| 55 | Intermediate Mageshield | 146 | 18s | 8.111 |  |
+| 31 | Fire Staff | 64 | 8s | 8 |  |
+| 39 | Earth Battlewand | 78 | 10s | 7.8 |  |
+| 29 | Earth Staff | 62 | 8s | 7.75 |  |
+| 1 | Dust Rune Pack | 15 | 2s | 7.5 | ⚠ Mastery Guild rank "Skilled Runecrafter" |
+| 1 | Steam Rune Pack | 15 | 2s | 7.5 | ⚠ Mastery Guild rank "Skilled Runecrafter" |
+| 1 | Mud Rune Pack | 15 | 2s | 7.5 | ⚠ Mastery Guild rank "Skilled Runecrafter" |
+| 1 | Smoke Rune Pack | 15 | 2s | 7.5 | ⚠ Mastery Guild rank "Skilled Runecrafter" |
+| 1 | Mist Rune Pack | 15 | 2s | 7.5 | ⚠ Mastery Guild rank "Skilled Runecrafter" |
+| 1 | Lava Rune Pack | 15 | 2s | 7.5 | ⚠ Mastery Guild rank "Skilled Runecrafter" |
+| 27 | Water Staff | 60 | 8s | 7.5 |  |
+| 37 | Water Battlewand | 73 | 10s | 7.3 |  |
+| 25 | Air Staff | 57 | 8s | 7.125 |  |
+| 35 | Air Battlewand | 69 | 10s | 6.9 |  |
+| 20 | Fire Wand | 39 | 6s | 6.5 |  |
+| 45 | Basic Mageshield | 92 | 16s | 5.75 |  |
+| 45 | Nightreed Mitts | 62 | 12s | 5.167 |  |
+| 10 | Earth Wand | 27 | 6s | 4.5 |  |
+| 45 | Death Rune | 8 | 2s | 4 |  |
+| 33 | Fire Wizard Robes | 48 | 12s | 4 |  |
+| 33 | Earth Wizard Robes | 48 | 12s | 4 |  |
+| 33 | Water Wizard Robes | 48 | 12s | 4 |  |
+| 33 | Air Wizard Robes | 48 | 12s | 4 |  |
+| 30 | Earth Wizard Bottoms | 39 | 10s | 3.9 |  |
+| 30 | Water Wizard Bottoms | 39 | 10s | 3.9 |  |
+| 30 | Air Wizard Bottoms | 39 | 10s | 3.9 |  |
+| 30 | Fire Wizard Bottoms | 39 | 10s | 3.9 |  |
+| 25 | Air Wizard Hat | 30 | 8s | 3.75 |  |
+| 27 | Water Wizard Boots | 30 | 8s | 3.75 |  |
+| 27 | Air Wizard Boots | 30 | 8s | 3.75 |  |
+| 25 | Fire Wizard Hat | 30 | 8s | 3.75 |  |
+| 25 | Earth Wizard Hat | 30 | 8s | 3.75 |  |
+| 27 | Fire Wizard Boots | 30 | 8s | 3.75 |  |
+| 25 | Water Wizard Hat | 30 | 8s | 3.75 |  |
+| 27 | Earth Wizard Boots | 30 | 8s | 3.75 |  |
+| 5 | Water Wand | 21 | 6s | 3.5 |  |
+| 19 | Adept Wizard Robes | 33 | 10s | 3.3 |  |
+| 16 | Adept Wizard Bottoms | 25 | 8s | 3.125 |  |
+| 35 | Body Rune | 6 | 2s | 3 |  |
+| 1 | Air Wand | 17 | 6s | 2.833 |  |
+| 10 | Adept Wizard Hat | 17 | 6s | 2.833 |  |
+| 13 | Adept Wizard Boots | 17 | 6s | 2.833 |  |
+| 25 | Chaos Rune | 5 | 2s | 2.5 |  |
+| 7 | Basic Wizard Robes | 17 | 8s | 2.125 |  |
+| 20 | Fire Rune | 4 | 2s | 2 |  |
+| 5 | Basic Wizard Bottoms | 12 | 6s | 2 |  |
+| 1 | Basic Wizard Hat | 7 | 4s | 1.75 |  |
+| 3 | Basic Wizard Boots | 7 | 4s | 1.75 |  |
+| 5 | Water Rune | 3 | 2s | 1.5 |  |
+| 10 | Earth Rune | 3 | 2s | 1.5 |  |
+| 1 | Air Rune | 2 | 2s | 1 |  |
+| 1 | Mind Rune | 2 | 2s | 1 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

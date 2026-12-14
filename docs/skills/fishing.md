@@ -87,6 +87,75 @@ XP is awarded after each fishing action, including junk results. Fish chance, pr
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–5 | Shallow Pools | 1.333 |  |
+| 6–11 | Calm Shallows | 1.625 |  |
+| 12–17 | Quiet Bend | 1.889 |  |
+| 18–22 | Dock Waters | 2.273 |  |
+| 23–31 | Pebble Bank | 2.917 |  |
+| 32–38 | Pier Walk | 3.5 |  |
+| 39–43 | Rapid Runs | 4.154 |  |
+| 44–54 | Rocky Shores | 4.857 |  |
+| 55–61 | Sea Edge | 6.857 |  |
+| 62–66 | Windy Bay | 7.7 |  |
+| 67–72 | Gusty Cliffside | 9.571 |  |
+| 73–77 | Vibrant Shallows | 10.133 |  |
+| 78–81 | Glowing Rift | 11.5 |  |
+| 82–87 | Tuna Run | 12.294 |  |
+| 88–92 | Shark Cove | 13.429 |  |
+| 93–94 | Luminous Abyss | 14.25 |  |
+| 95 | Bountiful Corals | 14.318 |  |
+| 96–97 | Sunlit Stretch | 14.917 |  |
+| 98–99 | Deep Blue | 15.731 |  |
+
+### Xếp hạng action
+
+24 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 98 | Deep Blue | 409 | 26s | 15.731 |  |
+| 96 | Sunlit Stretch | 358 | 24s | 14.917 |  |
+| 95 | Bountiful Corals | 315 | 22s | 14.318 |  |
+| 93 | Luminous Abyss | 285 | 20s | 14.25 |  |
+| 88 | Shark Cove | 282 | 21s | 13.429 |  |
+| 82 | Tuna Run | 209 | 17s | 12.294 |  |
+| 78 | Glowing Rift | 207 | 18s | 11.5 |  |
+| 73 | Vibrant Shallows | 152 | 15s | 10.133 |  |
+| 67 | Gusty Cliffside | 134 | 14s | 9.571 |  |
+| 75 | Midnight Cove | 129 | 13.5s | 9.556 | ⚠ Astrology Times Event Observed: Midnight Cove of Ameria ≥ 1 |
+| 62 | Windy Bay | 77 | 10s | 7.7 |  |
+| 55 | Sea Edge | 96 | 14s | 6.857 |  |
+| 44 | Rocky Shores | 68 | 14s | 4.857 |  |
+| 49 | Shimmering Depths | 34 | 7s | 4.857 |  |
+| 39 | Rapid Runs | 54 | 13s | 4.154 |  |
+| 32 | Pier Walk | 42 | 12s | 3.5 |  |
+| 69 | Lifebinder Pool | 129 | 40s | 3.225 |  |
+| 23 | Pebble Bank | 35 | 12s | 2.917 |  |
+| 27 | Windswept Shores | 16 | 6s | 2.667 |  |
+| 35 | Moonlit Stream | 22 | 9s | 2.444 | ⚠ Astrology Times Event Observed: Ameria Observation ≥ 1 |
+| 18 | Dock Waters | 25 | 11s | 2.273 |  |
+| 12 | Quiet Bend | 17 | 9s | 1.889 |  |
+| 6 | Calm Shallows | 13 | 8s | 1.625 |  |
+| 1 | Shallow Pools | 8 | 6s | 1.333 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

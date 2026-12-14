@@ -129,6 +129,108 @@ Finished ammunition and bows can support combat while training Fletching. Count 
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–9 | Headless Arrows | 1.5 |  |
+| 10–12 | Iron Javelin | 1.75 |  |
+| 13–19 | Iron Crossbow | 3.25 |  |
+| 20–28 | Iron 2H Crossbow | 5.357 |  |
+| 29–34 | Steel Crossbow | 5.7 |  |
+| 35–43 | Steel 2H Crossbow | 7.562 |  |
+| 44–54 | Mithril 2H Crossbow | 10.722 |  |
+| 55–69 | Adamant 2H Crossbow | 17.25 |  |
+| 70–81 | Rune 2H Crossbow | 28.318 |  |
+| 82–92 | Black Opal Bolts | 40 |  |
+| 93–99 | Dragon 2H Crossbow | 44.769 |  |
+
+### Xếp hạng action
+
+65 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 93 | Dragon 2H Crossbow | 1,164 | 26s | 44.769 |  |
+| 82 | Black Opal Bolts | 160 | 4s | 40 |  |
+| 87 | Dawnsteel 2H Crossbow | 935 | 24s | 38.958 |  |
+| 95 | Redwood Boomerang | 131 | 4s | 32.75 |  |
+| 91 | Dragon Crossbow | 593 | 20s | 29.65 |  |
+| 70 | Rune 2H Crossbow | 623 | 22s | 28.318 |  |
+| 92 | Dragon Spear | 478 | 18s | 26.556 |  |
+| 88 | Hard Oak Boomerang | 105 | 4s | 26.25 |  |
+| 77 | Dawnsteel Crossbow | 420 | 18s | 23.333 |  |
+| 97 | Jadestone Bolts | 91 | 4s | 22.75 |  |
+| 87 | Dragon Javelin | 90 | 4s | 22.5 |  |
+| 78 | Magic Boomerang | 84 | 4s | 21 |  |
+| 79 | Dawnsteel Spear | 329 | 16s | 20.562 |  |
+| 85 | Diamond Bolts | 79 | 4s | 19.75 |  |
+| 96 | Refined Meteorite Bow | 549 | 28s | 19.607 |  |
+| 84 | Meteorite Bow | 375 | 20s | 18.75 |  |
+| 55 | Adamant 2H Crossbow | 345 | 20s | 17.25 |  |
+| 62 | Rune Crossbow | 273 | 16s | 17.062 |  |
+| 95 | Refined Meteorite Javelin | 98 | 6s | 16.333 |  |
+| 64 | Rune Spear | 217 | 14s | 15.5 |  |
+| 85 | Dragon Arrows | 60 | 4s | 15 |  |
+| 73 | Dawnsteel Javelin | 59 | 4s | 14.75 |  |
+| 65 | Emerald Bolts | 57 | 4s | 14.25 |  |
+| 92 | Redwood Bow | 281 | 20s | 14.05 |  |
+| 63 | Yew Boomerang | 54 | 4s | 13.5 |  |
+| 85 | Hard Oak Bow | 234 | 18s | 13 |  |
+| 78 | Meteorite Javelin | 69 | 6s | 11.5 |  |
+| 75 | Magic Bow | 182 | 16s | 11.375 |  |
+| 44 | Mithril 2H Crossbow | 193 | 18s | 10.722 |  |
+| 51 | Adamant Spear | 128 | 12s | 10.667 |  |
+| 65 | Dawnsteel Arrows | 42 | 4s | 10.5 |  |
+| 49 | Adamant Crossbow | 145 | 14s | 10.357 |  |
+| 58 | Rune Javelin | 37 | 4s | 9.25 |  |
+| 60 | Yew Bow | 118 | 14s | 8.429 |  |
+| 35 | Steel 2H Crossbow | 121 | 16s | 7.562 |  |
+| 55 | Rune Arrows | 30 | 4s | 7.5 |  |
+| 41 | Mithril Spear | 75 | 10s | 7.5 |  |
+| 45 | Ruby Bolts | 29 | 4s | 7.25 |  |
+| 39 | Mithril Crossbow | 85 | 12s | 7.083 |  |
+| 48 | Maple Boomerang | 26 | 4s | 6.5 |  |
+| 46 | Adamant Javelin | 24 | 4s | 6 |  |
+| 29 | Steel Crossbow | 57 | 10s | 5.7 |  |
+| 31 | Steel Spear | 44 | 8s | 5.5 |  |
+| 20 | Iron 2H Crossbow | 75 | 14s | 5.357 |  |
+| 45 | Adamant Arrows | 21 | 4s | 5.25 |  |
+| 45 | Maple Bow | 58 | 12s | 4.833 |  |
+| 25 | Sapphire Bolts | 17 | 4s | 4.25 |  |
+| 36 | Mithril Javelin | 16 | 4s | 4 |  |
+| 33 | Willow Boomerang | 14 | 4s | 3.5 |  |
+| 35 | Mithril Arrows | 14 | 4s | 3.5 |  |
+| 26 | Steel Javelin | 13 | 4s | 3.25 |  |
+| 13 | Iron Crossbow | 26 | 8s | 3.25 |  |
+| 30 | Willow Bow | 32 | 10s | 3.2 |  |
+| 25 | Steel Arrows | 12 | 4s | 3 |  |
+| 13 | Topaz Bolts | 10 | 4s | 2.5 |  |
+| 18 | Oak Boomerang | 9 | 4s | 2.25 |  |
+| 15 | Oak Bow | 16 | 8s | 2 |  |
+| 10 | Iron Javelin | 7 | 4s | 1.75 |  |
+| 10 | Iron Arrows | 7 | 4s | 1.75 |  |
+| 1 | Headless Arrows | 3 | 2s | 1.5 |  |
+| 5 | Copper Arrows | 6 | 4s | 1.5 |  |
+| 5 | Copper Javelin | 5 | 4s | 1.25 |  |
+| 1 | Normal Bow | 7 | 6s | 1.167 |  |
+| 1 | Arrow Shaft | 2 | 2s | 1 |  |
+| 1 | Stone Arrows | 4 | 4s | 1 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

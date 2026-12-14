@@ -171,6 +171,100 @@ Plant unlocked plots concurrently and reserve seeds before spending the harvest.
 
 
 
+## XP/giây
+
+**Ước tính** từ raw data (wiki không có số cho skill này); xem giả định cuối mục, chỉnh được bằng số đo trong game. Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+Skill chạy nền: lộ trình cộng XP của mọi plot mở được ở mỗi level, kèm XP/giờ.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | XP/giờ | Plot | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 1–4 | Potato ×3 | 0.019 | 68 | 3 plot |  |
+| 5–9 | Onion ×3 + Penril Herb ×1 | 0.027 | 97 | 4 plot |  |
+| 10–14 | Onion ×3 + Penril Herb ×2 | 0.033 | 120 | 5 plot |  |
+| 15–19 | Lettuce ×3 + Sourweed Herb ×2 + Oak Tree ×1 | 0.069 | 247 | 6 plot |  |
+| 20 | Lettuce ×3 + Sourweed Herb ×3 + Oak Tree ×1 | 0.077 | 276 | 7 plot |  |
+| 21–24 | Strawberry ×3 + Sourweed Herb ×3 + Oak Tree ×1 | 0.078 | 281 | 7 plot |  |
+| 25–29 | Strawberry ×4 + Mantalyme Herb ×3 + Oak Tree ×1 | 0.091 | 326 | 8 plot |  |
+| 30–32 | Strawberry ×4 + Mantalyme Herb ×4 + Willow Tree ×2 + Sunflower ×1 | 0.137 | 493 | 11 plot |  |
+| 33–34 | Garlic ×4 + Mantalyme Herb ×4 + Willow Tree ×2 + Sunflower ×1 | 0.142 | 512 | 11 plot |  |
+| 35–39 | Garlic ×5 + Nomel Herb ×4 + Willow Tree ×2 + Banana Tree ×1 + Sunflower ×1 | 0.175 | 629 | 13 plot |  |
+| 40–44 | Corn ×5 + Nomel Herb ×5 + Willow Tree ×2 + Banana Tree ×1 + Sunflower ×1 | 0.202 | 727 | 14 plot |  |
+| 45–49 | Nightreed ×6 + Nomel Herb ×5 + Teak Tree ×3 + Banana Tree ×2 + Marigold ×1 | 0.419 | 1,507 | 17 plot |  |
+| 50–54 | Nightreed ×6 + Oxilyme Herb ×6 + Teak Tree ×3 + Apple Tree ×2 + Marigold ×2 | 0.505 | 1,816 | 19 plot |  |
+| 55–59 | Nightreed ×7 + Oxilyme Herb ×6 + Mahogany Tree ×3 + Apple Tree ×3 + Nasturtium ×2 | 0.62 | 2,232 | 21 plot |  |
+| 60–64 | Nightreed ×7 + Oxilyme Herb ×7 + Yew Tree ×4 + Cherry Tree ×3 + Nasturtium ×2 | 0.789 | 2,840 | 23 plot |  |
+| 65–69 | Nightreed ×8 + Sporlyle Herb ×7 + Yew Tree ×4 + Cherry Tree ×4 + Rosemary ×3 | 0.925 | 3,329 | 26 plot |  |
+| 70–74 | Nightreed ×8 + Sporlyle Herb ×8 + Yew Tree ×4 + Peach Tree ×4 + Rosemary ×3 | 0.986 | 3,550 | 27 plot |  |
+| 75–79 | Pumpkin ×9 + Larx Herb ×8 + Magic Tree ×5 + Peach Tree ×5 + White Lily ×3 | 1.315 | 4,733 | 30 plot |  |
+| 80–84 | Cabbage ×9 + Larx Herb ×9 + Ashen Tree ×5 + Orange Tree ×5 + White Lily ×3 | 1.603 | 5,772 | 31 plot |  |
+| 85–89 | Cabbage ×10 + Larx Herb ×9 + Ashen Tree ×5 + Orange Tree ×6 + Chamomile ×3 | 1.695 | 6,103 | 33 plot |  |
+| 90–91 | Cauliflower ×10 + Barrentoe Herb ×9 + Ashen Tree ×6 + Orange Tree ×6 + Chamomile ×4 | 1.937 | 6,974 | 35 plot |  |
+| 92–94 | Cauliflower ×10 + Barrentoe Herb ×10 + Ashen Tree ×6 + Orange Tree ×6 + Chamomile ×4 | 1.974 | 7,105 | 36 plot |  |
+| 95–99 | Cauliflower ×10 + Barrentoe Herb ×10 + Ashen Tree ×6 + Mango Tree ×6 + Chamomile ×4 | 2.032 | 7,314 | 36 plot |  |
+
+### Xếp hạng action
+
+43 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / vòng | XP/s mỗi plot | Ghi chú | Yêu cầu khác |
+|---|---|---|---|---|---|---|
+| 80 | Ashen Tree | 28,500 | 2.25d | 0.147 | Trees · 250 sản phẩm |  |
+| 90 | Redwood Tree | 32,676 | 3d | 0.126 | Trees · 250 sản phẩm |  |
+| 80 | Hard Oak Tree | 24,493 | 2.5d | 0.113 | Trees · 250 sản phẩm |  |
+| 75 | Magic Tree | 18,353 | 2d | 0.106 | Trees · 250 sản phẩm |  |
+| 60 | Yew Tree | 10,641 | 1.5d | 0.082 | Trees · 250 sản phẩm |  |
+| 55 | Mahogany Tree | 5,973 | 1d | 0.069 | Trees · 250 sản phẩm |  |
+| 95 | Mango Tree | 41,104 | 7d | 0.068 | Orchard · 200 sản phẩm · regrow 15× |  |
+| 80 | Orange Tree | 35,264 | 7d | 0.058 | Orchard · 200 sản phẩm · regrow 15× |  |
+| 45 | Teak Tree | 2,949 | 16h | 0.051 | Trees · 250 sản phẩm |  |
+| 70 | Peach Tree | 30,624 | 7d | 0.051 | Orchard · 200 sản phẩm · regrow 15× |  |
+| 60 | Cherry Tree | 25,456 | 7d | 0.042 | Orchard · 200 sản phẩm · regrow 15× |  |
+| 90 | Cauliflower | 1,154 | 8.5h | 0.038 | Allotments · 12 sản phẩm |  |
+| 90 | Barrentoe Herb | 1,180 | 9h | 0.036 | Herbs · 100 sản phẩm |  |
+| 80 | Cabbage | 964 | 8h | 0.033 | Allotments · 50 sản phẩm |  |
+| 50 | Apple Tree | 19,488 | 7d | 0.032 | Orchard · 200 sản phẩm · regrow 15× |  |
+| 30 | Willow Tree | 1,391 | 12h | 0.032 | Trees · 250 sản phẩm |  |
+| 75 | Pumpkin | 794 | 7h | 0.032 | Allotments · 12 sản phẩm |  |
+| 75 | Larx Herb | 882 | 8h | 0.031 | Herbs · 100 sản phẩm |  |
+| 45 | Nightreed | 477 | 4.5h | 0.029 | Allotments · 200 sản phẩm |  |
+| 69 | Carrot | 677 | 6.5h | 0.029 | Allotments · 50 sản phẩm |  |
+| 15 | Oak Tree | 799 | 8h | 0.028 | Trees · 250 sản phẩm |  |
+| 65 | Sporlyle Herb | 686 | 7h | 0.027 | Herbs · 100 sản phẩm |  |
+| 63 | Tomato | 547 | 6h | 0.025 | Allotments · 50 sản phẩm |  |
+| 54 | Snape Grass | 383 | 5.5h | 0.019 | Allotments · 40 sản phẩm |  |
+| 35 | Banana Tree | 11,056 | 7d | 0.018 | Orchard · 200 sản phẩm · regrow 15× |  |
+| 50 | Oxilyme Herb | 392 | 6h | 0.018 | Herbs · 100 sản phẩm |  |
+| 48 | Watermelon | 297 | 5h | 0.017 | Allotments · 20 sản phẩm |  |
+| 40 | Corn | 219 | 4.5h | 0.014 | Allotments · 40 sản phẩm |  |
+| 35 | Nomel Herb | 185 | 5h | 0.01 | Herbs · 100 sản phẩm |  |
+| 33 | Garlic | 146 | 4h | 0.01 | Allotments · 60 sản phẩm |  |
+| 25 | Mantalyme Herb | 133 | 4h | 0.009 | Herbs · 100 sản phẩm |  |
+| 21 | Strawberry | 95 | 3h | 0.009 | Allotments · 50 sản phẩm |  |
+| 15 | Lettuce | 75 | 2.5h | 0.008 | Allotments · 50 sản phẩm |  |
+| 15 | Sourweed Herb | 86 | 3h | 0.008 | Herbs · 100 sản phẩm |  |
+| 5 | Onion | 49 | 2h | 0.007 | Allotments · 50 sản phẩm |  |
+| 5 | Penril Herb | 47 | 2h | 0.007 | Herbs · 100 sản phẩm |  |
+| 1 | Potato | 34 | 1.5h | 0.006 | Allotments · 50 sản phẩm |  |
+| 85 | Chamomile | 63 | 1d | 0.001 | Flowers · 1 sản phẩm |  |
+| 75 | White Lily | 58 | 1d | 0.001 | Flowers · 1 sản phẩm |  |
+| 65 | Rosemary | 52 | 1d | 0.001 | Flowers · 1 sản phẩm |  |
+| 55 | Nasturtium | 46 | 1d | 0.001 | Flowers · 1 sản phẩm |  |
+| 45 | Marigold | 40 | 1d | 0 | Flowers · 1 sản phẩm |  |
+| 30 | Sunflower | 28 | 1d | 0 | Flowers · 1 sản phẩm |  |
+
+### Giả định
+
+- Skill chạy nền: plot lớn song song. Bảng xếp hạng là XP/s của 1 plot; lộ trình cộng mọi plot mở theo level (bỏ qua giá mua plot).
+- XP = XP của cây cho mỗi lần thu hoạch 1 plot (không nhân số sản phẩm: trong data XP không tỉ lệ số lượng, vd Pumpkin 12 quả 794 XP, Cabbage 50 cây 964 XP). Chưa kiểm chứng trong game.
+- Orchard regrow: cộng 15 lần thu hoạch thêm (mỗi lần 8h) rồi chia đều cả vòng đời cây.
+- Không tính bệnh, sâu, tưới, compost, thời gian người chơi trồng lại. Bỏ Compost Bins, Mill Farm (cần shop), Distillery.
+
+
 ## Tools / Toolbelt
 
 ### Slot

@@ -128,6 +128,124 @@ Success chance is clamp((69 + proficiency) / (69 + difficulty), 0, 1). Base prof
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–2 | Shrimp | 1.167 |  |
+| 3–4 | Basic Dough | 1.333 |  |
+| 5 | Bread | 1.667 |  |
+| 6–14 | Sardine | 2.336 |  |
+| 15–19 | Beef Sandwich | 5.124 |  |
+| 20–22 | Chicken Sandwich | 5.965 |  |
+| 23–35 | Strawberry Cake | 8.263 |  |
+| 36–48 | Banana Pancake | 13.473 |  |
+| 49 | Lobster Sandwich | 18.154 |  |
+| 50 | Apple Pie | 19.27 |  |
+| 51–59 | Apple Pancake | 20.062 |  |
+| 60 | Cherry Pie | 24.247 |  |
+| 61–68 | Cherry Pancake | 25.448 |  |
+| 69 | Lasagna | 30.438 |  |
+| 70–74 | Griffin Steak | 37.586 |  |
+| 75–94 | Pumpkin Pie | 40.678 |  |
+| 95–97 | Glowing Soup | 47.957 |  |
+| 98–99 | Whale | 75.08 |  |
+
+### Xếp hạng action
+
+74 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | Thành công | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|---|
+| 98 | Whale | 700 | 3s | 32.2% | 75.08 |  |
+| 95 | Glowing Soup | 486 | 3s | 29.6% | 47.957 |  |
+| 75 | Pumpkin Pie | 350 | 3s | 34.9% | 40.678 |  |
+| 88 | Tuna Shark Sushi | 339 | 3s | 34.4% | 38.821 |  |
+| 70 | Griffin Steak | 275 | 3s | 41% | 37.586 |  |
+| 82 | Combination Pizza | 350 | 3s | 31% | 36.174 |  |
+| 96 | Mango Pancake | 335 | 3s | 31.8% | 35.501 |  |
+| 82 | Orange Cake | 311 | 3s | 33.3% | 34.479 |  |
+| 87 | Tuna Sandwich | 289 | 3s | 34.1% | 32.884 |  |
+| 69 | Lasagna | 266 | 3s | 34.3% | 30.438 |  |
+| 82 | Giant Fish Bait | 84 | 3s |  | 28 |  |
+| 61 | Cherry Pancake | 212 | 3s | 36% | 25.448 |  |
+| 91 | Shark Soup | 237 | 3s | 30.9% | 24.449 |  |
+| 60 | Cherry Pie | 203 | 3s | 35.8% | 24.247 |  |
+| 71 | Carrot Cake | 198 | 3s | 34.2% | 22.592 |  |
+| 63 | Cheeseburger | 197 | 3s | 33.8% | 22.226 |  |
+| 78 | Glowing Sushi | 182 | 3s | 35.5% | 21.541 |  |
+| 95 | Giant Eel | 182 | 3s | 35.3% | 21.443 |  |
+| 51 | Apple Pancake | 161 | 3s | 37.4% | 20.062 |  |
+| 50 | Apple Pie | 154 | 3s | 37.5% | 19.27 |  |
+| 76 | Lionfish Soup | 157 | 3s | 34.9% | 18.241 |  |
+| 49 | Lobster Sandwich | 132 | 3s | 41.3% | 18.154 |  |
+| 97 | Manta Ray | 153 | 3s | 33.9% | 17.278 |  |
+| 91 | Sparkling Bait | 51 | 3s |  | 17 |  |
+| 88 | Shark | 116 | 3s | 39% | 15.064 |  |
+| 79 | Mullet Stew | 145 | 3s | 28.8% | 13.944 |  |
+| 93 | Glowing Squid | 115 | 3s | 36.3% | 13.924 |  |
+| 36 | Banana Pancake | 92 | 3s | 43.9% | 13.473 |  |
+| 58 | Sea Bream Soup | 105 | 3s | 38.4% | 13.429 |  |
+| 62 | Cod Sushi | 106 | 3s | 36% | 12.716 |  |
+| 78 | Glowing Jellyfish | 93 | 3s | 40.1% | 12.417 |  |
+| 82 | Tuna | 92 | 3s | 38.3% | 11.753 |  |
+| 67 | Sea Bass | 80 | 3s | 41.2% | 10.99 |  |
+| 90 | Vegetable Sushi | 99 | 3s | 31% | 10.228 |  |
+| 93 | Vegetable Soup | 95 | 3s | 31.2% | 9.884 |  |
+| 75 | Bonemeal Bait | 29 | 3s |  | 9.667 |  |
+| 73 | Lionfish | 69 | 3s | 39.4% | 9.072 |  |
+| 39 | Salmon Soup | 60 | 3s | 44.3% | 8.852 |  |
+| 39 | Salmon Sushi | 59 | 3s | 44.3% | 8.705 |  |
+| 39 | Minnow Pie | 62 | 3s | 41.7% | 8.618 |  |
+| 75 | Striped Mullet | 63 | 3s | 40.3% | 8.471 |  |
+| 23 | Strawberry Cake | 52 | 3s | 47.7% | 8.263 |  |
+| 23 | Cake Base | 20 | 3s |  | 6.667 |  |
+| 23 | Trout Sushi | 41 | 3s | 47.7% | 6.515 |  |
+| 62 | Cod | 48 | 3s | 40.6% | 6.489 |  |
+| 55 | Sea Bream | 45 | 3s | 42.6% | 6.392 |  |
+| 20 | Chicken Sandwich | 38 | 3s | 47.1% | 5.965 |  |
+| 44 | Lobster | 39 | 3s | 44.5% | 5.783 |  |
+| 36 | Sweet Dough | 16 | 3s |  | 5.333 |  |
+| 15 | Beef Sandwich | 28 | 3s | 54.9% | 5.124 |  |
+| 39 | Salmon | 29 | 3s | 47.8% | 4.619 |  |
+| 32 | Pike | 28 | 3s | 46.8% | 4.364 |  |
+| 23 | Trout | 21 | 3s | 50.8% | 3.558 |  |
+| 45 | Meat Bait | 10 | 3s |  | 3.333 |  |
+| 49 | Glowfin | 22 | 3s | 45.2% | 3.315 |  |
+| 49 | Glowfin Bait | 9 | 3s |  | 3 |  |
+| 18 | Perch | 14 | 3s | 56.9% | 2.654 |  |
+| 6 | Sardine | 10 | 3s | 70.1% | 2.336 |  |
+| 35 | Moonlight Minnow | 14 | 3s | 47.1% | 2.196 |  |
+| 39 | Soup Base | 6 | 3s |  | 2 |  |
+| 27 | Mackerel | 11 | 3s | 51.3% | 1.882 |  |
+| 12 | Herring | 10 | 3s | 56.2% | 1.875 |  |
+| 5 | Bread | 5 | 3s |  | 1.667 |  |
+| 23 | Sushi Base | 5 | 3s |  | 1.667 |  |
+| 6 | Basic Bait | 5 | 3s |  | 1.667 |  |
+| 27 | Mackerel Bait | 5 | 3s |  | 1.667 |  |
+| 3 | Basic Dough | 4 | 3s |  | 1.333 |  |
+| 1 | Shrimp | 5 | 3s | 70% | 1.167 |  |
+| 4 | Seed Bait | 3 | 3s |  | 1 |  |
+| 21 | Honey Bark Bait | 3 | 3s |  | 1 |  |
+| 15 | Chicken | 5 | 3s | 56.4% | 0.94 |  |
+| 10 | Beef | 4 | 3s | 56% | 0.747 |  |
+| 15 | Veggie Bait | 2 | 3s |  | 0.667 |  |
+| 1 | Cheese | 1 | 3s |  | 0.333 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot

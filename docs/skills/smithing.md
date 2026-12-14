@@ -319,6 +319,254 @@ Artisan intervals are per step. Multiply interval by required steps before compa
 
 
 
+## XP/giây
+
+_(Nguồn: bảng xếp hạng của wiki trong game data, tính từ công thức game, kiểm Monte Carlo.)_ Base rate: không tính modifier, đồ, potion, mastery. ⚠ = còn yêu cầu ngoài level skill.
+
+### Lộ trình theo level
+
+Action XP/s cao nhất mở được ở mỗi level (chỉ xét level skill).
+
+| Level | Action tốt nhất | XP/s | Yêu cầu khác |
+|---|---|---|---|
+| 1–4 | Stone Sword | 1.5 |  |
+| 5 | Copper Dagger | 2 |  |
+| 6–7 | Copper Sword | 2.167 |  |
+| 8 | Copper Shield | 2.375 |  |
+| 9–10 | Copper 2H Sword | 2.5 |  |
+| 11–12 | Iron Sword | 2.667 |  |
+| 13–14 | Iron Shield | 2.875 |  |
+| 15–17 | Iron 2H Sword | 3.1 |  |
+| 18–19 | Iron Platelegs | 3.4 |  |
+| 20–24 | Iron Platebody | 3.667 |  |
+| 25 | Steel Dagger | 3.833 |  |
+| 26–27 | Steel Sword | 4.375 |  |
+| 28–37 | Steel Lantern | 9.667 |  |
+| 38–47 | Mithril Lantern | 14 |  |
+| 48–56 | Adamant Lantern | 19.667 |  |
+| 57–59 | Ironsteel Repair Kit | 33.938 |  |
+| 60–84 | Stoners Pickaxe | 125 |  |
+| 85–91 | Essence Imbued Pickaxe | 250 |  |
+| 92–97 | Gemstone Pickaxe | 400 |  |
+| 98–99 | Infernal Pickaxe | 416.667 |  |
+
+### Xếp hạng action
+
+202 action, xếp theo XP/s.
+
+| Lv | Action | XP | Thời gian / lần | XP/s | Yêu cầu khác |
+|---|---|---|---|---|---|
+| 98 | Infernal Pickaxe | 25,000 | 1m | 416.667 |  |
+| 92 | Gemstone Pickaxe | 20,000 | 50s | 400 |  |
+| 85 | Essence Imbued Pickaxe | 10,000 | 40s | 250 |  |
+| 60 | Stoners Pickaxe | 2,500 | 20s | 125 |  |
+| 92 | Dragonrune Bar | 136 | 2.5s | 54.4 | ⚠ Mở major node Major 2 |
+| 93 | Dragonrune Repair Kit | 942 | 20s | 47.1 |  |
+| 88 | Dragon Lantern | 267 | 6s | 44.5 |  |
+| 95 | Dragonrune Lantern | 228 | 6s | 38 |  |
+| 73 | Dawnsteel Lantern | 227 | 6s | 37.833 |  |
+| 94 | Refined Meteorite Rod | 70 | 2s | 35 |  |
+| 57 | Ironsteel Repair Kit | 543 | 16s | 33.938 |  |
+| 92 | Refined Meteorite Bar | 84 | 2.5s | 33.6 | ⚠ Mở major node Major 2 |
+| 97 | Dragonrune Platebody | 775 | 26s | 29.808 |  |
+| 58 | Rune Lantern | 168 | 6s | 28 |  |
+| 94 | Dragonrune Greatsword | 584 | 22s | 26.545 |  |
+| 95 | Dragonrune Platelegs | 615 | 24s | 25.625 |  |
+| 85 | Dragonite Bar | 63 | 2.5s | 25.2 |  |
+| 75 | Meteorite Rod | 49 | 2s | 24.5 |  |
+| 75 | Meteorite Bar | 54 | 2.5s | 21.6 | ⚠ Mở major node Major 2 |
+| 95 | Dragon Platebody | 495 | 24s | 20.625 |  |
+| 98 | Refined Meteorite Platebody | 572 | 28s | 20.429 |  |
+| 92 | Dragon 2H Throw Hammer | 442 | 22s | 20.091 |  |
+| 48 | Adamant Lantern | 118 | 6s | 19.667 |  |
+| 93 | Dragonrune Boots | 342 | 18s | 19 |  |
+| 92 | Dragon 2H Sword | 413 | 22s | 18.773 |  |
+| 92 | Dragon Mallet | 413 | 22s | 18.773 |  |
+| 93 | Dragon Platelegs | 413 | 22s | 18.773 |  |
+| 96 | Refined Meteorite Twin Blades | 450 | 24s | 18.75 |  |
+| 90 | Meteorite Platebody | 406 | 22s | 18.455 |  |
+| 93 | Dragonrune Helmet | 331 | 18s | 18.389 |  |
+| 97 | Refined Meteorite Platelegs | 471 | 26s | 18.115 |  |
+| 85 | Dawnsteel Platebody | 381 | 22s | 17.318 |  |
+| 79 | Dawnsteel 2H Throw Hammer | 345 | 20s | 17.25 |  |
+| 92 | Dragon Arrowtips Pack | 69 | 4s | 17.25 |  |
+| 84 | Meteorite Twin Blades | 303 | 18s | 16.833 |  |
+| 87 | Meteorite Platelegs | 334 | 20s | 16.7 |  |
+| 91 | Dragon Shield | 330 | 20s | 16.5 |  |
+| 92 | Dragon Spear Head | 330 | 20s | 16.5 |  |
+| 92 | Dragonrune Gloves | 297 | 18s | 16.5 |  |
+| 70 | Dawnsteel Bar | 41 | 2.5s | 16.4 |  |
+| 94 | Dragonrune Skillet | 192 | 12s | 16 |  |
+| 79 | Dawnsteel 2H Sword | 319 | 20s | 15.95 |  |
+| 79 | Dawnsteel Mallet | 319 | 20s | 15.95 |  |
+| 82 | Dawnsteel Platelegs | 319 | 20s | 15.95 |  |
+| 79 | Dawnsteel Shield | 257 | 18s | 14.278 |  |
+| 79 | Dawnsteel Spear Head | 257 | 18s | 14.278 |  |
+| 64 | Rune 2H Throw Hammer | 252 | 18s | 14 |  |
+| 38 | Mithril Lantern | 84 | 6s | 14 |  |
+| 70 | Rune Platebody | 276 | 20s | 13.8 |  |
+| 87 | Dragon Sword | 248 | 18s | 13.778 |  |
+| 87 | Dragon Gloves | 248 | 18s | 13.778 |  |
+| 89 | Dragon Scimitar | 248 | 18s | 13.778 |  |
+| 89 | Dragon Helmet | 248 | 18s | 13.778 |  |
+| 89 | Dragon Boots | 248 | 18s | 13.778 |  |
+| 91 | Dragon Crossbow Head | 264 | 20s | 13.2 |  |
+| 96 | Refined Meteorite Boots | 286 | 22s | 13 |  |
+| 64 | Rune 2H Sword | 232 | 18s | 12.889 |  |
+| 64 | Rune Mallet | 232 | 18s | 12.889 |  |
+| 67 | Rune Platelegs | 232 | 18s | 12.889 |  |
+| 95 | Refined Meteorite Helmet | 280 | 22s | 12.727 |  |
+| 94 | Refined Meteorite Gloves | 271 | 22s | 12.318 |  |
+| 73 | Dawnsteel Sword | 195 | 16s | 12.188 |  |
+| 73 | Dawnsteel Gloves | 195 | 16s | 12.188 |  |
+| 75 | Dawnsteel Scimitar | 195 | 16s | 12.188 |  |
+| 75 | Dawnsteel Helmet | 195 | 16s | 12.188 |  |
+| 77 | Dawnsteel Boots | 195 | 16s | 12.188 |  |
+| 85 | Dragon Arrowtips | 48 | 4s | 12 |  |
+| 87 | Dragon Javelin Heads | 48 | 4s | 12 |  |
+| 93 | Refined Meteorite Javelin Head | 48 | 4s | 12 |  |
+| 82 | Meteorite Boots | 189 | 16s | 11.812 |  |
+| 62 | Rune Shield | 188 | 16s | 11.75 |  |
+| 64 | Rune Spear Head | 188 | 16s | 11.75 |  |
+| 60 | Ironsteel Platebody | 211 | 18s | 11.722 |  |
+| 80 | Meteorite Helmet | 187 | 16s | 11.688 |  |
+| 78 | Meteorite Gloves | 184 | 16s | 11.5 |  |
+| 77 | Dawnsteel Crossbow Head | 206 | 18s | 11.444 |  |
+| 54 | Ironsteel Spike Shield | 151 | 14s | 10.786 |  |
+| 85 | Dragon Dagger | 166 | 16s | 10.375 |  |
+| 85 | Dragon Defender | 166 | 16s | 10.375 |  |
+| 58 | Rune Sword | 143 | 14s | 10.214 |  |
+| 58 | Rune Gloves | 143 | 14s | 10.214 |  |
+| 60 | Rune Scimitar | 143 | 14s | 10.214 |  |
+| 60 | Rune Helmet | 143 | 14s | 10.214 |  |
+| 62 | Rune Boots | 143 | 14s | 10.214 |  |
+| 51 | Adamant 2H Throw Hammer | 163 | 16s | 10.188 |  |
+| 58 | Ironsteel Platelegs | 162 | 16s | 10.125 |  |
+| 55 | Runite Bar | 25 | 2.5s | 10 |  |
+| 55 | Adamant Platebody | 177 | 18s | 9.833 |  |
+| 56 | Ironsteel Polearm | 155 | 16s | 9.688 |  |
+| 28 | Steel Lantern | 58 | 6s | 9.667 |  |
+| 70 | Dawnsteel Dagger | 134 | 14s | 9.571 |  |
+| 70 | Dawnsteel Defender | 134 | 14s | 9.571 |  |
+| 62 | Rune Crossbow Head | 150 | 16s | 9.375 |  |
+| 51 | Adamant 2H Sword | 149 | 16s | 9.312 |  |
+| 51 | Adamant Mallet | 149 | 16s | 9.312 |  |
+| 53 | Adamant Platelegs | 149 | 16s | 9.312 |  |
+| 92 | Refined Meteorite Morning Star | 186 | 20s | 9.3 |  |
+| 70 | Dawnsteel Arrowtips | 37 | 4s | 9.25 |  |
+| 73 | Dawnsteel Javelin Heads | 37 | 4s | 9.25 |  |
+| 50 | Ironsteel Bar | 23 | 2.5s | 9.2 | ⚠ Mở major node Major 2 |
+| 78 | Meteorite Javelin Head | 35 | 4s | 8.75 |  |
+| 49 | Adamant Shield | 120 | 14s | 8.571 |  |
+| 51 | Adamant Spear Head | 120 | 14s | 8.571 |  |
+| 55 | Rune Dagger | 99 | 12s | 8.25 |  |
+| 55 | Rune Defender | 99 | 12s | 8.25 |  |
+| 75 | Meteorite Morning Star | 146 | 18s | 8.111 |  |
+| 41 | Mithril 2H Throw Hammer | 107 | 14s | 7.643 |  |
+| 46 | Adamant Sword | 91 | 12s | 7.583 |  |
+| 46 | Adamant Gloves | 91 | 12s | 7.583 |  |
+| 47 | Adamant Scimitar | 91 | 12s | 7.583 |  |
+| 47 | Adamant Helmet | 91 | 12s | 7.583 |  |
+| 47 | Adamant Boots | 91 | 12s | 7.583 |  |
+| 45 | Mithril Platebody | 116 | 16s | 7.25 |  |
+| 52 | Ironsteel Boots | 87 | 12s | 7.25 |  |
+| 35 | Steel Platebody | 100 | 14s | 7.143 |  |
+| 52 | Ironsteel Helmet | 85 | 12s | 7.083 |  |
+| 55 | Rune Arrowtips | 28 | 4s | 7 |  |
+| 58 | Rune Javelin Heads | 28 | 4s | 7 |  |
+| 51 | Ironsteel Gloves | 84 | 12s | 7 |  |
+| 41 | Mithril 2H Sword | 97 | 14s | 6.929 |  |
+| 41 | Mithril Mallet | 97 | 14s | 6.929 |  |
+| 43 | Mithril Platelegs | 97 | 14s | 6.929 |  |
+| 49 | Adamant Crossbow Head | 96 | 14s | 6.857 |  |
+| 39 | Mithril Shield | 78 | 12s | 6.5 |  |
+| 41 | Mithril Spear Head | 78 | 12s | 6.5 |  |
+| 45 | Adamantite Bar | 16 | 2.5s | 6.4 |  |
+| 45 | Adamant Dagger | 63 | 10s | 6.3 |  |
+| 45 | Adamant Defender | 63 | 10s | 6.3 |  |
+| 36 | Mithril Sword | 59 | 10s | 5.9 |  |
+| 36 | Mithril Gloves | 59 | 10s | 5.9 |  |
+| 37 | Mithril Scimitar | 59 | 10s | 5.9 |  |
+| 37 | Mithril Helmet | 59 | 10s | 5.9 |  |
+| 37 | Mithril Boots | 59 | 10s | 5.9 |  |
+| 39 | Mithril Crossbow Head | 62 | 12s | 5.167 |  |
+| 35 | Mithril Dagger | 40 | 8s | 5 |  |
+| 35 | Mithril Defender | 40 | 8s | 5 |  |
+| 31 | Steel 2H Sword | 59 | 12s | 4.917 |  |
+| 31 | Steel Mallet | 59 | 12s | 4.917 |  |
+| 33 | Steel Platelegs | 59 | 12s | 4.917 |  |
+| 54 | Ironsteel Spike | 29 | 6s | 4.833 |  |
+| 45 | Adamant Arrowtips | 19 | 4s | 4.75 |  |
+| 46 | Adamant Javelin Heads | 19 | 4s | 4.75 |  |
+| 29 | Steel Shield | 47 | 10s | 4.7 |  |
+| 31 | Steel Spear Head | 47 | 10s | 4.7 |  |
+| 50 | Headless Bolt Pack | 18 | 4s | 4.5 |  |
+| 26 | Steel Sword | 35 | 8s | 4.375 |  |
+| 26 | Steel Gloves | 35 | 8s | 4.375 |  |
+| 27 | Steel Scimitar | 35 | 8s | 4.375 |  |
+| 27 | Steel Helmet | 35 | 8s | 4.375 |  |
+| 27 | Steel Boots | 35 | 8s | 4.375 |  |
+| 25 | Steel Dagger | 23 | 6s | 3.833 |  |
+| 25 | Steel Defender | 23 | 6s | 3.833 |  |
+| 29 | Steel Crossbow Head | 38 | 10s | 3.8 |  |
+| 20 | Iron Platebody | 44 | 12s | 3.667 |  |
+| 38 | Gold Bar | 9 | 2.5s | 3.6 |  |
+| 35 | Mithril Bar | 9 | 2.5s | 3.6 |  |
+| 18 | Iron Platelegs | 34 | 10s | 3.4 |  |
+| 35 | Mithril Arrowtips | 13 | 4s | 3.25 |  |
+| 36 | Mithril Javelin Heads | 13 | 4s | 3.25 |  |
+| 15 | Iron 2H Sword | 31 | 10s | 3.1 |  |
+| 15 | Iron Mallet | 31 | 10s | 3.1 |  |
+| 13 | Iron Shield | 23 | 8s | 2.875 |  |
+| 25 | Steel Bar | 7 | 2.5s | 2.8 |  |
+| 11 | Iron Sword | 16 | 6s | 2.667 |  |
+| 11 | Iron Gloves | 16 | 6s | 2.667 |  |
+| 11 | Iron Scimitar | 16 | 6s | 2.667 |  |
+| 12 | Iron Helmet | 16 | 6s | 2.667 |  |
+| 12 | Iron Boots | 16 | 6s | 2.667 |  |
+| 9 | Copper 2H Sword | 25 | 10s | 2.5 |  |
+| 9 | Copper Mallet | 25 | 10s | 2.5 |  |
+| 10 | Copper Platelegs | 25 | 10s | 2.5 |  |
+| 12 | Copper Platebody | 30 | 12s | 2.5 |  |
+| 10 | Iron Dagger | 10 | 4s | 2.5 |  |
+| 10 | Iron Defender | 10 | 4s | 2.5 |  |
+| 8 | Copper Shield | 19 | 8s | 2.375 |  |
+| 13 | Iron Crossbow Head | 18 | 8s | 2.25 |  |
+| 25 | Steel Arrowtips | 9 | 4s | 2.25 |  |
+| 26 | Steel Javelin Heads | 9 | 4s | 2.25 |  |
+| 6 | Copper Sword | 13 | 6s | 2.167 |  |
+| 6 | Copper Gloves | 13 | 6s | 2.167 |  |
+| 6 | Copper Scimitar | 13 | 6s | 2.167 |  |
+| 7 | Copper Helmet | 13 | 6s | 2.167 |  |
+| 7 | Copper Boots | 13 | 6s | 2.167 |  |
+| 5 | Copper Dagger | 8 | 4s | 2 |  |
+| 5 | Copper Defender | 8 | 4s | 2 |  |
+| 18 | Silver Bar | 5 | 2.5s | 2 |  |
+| 5 | Stone Platebody | 17 | 10s | 1.7 |  |
+| 10 | Iron Bar | 4 | 2.5s | 1.6 |  |
+| 1 | Stone Sword | 6 | 4s | 1.5 |  |
+| 2 | Stone Gloves | 9 | 6s | 1.5 |  |
+| 2 | Stone Helmet | 9 | 6s | 1.5 |  |
+| 2 | Stone Boots | 9 | 6s | 1.5 |  |
+| 3 | Stone Mallet | 12 | 8s | 1.5 |  |
+| 4 | Stone Platelegs | 12 | 8s | 1.5 |  |
+| 10 | Iron Arrowtips | 5 | 4s | 1.25 |  |
+| 10 | Headless Bolts | 5 | 4s | 1.25 |  |
+| 10 | Iron Javelin Heads | 5 | 4s | 1.25 |  |
+| 5 | Copper Bar | 3 | 2.5s | 1.2 |  |
+| 5 | Copper Arrowtips | 4 | 4s | 1 |  |
+| 5 | Copper Javelin Heads | 4 | 4s | 1 |  |
+| 2 | Molten Glass | 2 | 2.5s | 0.8 |  |
+| 1 | Stone Arrowtips | 3 | 4s | 0.75 |  |
+
+### Giả định
+
+- No save state, existing inventory, unlocked purchases or pets are assumed.
+- Base rates omit modifiers and temporary events. Conditions remain in source records.
+- Equipment shortlist is an editorial candidate list, not a globally optimal loadout.
+- Access and secondary requirements remain binding even when a level checkpoint names a recipe.
+
+
 ## Tools / Toolbelt
 
 ### Slot
