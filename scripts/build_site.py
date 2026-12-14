@@ -198,6 +198,10 @@ for i, m in enumerate(mons):
 for c in world:
     for a in c['areas']:
         names.setdefault(a['n'], ['a', a['id'], a['img']])
+for s in ALL_SKILLS:  # tên skill dùng icon skill (vd 'Strength' trùng tên prayer)
+    nav = next((o for o in G.all('LegacySkillNavigationOption') if o.get('Entity') == NS + s), {})
+    if nav.get('Icon') and img(nav['Icon']):
+        names.setdefault(s, ['o', 0, img(nav['Icon'])])
 for t, lst in G.objs.items():
     for o in lst or []:
         p = o.get('Icon') or o.get('Media') or o.get('Sprite')
