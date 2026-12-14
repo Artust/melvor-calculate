@@ -1012,6 +1012,120 @@ def xp_section(skill):
     return sec('XP/giây', body)
 
 
+STANCE_VI = {'Stab': 'Stab', 'Slash': 'Slash', 'Crush': 'Crush', 'Block': 'Block', 'Accurate': 'Accurate',
+             'Powerful': 'Powerful', 'LongRange': 'Long-Range', 'Offensive': 'Empowered', 'Defensive': 'Focused'}
+
+
+def combat_xp_section(skill):
+    import combat_rates as CR
+    d = CR.load()
+    x = lambda v: fnum(v, 3) if v is not None else ''
+    band = lambda a, b, f=x: f'{f(a)} – {f(b)}' if a is not None and b is not None else ''
+    head = ('**Ước tính** (data không có bảng XP cho combat): mô phỏng từng trận, mỗi quái × stance × mốc level. '
+            'Base rate: không prayer, potion, modifier. Con số chính = P50 (mô hình với trung vị từng giả định); '
+            f'khoảng P40–P60 / P10–P90 từ {CR.MC_N} mẫu giả định. P50 không phải trung vị kết quả nên có thể lệch nhẹ ra ngoài '
+            'P40–P60; quái có Armour thì khoảng rất rộng vì cách tính armour chưa rõ (50/50). Giả định và người chơi giả định ở cuối mục. '
+            'Bảng không xếp hạng: bấm tiêu đề cột để sort, gõ vào ô lọc để lọc (vd tên quái, stance).\n\n'
+            'Cột: Trúng = tỉ lệ đòn mình trúng / quái trúng mình. Chết/giờ: số lần chết mỗi giờ (P50) khi auto-eat; '
+            '> 0 nghĩa là sẽ chết, XP/s khi đó không thực tế. Giết/giờ "—" = không gây được sát thương (P50); Giờ/task "∞" = không xong task.\n\n'
+            f'Số liệu đầy đủ (mọi stance, band food, rune) ở `raw/derived/combat-rates.json`.\n\n')
+    nm_ = lambda r: G.name(NS + r) if r else ''
+    body = head
+    rows = d['rows']
+    by_lv = collections.defaultdict(list)
+    for r in rows:
+        by_lv[r['lv']].append(r)
+
+    def cons(r):
+        if r.get('ammoH') is not None:
+            return f'{fnum(round(r["ammoH"]))} {nm_(r["ammo"])}'
+        if r.get('runesH'):
+            return ', '.join(f'{fnum(round(v))} {nm_(k)}' for k, v in r['runesH'].items())
+        return ''
+
+    def gear_of(r):
+        s = nm_(r['weapon'])
+        return s + (f' + {nm_(r["spell"])}' if r.get('spell') else '')
+
+    def base_row(r):
+        return {'n': r['name'], 'mlv': r['mlv'], 'loc': r['loc'], 'st': STANCE_VI[r['stance']], 'g': gear_of(r),
+                'k': fnum(r['kph'], 1) if r['killable'] else '—', 'kb': band(r['kphB'][0], r['kphB'][3], lambda v: fnum(v, 1)),
+                'hit': f'{pct(r["hit"], 0)} / {pct(r["ehit"], 0)}',
+                'tk': fnum(round(r['takenH'])) if r['takenH'] is not None else '',
+                'f': fnum(r['foodH'], 1) if r['foodH'] is not None else '', 'fb': band(r['foodB'][0], r['foodB'][3], lambda v: fnum(v, 1)),
+                'c': cons(r), 'dh': fnum(r['deathsH'], 2) if r['deathsH'] else '0'}
+
+    if skill in ('Attack', 'Strength', 'Defence', 'Hitpoints', 'Ranged', 'Magic'):
+        for L in d['milestones']:
+            rs = [r for r in by_lv[L] if skill in r['xps']]
+            food = d['gear'][str(L)]['food']
+            fname = nm_(food['id']) if food else 'food'
+            out = []
+            for r in rs:
+                v = r['xps'][skill]
+                out.append({**base_row(r), 'x': x(v[0]), 'b4': band(v[2], v[3]), 'b1': band(v[1], v[4])})
+            if skill == 'Hitpoints':  # mọi stance cho HP XP → bảng gọn, tiêu thụ xem tab của skill theo style
+                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Stance', 'st'), ('Hitpoints XP/s (P50)', 'x'), ('P40–P60', 'b4'),
+                        ('P10–P90', 'b1'), ('Giết/giờ', 'k'), ('Chết/giờ', 'dh'), ('Nơi', 'loc')]
+            else:
+                cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Stance', 'st'), ('Đồ', 'g'), (f'{skill} XP/s (P50)', 'x'),
+                        ('P40–P60', 'b4'), ('P10–P90', 'b1'), ('Giết/giờ', 'k'), ('Trúng / bị trúng', 'hit'),
+                        ('Máu mất/giờ', 'tk'), (f'{fname}/giờ', 'f'), (f'{fname}/giờ P10–P90', 'fb'),
+                        ('Ammo·rune/giờ', 'c'), ('Chết/giờ', 'dh'), ('Nơi', 'loc')]
+            note = ' Hitpoints nhận XP từ mọi stance; đồ, máu mất, food, ammo/rune xem tab XP/giây của Attack/Strength/Defence/Ranged/Magic.' if skill == 'Hitpoints' else ''
+            body += sub(f'Mốc {L}', f'{len(out)} dòng (quái × stance cho {skill} XP).{note}\n\n' + md_table(out, cols))
+    elif skill == 'Prayer':
+        body += sub('Nguồn XP', 'Data không có công thức Prayer XP: chưa tính XP/s. Bury bones chỉ cho **Prayer Points** '
+                    '(currency); prayer tiêu Prayer Points mỗi lượt (xem [prayers](../combat/prayers.md)). Base rate không bật prayer. '
+                    'Khi có số đo (XP mỗi Prayer Point), đặt `prayer_xp_per_point` trong `scripts/combat_rates.py`.\n\n'
+                    'Prayer Points/giờ của một cách train = Giết/giờ (tab XP/giây của skill khác) × Prayer Points/kill dưới đây; '
+                    'JSON có sẵn cột `ppH`.\n')
+        seen, out = set(), []
+        for r in by_lv[d['milestones'][0]]:
+            if r['m'] in seen:
+                continue
+            seen.add(r['m'])
+            out.append({'n': r['name'], 'mlv': r['mlv'], 'pp': fnum(r['ppKill'], 1), 'loc': r['loc']})
+        body += sub('Prayer Points mỗi kill', 'Từ guaranteed bones của quái (số lượng TB × Prayer Points khi bury).\n\n'
+                    + md_table(out, [('Quái', 'n'), ('Lv', 'mlv'), ('Prayer Points/kill', 'pp'), ('Nơi', 'loc')]))
+    elif skill == 'Slayer':
+        body += sub('Nguồn XP', 'Data không có công thức Slayer XP (master chỉ có độ dài task và Slayer Coins): chưa tính XP/s. '
+                    'Bảng dưới là tốc độ làm task: quái thuộc khu được master giao, master mở ở Slayer ≤ mốc. '
+                    'Giờ/task = độ dài task gốc / Giết/giờ (chưa tính đi lại, reroll). Khi có số đo, đặt `slayer_xp_per_hp` '
+                    'trong `scripts/combat_rates.py`.\n')
+        for L in d['milestones']:
+            out = []
+            for r in by_lv[L]:
+                t = r.get('task')
+                if not t or t['slayerLv'] > L:
+                    continue
+                out.append({**base_row(r), 'ms': t['master'], 'len': t['len'],
+                            'h': fnum(t['hTask'], 2) if t.get('hTask') else '∞'})
+            cols = [('Quái', 'n'), ('Lv', 'mlv'), ('Master', 'ms'), ('Task', 'len'), ('Stance', 'st'), ('Đồ', 'g'),
+                    ('Giết/giờ', 'k'), ('P10–P90', 'kb'), ('Giờ/task', 'h'), ('Trúng / bị trúng', 'hit'),
+                    ('Máu mất/giờ', 'tk'), ('Food/giờ', 'f'), ('Ammo·rune/giờ', 'c'), ('Chết/giờ', 'dh'), ('Nơi', 'loc')]
+            body += sub(f'Mốc {L}', f'{len(out)} dòng.\n\n' + md_table(out, cols))
+    # người chơi giả định
+    gl = []
+    for L in d['milestones']:
+        g = d['gear'][str(L)]
+        row = {'L': L, 'f': (f'{nm_(g["food"]["id"])} ({g["food"]["heal"]} HP)' if g['food'] else '')}
+        for st in ('Melee', 'Ranged', 'Magic'):
+            gg = g[st]
+            row[st[:2] + 'a'] = ', '.join(nm_(a) for a in gg['armour'] + ([gg['shield']] if gg['shield'] else []))
+            row[st[:2] + 'w'] = '; '.join(f'{STANCE_VI[s]}: {nm_(w)}' + (f' + {nm_(a)}' if a else '')
+                                          for s, (w, a) in gg['weapons'].items())
+        gl.append(row)
+    body += sub('Người chơi giả định', 'Mọi skill combat = mốc (Hitpoints ≥ 10). Magic: spell chọn theo từng quái (cột Đồ).\n\n'
+                + md_table(gl, [('Mốc', 'L'), ('Giáp Melee', 'Mea'), ('Vũ khí Melee', 'Mew'), ('Giáp Ranged', 'Raa'),
+                                ('Vũ khí Ranged', 'Raw'), ('Giáp Magic', 'Maa'), ('Vũ khí Magic', 'Maw'), ('Food', 'f')]))
+    txt = '\n'.join(f'- {a}' for a in d['assumptions']) + '\n\n'
+    txt += 'Giả định chưa chắc và phân phối gán cho nó (sửa `PRIORS` trong `scripts/combat_rates.py` khi đo được trong game):\n\n'
+    txt += md_table(d['priorTable'], [('Giả định', 'n'), ('Phân phối', 'dist'), ('Giá trị dùng (P50)', 'mean')])
+    body += sub('Giả định', txt)
+    return sec('XP/giây', body)
+
+
 # ---------------------------------------------------------------- main
 def group_of(skill):
     return next(g for g, l in SKILL_GROUPS.items() if skill in l)
@@ -1028,7 +1142,7 @@ def gen_skill(skill):
     text = header(skill, G) + sec('Tổng quan', '\n'.join(ov) + (f'\n\n{g["intro"]}' if g.get('intro') else ''))
     if skill in COMBAT_LINKS:
         body, count = combat_body(skill)
-        text += sec('Liên quan trong data', body)
+        text += sec('Liên quan trong data', body) + combat_xp_section(skill)
     else:
         body, count = RECIPE_FN[skill](skill)
         title = {'Astrology': 'Constellation & Node', 'Agility': 'Course & Obstacle', 'Hunting': 'Con mồi',

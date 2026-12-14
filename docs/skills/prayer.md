@@ -69,6 +69,234 @@ Skill combat không có recipe/action như skill thường. Chi tiết chiến �
 Chi tiết: [prayers](../combat/prayers.md).
 
 
+## XP/giây
+
+**Ước tính** (data không có bảng XP cho combat): mô phỏng từng trận, mỗi quái × stance × mốc level. Base rate: không prayer, potion, modifier. Con số chính = P50 (mô hình với trung vị từng giả định); khoảng P40–P60 / P10–P90 từ 300 mẫu giả định. P50 không phải trung vị kết quả nên có thể lệch nhẹ ra ngoài P40–P60; quái có Armour thì khoảng rất rộng vì cách tính armour chưa rõ (50/50). Giả định và người chơi giả định ở cuối mục. Bảng không xếp hạng: bấm tiêu đề cột để sort, gõ vào ô lọc để lọc (vd tên quái, stance).
+
+Cột: Trúng = tỉ lệ đòn mình trúng / quái trúng mình. Chết/giờ: số lần chết mỗi giờ (P50) khi auto-eat; > 0 nghĩa là sẽ chết, XP/s khi đó không thực tế. Giết/giờ "—" = không gây được sát thương (P50); Giờ/task "∞" = không xong task.
+
+Số liệu đầy đủ (mọi stance, band food, rune) ở `raw/derived/combat-rates.json`.
+
+### Nguồn XP
+
+Data không có công thức Prayer XP: chưa tính XP/s. Bury bones chỉ cho **Prayer Points** (currency); prayer tiêu Prayer Points mỗi lượt (xem [prayers](../combat/prayers.md)). Base rate không bật prayer. Khi có số đo (XP mỗi Prayer Point), đặt `prayer_xp_per_point` trong `scripts/combat_rates.py`.
+
+Prayer Points/giờ của một cách train = Giết/giờ (tab XP/giây của skill khác) × Prayer Points/kill dưới đây; JSON có sẵn cột `ppH`.
+
+### Prayer Points mỗi kill
+
+Từ guaranteed bones của quái (số lượng TB × Prayer Points khi bury).
+
+| Quái | Lv | Prayer Points/kill | Nơi |
+|---|---|---|---|
+| Golbin | 1 | 1 | Golbin Forest |
+| Golbin Scout | 1 | 1 | Golbin Forest |
+| Mind Golbin | 2 | 1 | Golbin Forest |
+| Golbin Ambusher | 4 | 1 | Golbin Forest |
+| Evil Plant | 5 | 0 | Corrupted Farmlands |
+| Giant Chicken | 7 | 6 | Corrupted Farmlands |
+| Magic Cow | 9 | 1 | Corrupted Farmlands |
+| Green Slime | 12 | 0 | Slime Forest |
+| Hobgolbin | 12 | 6 | Golbin Forest |
+| Red Slime | 14 | 0 | Slime Forest |
+| Ghelbak, the Hob Chief | 15 | 0 | Hobgolbin Camp (dungeon) |
+| Scarecrow | 15 | 0 | Corrupted Farmlands |
+| Blue Slime | 16 | 0 | Slime Forest |
+| Jack O Lantern | 21 | 0 | Corrupted Farmlands |
+| Black Slime | 22 | 0 | Slime Forest |
+| Bee | 23 | 0 | Stinging Nest |
+| Undead Farmer | 23 | 0 | Harvest Farm (dungeon) |
+| Mangrove Strider | 26 | 0 | Green Mangroves |
+| Morgis, the Grave Corruptor | 26 | 0 | Harvest Farm (dungeon) |
+| Giant Bee | 27 | 0 | Stinging Nest |
+| Bog Bloomer | 28 | 0 | Toxic Bog |
+| Rainbow Slime | 28 | 0 | Slime Forest |
+| Bug Swarm | 32 | 0 | Green Mangroves |
+| Giant Hornet | 33 | 0 | Stinging Nest |
+| Carrion Crow | 36 | 1 | Toxic Bog |
+| Creeper Vines | 36 | 0 | Green Mangroves |
+| Murkwood Spider | 36 | 0 | Murkwoods |
+| Treant | 36 | 0 | Misty Thicket |
+| Angry Wasp | 38 | 0 | Stinging Nest |
+| Mangrove Caterpillar | 40 | 0 | Green Mangroves |
+| Silkback Scarab | 40 | 0 | Silted Oasis |
+| Will O Wisp | 41 | 0 | Misty Thicket |
+| Siltspinner | 42 | 0 | Silted Oasis |
+| Toxic Razorfish | 42 | 1 | Toxic Bog |
+| Toxic Sludge | 42 | 0 | Venom Pit (dungeon) |
+| Venomous Viper | 42 | 0 | Venom Pit (dungeon) |
+| Murkwood Trapper | 43 | 0 | Murkwoods |
+| Poisonous Serpent | 43 | 0 | Venom Pit (dungeon) |
+| Royal Bee | 43 | 0 | Stinging Nest |
+| Kythiss, the Venom Queen | 44 | 0 | Venom Pit (dungeon) |
+| Drake | 45 | 80 | Dragon's Pass |
+| Mangrove Mantis | 45 | 0 | Green Mangroves |
+| Sea Griffin | 45 | 6 | Sea Cliffside |
+| Spitterfish | 45 | 1 | Crescent Lake |
+| Toxic Moth | 45 | 0 | Toxic Bog |
+| Oak Treant | 46 | 0 | Misty Thicket |
+| Murkwood Spinner | 47 | 0 | Murkwoods |
+| Silt Scuttler | 47 | 0 | Silted Oasis |
+| Sailfish | 48 | 1 | Crescent Lake |
+| Plaguewing | 50 | 1 | Toxic Bog |
+| Spirit Stag | 50 | 0 | Misty Thicket |
+| Wolf | 50 | 1 | Towering Divide |
+| Nightfang Fish | 51 | 1 | Crescent Lake |
+| Wyvern | 51 | 80 | Dragon's Pass |
+| Harpy | 52 | 6 | Towering Divide |
+| Silt Mosquito | 52 | 0 | Silted Oasis |
+| Murkwood Broodlings | 53 | 0 | Murkwoods |
+| Sea Pelican | 53 | 6 | Sea Cliffside |
+| Culfish | 54 | 0 | Crescent Lake |
+| Gas Ball | 54 | 0 | Blackstone Basin |
+| Willow Treant | 54 | 0 | Misty Thicket |
+| Dire Wolf | 55 | 6 | Towering Divide |
+| Green Dragon | 55 | 80 | Dragon's Pass |
+| Murkwood Weaver | 56 | 0 | Murkwoods |
+| SeaGullwing | 56 | 6 | Sea Cliffside |
+| Blighted Torfish | 57 | 6 | Crescent Lake |
+| Baby Black Dragon | 58 | 0 | Black Dragon's Lair (dungeon) |
+| Blackstone Roller | 58 | 0 | Blackstone Basin |
+| Silt Mass | 58 | 0 | Silted Oasis |
+| Sand Scorpion | 60 | 0 | Desert Plains |
+| Stone Elemental | 60 | 0 | Towering Divide |
+| Stone Gargoyle | 60 | 0 | Mausoleum |
+| Spiky Slug | 61 | 0 | Blackstone Basin |
+| Phantasm Knight | 62 | 0 | Mausoleum |
+| Phantasm Orb | 62 | 0 | Mausoleum |
+| Phantasm Wraith | 62 | 0 | Mausoleum |
+| Sea Pegasus | 62 | 0 | Sea Cliffside |
+| Zuraxa, the Brood Mother | 62 | 0 | Murkwood Lair (dungeon) |
+| Sand Nomad | 63 | 1 | Desert Plains |
+| Phantasm Guardian | 64 | 0 | Mausoleum |
+| Savage Dire Wolf | 64 | 6 | Towering Divide |
+| Blue Dragon | 65 | 80 | Dragon's Pass |
+| Sand Spitter | 65 | 1 | Sea of Sand |
+| Blackstone Shooter | 66 | 0 | Blackstone Basin |
+| Sand Nomad Trapper | 66 | 1 | Desert Plains |
+| Young Black Dragon | 66 | 0 | Black Dragon's Lair (dungeon) |
+| Sand Mummy | 68 | 1 | Sea of Sand |
+| Glowing Jellyfish | 70 | 0 | Glowing Depths |
+| Sand Nomad Warrior | 70 | 1 | Desert Plains |
+| Sea Drake | 70 | 100 | Sea Cliffside |
+| Blackstone Golem | 71 | 0 | Blackstone Basin |
+| Glowing Lurker | 71 | 6 | Glowing Depths |
+| Glowsquid | 72 | 0 | Glowing Depths |
+| Glowing Eel | 73 | 0 | Glowing Depths |
+| Hypnotic Glowsquid | 73 | 0 | Glowing Depths |
+| Sand Drake | 73 | 80 | Sea of Sand |
+| Disorientating Glowsquid | 74 | 0 | Glowsquid Caverns (dungeon) |
+| Magmor, the Molten Behemoth | 74 | 0 | Blackstone Gauntlet (dungeon) |
+| Sand Nomad Mage | 74 | 1 | Desert Plains |
+| Mesmeris, the Slumbering Princess | 75 | 0 | Glowsquid Caverns (dungeon) |
+| Red Dragon | 75 | 100 | Dragon's Pass |
+| Wind Drifter | 76 | 6 | Windy Plains |
+| Sand Sentinel | 77 | 0 | Sea of Sand |
+| Wind Elemental | 78 | 0 | Windy Plains |
+| Baby Wurm | 79 | 60 | Sea of Sand |
+| Dark Wizard | 79 | 1 | Dreary Barrens |
+| Nightwing | 79 | 6 | Dreary Barrens |
+| Vampire | 79 | 0 | Dreary Barrens |
+| Starblighted Mage | 80 | 1 | Moonscarred Crater |
+| Starblighted Marksman | 80 | 1 | Moonscarred Crater |
+| Starblighted Warrior | 80 | 1 | Moonscarred Crater |
+| Dreadspine | 81 | 1 | Dreary Barrens |
+| Moongazer | 81 | 0 | Moonscarred Crater |
+| Zephyr | 81 | 6 | Windy Plains |
+| Elder Vampire | 82 | 0 | Dreary Barrens |
+| Scar Golem | 82 | 0 | Moonscarred Crater |
+| Elder Wyvern | 83 | 100 | Gemstone Pinnacles |
+| Eraxi, the Blighted Scar | 83 | 0 | Blighted Scar (dungeon) |
+| Qazarak, the Shiftsand Guardian | 83 | 0 | Shiftsand Ruins (dungeon) |
+| Shiftsand Guardian Sentinel | 83 | 0 | Shiftsand Ruins (dungeon) |
+| Tornadic Elemental | 83 | 0 | Windy Plains |
+| Black Dragon | 85 | 100 | Gemstone Pinnacles |
+| Wind Ripper Drake | 85 | 100 | Windy Plains |
+| Blood Imp | 86 | 0 | Bloodlands |
+| Sapphire Dragon | 86 | 175 | Gemstone Pinnacles |
+| Ruby Dragon | 87 | 175 | Gemstone Pinnacles |
+| Blood Hound | 88 | 0 | Bloodlands |
+| Emerald Dragon | 88 | 175 | Gemstone Pinnacles |
+| Blood Reaper | 89 | 0 | Bloodlands |
+| Drowned Crewman | 89 | 1 | Shipwreck Isles |
+| Blood Fiend | 90 | 0 | Bloodlands |
+| Blood Summoner | 90 | 0 | Bloodlands |
+| Drowned Rifleman | 90 | 1 | Shipwreck Isles |
+| King Black Dragon | 90 | 0 | Black Dragon's Lair (dungeon) |
+| Drowned Possessor | 91 | 1 | Shipwreck Isles |
+| Drowned Quartermaster | 91 | 1 | Shipwreck Isles |
+| Sanguis, the Crimson Arcanist | 91 | 0 | Blood Sanctum (dungeon) |
+| Drowned Pirate Captain | 92 | 1 | Shipwreck Isles |
+| Kelsarin Skirmisher | 92 | 1 | Kelsarin Wastes |
+| Sand Wurm | 92 | 0 | Wurm Hunt (dungeon) |
+| Storm Beast | 92 | 60 | Storm Valley |
+| Storm Dragon | 92 | 175 | Storm Valley |
+| Storm Elemental | 92 | 0 | Storm Valley |
+| Storm Fang | 92 | 6 | Storm Valley |
+| Storm Lynx | 92 | 6 | Storm Valley |
+| Kelsarin Archer | 93 | 1 | Kelsarin Wastes |
+| Kelsarin Mauler | 93 | 1 | Kelsarin Wastes |
+| Kelsarin Wastelander | 93 | 1 | Kelsarin Wastes |
+| Dracolith | 94 | 175 | Dracolith Caverns |
+| Dracolith Wyrm | 94 | 175 | Dracolith Caverns |
+| Kelsarin Warmage | 94 | 1 | Kelsarin Wastes |
+| Krakeling | 94 | 60 | Drowned Abyss |
+| Dracolith Ravager | 95 | 175 | Dracolith Caverns |
+| Dracolith Spitfire | 95 | 175 | Dracolith Caverns |
+| Dracolith Tyrant | 95 | 175 | Dracolith Caverns |
+| Drowned Flayer | 95 | 1 | Drowned Abyss |
+| Drowned One | 95 | 1 | Drowned Abyss |
+| Drowned Vessel | 95 | 1 | Drowned Abyss |
+| Drowned Overmind | 96 | 1 | Drowned Abyss |
+| Kraken, the Drowned Overlord | 96 | 0 | Kraken's Domain (dungeon) |
+
+### Người chơi giả định
+
+Mọi skill combat = mốc (Hitpoints ≥ 10). Magic: spell chọn theo từng quái (cột Đồ).
+
+| Mốc | Giáp Melee | Vũ khí Melee | Giáp Ranged | Vũ khí Ranged | Giáp Magic | Vũ khí Magic | Food |
+|---|---|---|---|---|---|---|---|
+| 1 | Stone Helmet, Stone Platebody, Stone Platelegs, Stone Boots, Stone Gloves | Stab: Stone Sword; Slash: Stone Sword; Crush: Stone Mallet; Block: Stone Sword | Leather Cowl, Leather Body, Leather Chaps, Leather Boots, Leather Vambraces | Accurate: Normal Bow + Stone Arrows; Long-Range: Normal Bow + Stone Arrows | Basic Wizard Hat, Basic Wizard Robe, Basic Wizard Bottoms, Basic Wizard Boots | Empowered: Water Wand; Focused: Water Wand | Shrimp (15 HP) |
+| 10 | Copper Helmet, Copper Platebody, Copper Platelegs, Copper Boots, Copper Gloves, Copper Shield | Stab: Copper Dagger; Slash: Copper 2H Sword; Crush: Copper Mallet; Block: Copper 2H Sword | Leather Cowl, Leather Body, Leather Chaps, Leather Boots, Leather Vambraces | Accurate: Oak Bow + Copper Arrows; Long-Range: Oak Bow + Copper Arrows | Basic Wizard Hat, Basic Wizard Robe, Basic Wizard Bottoms, Basic Wizard Boots | Empowered: Water Wand; Focused: Water Wand | Sardine (53 HP) |
+| 20 | Iron Helmet, Iron Platebody, Iron Platelegs, Iron Boots, Iron Gloves, Iron Shield | Stab: Iron Dagger; Slash: Iron 2H Sword; Crush: Iron Mallet; Block: Iron 2H Sword | Hard Leather Cowl, Hard Leather Body, Hard Leather Chaps, Hard Leather Boots, Hard Leather Vambraces | Accurate: Willow Bow + Iron Arrows; Powerful: Iron 2H Crossbow + Topaz Bolts; Long-Range: Willow Bow + Iron Arrows | Adept Wizard Hat, Adept Wizard Robe, Adept Wizard Bottoms, Adept Wizard Boots | Empowered: Air Staff; Focused: Water Battlewand | Perch (99 HP) |
+| 30 | Steel Helmet, Steel Platebody, Steel Platelegs, Steel Boots, Steel Gloves, Steel Shield | Stab: Steel Spear; Slash: Steel Spear; Crush: Steel Mallet; Block: Steel 2H Sword | Studded Leather Cowl, Studded Leather Body, Studded Leather Chaps, Studded Leather Boots, Studded Leather Vambraces | Accurate: Maple Bow + Steel Arrows; Powerful: Steel 2H Crossbow + Sapphire Bolts; Long-Range: Maple Bow + Steel Arrows | Water Wizard Hat, Water Wizard Robe, Water Wizard Bottoms, Water Wizard Boots | Empowered: Air Battlestaff; Focused: Water Battlewand | Strawberry Cake (286 HP) |
+| 40 | Mithril Helmet, Mithril Platebody, Mithril Platelegs, Mithril Boots, Mithril Gloves, Mithril Shield | Stab: Mithril Spear; Slash: Mithril Spear; Crush: Mithril Mallet; Block: Mithril 2H Sword | Chainmail Cowl, Chainmail Body, Chainmail Chaps, Chainmail Boots, Chainmail Vambraces | Accurate: Yew Bow + Mithril Arrows; Powerful: Mithril 2H Crossbow + Ruby Bolts; Long-Range: Yew Bow + Mithril Arrows | Water Wizard Hat, Water Wizard Robe, Water Wizard Bottoms, Water Wizard Boots | Empowered: Water Battlestaff; Focused: Mystic Water Wand | Strawberry Cake (286 HP) |
+| 50 | Ironsteel Helmet, Ironsteel Platebody, Ironsteel Platelegs, Ironsteel Boots, Ironsteel Gloves, Ironsteel Spike Shield | Stab: Ironsteel Polearm; Slash: Ironsteel Polearm; Crush: Adamant Mallet; Block: Adamant 2H Sword | Elk Leather Cowl, Elk Leather Body, Elk Leather Chaps, Elk Leather Boots, Elk Leather Vambraces | Accurate: Magic Bow + Sea Griffin Arrow; Powerful: Adamant 2H Crossbow + Bone Bolts; Long-Range: Magic Bow + Sea Griffin Arrow | Dust Wizard Hat, Dust Wizard Robe, Dust Wizard Bottoms, Dust Wizard Boots, Nightreed Mitts | Empowered: Mystic Water Staff; Focused: Mystic Water Wand | Apple Pie (353 HP) |
+| 60 | Rune Helmet, Rune Platebody, Rune Platelegs, Rune Boots, Rune Gloves, Rune Shield | Stab: Rune Spear; Slash: Rune 2H Sword; Crush: Rune Mallet; Block: Rune 2H Sword | Hard Elk Leather Cowl, Hard Elk Leather Body, Hard Elk Leather Chaps, Hard Elk Leather Boots, Hard Elk Leather Vambraces | Accurate: Hard Oak Bow + Rune Arrows; Powerful: Rune 2H Crossbow + Emerald Bolts; Long-Range: Rune 2H Crossbow + Emerald Bolts | Mud Wizard Hat, Mud Wizard Robe, Mud Wizard Bottoms, Mud Wizard Boots, Nightreed Mitts | Empowered: Skulls Staff; Focused: Water Fury Wand | Cherry Pie (417 HP) |
+| 70 | Dawnsteel Helmet, Dawnsteel Platebody, Dawnsteel Platelegs, Dawnsteel Boots, Dawnsteel Gloves, Dawnsteel Shield | Stab: Dawnsteel Spear; Slash: Dawnsteel Spear; Crush: Dawnsteel Mallet; Block: Dawnsteel 2H Sword | Studded Elk Leather Cowl, Studded Elk Leather Body, Studded Elk Leather Chaps, Studded Elk Leather Boots, Studded Elk Leather Vambraces | Accurate: Redwood Bow + Dawnsteel Arrows; Powerful: Dawnsteel 2H Crossbow + Dragon Bone Bolts; Long-Range: Dawnsteel 2H Crossbow + Dragon Bone Bolts | Mist Wizard Hat, Mist Wizard Robe, Mist Wizard Bottoms, Mist Wizard Boots, Battlemage Mitts | Empowered: Water Fury Staff; Focused: Water Fury Wand | Lasagna (1143 HP) |
+| 80 | Dragon Helmet, Dragon Platebody, Dragon Platelegs, Dragon Boots, Dragon Gloves, Dragon Shield | Stab: Dragon Spear; Slash: Dragon Scimitar; Crush: Dragon Mallet; Block: Dragon 2H Sword | Caribou Leather Cowl, Caribou Leather Body, Caribou Leather Chaps, Caribou Leather Boots, Caribou Leather Vambraces | Accurate: Raptor Bow + Dragon Arrows; Powerful: Dragon 2H Crossbow + Diamond Bolts; Long-Range: Dragon 2H Crossbow + Diamond Bolts | Elemental Wizard Hat, Elemental Wizard Robe, Elemental Wizard Bottoms, Elemental Wizard Boots, Battlemage Mitts | Empowered: Phantom Staff; Focused: Phantom Wand | Lasagna (1143 HP) |
+| 90 | Dragonrune Helmet, Dragonrune Platebody, Dragonrune Platelegs, Dragonrune Boots, Dragonrune Gloves, Black Dragonscale Shield | Stab: Black Dragon Spear; Slash: Dragonrune Greatsword; Crush: Dragonrune Greatsword; Block: Dragonrune Greatsword | Black Dragonhide Cowl, Black Dragonhide Body, Black Dragonhide Chaps, Caribou Leather Boots, Griffin Vambraces | Accurate: Black Dragon Bow + Spectre Arrows; Powerful: Griffin 2H Crossbow + Jadestone Bolts; Long-Range: Griffin 2H Crossbow + Jadestone Bolts | Black Dragonhide Cowl, Black Dragonhide Body, Black Dragonhide Chaps, Elemental Wizard Boots, Spectre Mitts | Empowered: Spectre Staff; Focused: Spectre Wand | Orange Cake (1199 HP) |
+| 99 | Storm Dragonhide Cowl, Storm Dragonhide Body, Storm Dragonhide Chaps, Dragonrune Boots, Dragonrune Gloves, Black Dragonscale Shield | Stab: Black Dragon Spear; Slash: Dragonrune Greatsword; Crush: Dragonrune Greatsword; Block: Storm Fang 2H Sword | Storm Dragonhide Cowl, Storm Dragonhide Body, Storm Dragonhide Chaps, Caribou Leather Boots, Griffin Vambraces | Accurate: Black Dragon Bow + Spectre Arrows; Powerful: Storm Lynx 2H Crossbow + Jadestone Bolts; Long-Range: Storm Lynx 2H Crossbow + Jadestone Bolts | Storm Dragonhide Cowl, Storm Dragonhide Body, Storm Dragonhide Chaps, Elemental Wizard Boots, Spectre Mitts | Empowered: Storm Elemental Staff; Focused: Spectre Wand | Whale (2010 HP) |
+
+### Giả định
+
+- Quái: có location ngoài khu quest (bỏ khu Quests/Abyssal Vault/Stonehopper Cave chỉ hiện khi làm quest).
+- Người chơi: mọi skill combat (và Cooking, cho food) = mốc; Hitpoints tối thiểu level 10 (HP = 10 × level).
+- Đồ mỗi mốc: item craft được (Smithing/Crafting/Fletching/Runecrafting/Beastcrafting), chỉ yêu cầu level combat ≤ mốc. Giáp: mỗi slot lấy món không trừ accuracy của style, protection rating cao nhất (hoà → tổng defence bonus). Vũ khí: mỗi stance lấy món có (max hit TB × (attack bonus stance + 64) / interval) cao nhất; melee 1 tay thêm khiên. Ranged dùng Bow/Crossbow/2H Crossbow + ammo craft được tốt nhất; Magic dùng Staff/Wand + spell Standard.
+- Spell: trong các spell Standard đã mở, lấy spell có SpellMaxHit × hệ số nguyên tố (±15% theo nguyên tố quái) cao nhất.
+- Không prayer, potion, modifier, Mastery Guild, pet, set bonus, special attack và passive của quái/khu vực.
+- Tỉ lệ trúng (cả người chơi và quái) theo Melvor 1: rating = (level hiệu dụng + 9) × (bonus + 64); trúng = 0.5·A/E nếu A < E, ngược lại 1 − 0.5·E/A; nhân hệ số prior. Block/Long-Range/Focused +3 level Defence ẩn (data).
+- Sát thương mỗi đòn: đều trong 1..max hit, × (1 − resistance), làm tròn xuống, trừ armour (prior). Resistance = min(0.7, Prot/(Power+Prot)) × (1 ± 15% tam giác cho người chơi), Power/Prot = tổng rating của đồ (data).
+- Hai bên đánh theo đồng hồ riêng từ lúc quái xuất hiện; ăn không tốn thời gian; không hồi máu tự nhiên.
+- Auto-eat: sau mỗi đòn bị trúng, máu dưới ngưỡng thì ăn food tốt nhất (Cooking ≤ mốc) tới khi ≥ ngưỡng. Chết/giờ: chuỗi Markov trên máu người chơi (chỉ tính ở P50); chết = hồi đầy, không tính phạt.
+- Ammo: 1 viên / đòn (không thu hồi). Rune: theo RuneCosts mỗi lần cast. Potion/prayer point: 0 (base rate).
+- Số đòn trúng cần để giết: Monte Carlo 600 trận/quái (seed cố định); HP/sát thương TB > 100 dùng công thức renewal.
+- Prayer XP và Slayer XP: data không có nguồn → để trống tới khi có số đo (DEFAULTS trong scripts/combat_rates.py).
+
+Giả định chưa chắc và phân phối gán cho nó (sửa `PRIORS` trong `scripts/combat_rates.py` khi đo được trong game):
+
+| Giả định | Phân phối | Giá trị dùng (P50) |
+|---|---|---|
+| Hệ số nhân tỉ lệ trúng (cả 2 phía) so với công thức Melvor 1 | tam giác 0.6 – 1 – 1.2 (trần 100%) | 0.95 |
+| Thời gian quái mới xuất hiện | tam giác 0.5s – 3s – 8s (Melvor 1: 3s) | 3.67s |
+| Ngưỡng auto-eat (% máu tối đa) | tam giác 20% – 40% – 60% | 40% |
+| Hiệu suất auto-eat (% BaseHealing được hồi) | tam giác 50% – 80% – 100% (shop Auto Eat 2/3: +5%) | 77% |
+| Armour trừ phẳng mỗi đòn (sau resistance) | 50% có / 50% bỏ qua | có |
+| Ward chặn trọn W đòn trúng đầu (mỗi đòn trừ 1 ward) | 70% có / 30% bỏ qua (ward là chỉ số có thật, cơ chế chưa rõ) | có |
+| XP tính cả sát thương thừa ở đòn cuối | 20% có / 80% chỉ tính tới hết máu (đa số game giới hạn theo máu còn lại; nếu có, quái yếu cho XP/kill gấp nhiều lần) | không |
+
+
+
 ## Mastery Guild
 
 ### Rank & bonus
